@@ -106,9 +106,15 @@ main{flex:1;display:grid;grid-template-columns:var(--left-w) 5px 1fr;min-height:
 
 /* viewer */
 .viewer{display:flex;flex-direction:column;min-height:0;min-width:0;flex:1;--cols:96px minmax(0,1fr) 148px;--gridw:auto}
-.viewer.grid{overflow:hidden}
-.viewer.grid .thead,.viewer.grid .vr{min-width:var(--gridw)}
-.viewer.grid .vrows{right:auto;min-width:100%}
+.viewer{overflow:hidden}
+.viewer .thead,.viewer .vr{min-width:var(--gridw)}
+.viewer .vrows{right:auto;min-width:100%}
+.th{position:relative}
+.th .rz{position:absolute;top:0;right:0;bottom:0;width:8px;cursor:col-resize;z-index:3}
+.th .rz::after{content:'';position:absolute;right:3px;top:28%;bottom:28%;width:1px;background:var(--border)}
+.th:hover .rz::after{background:var(--muted)}
+.th .rz:hover::after,.th .rz.on::after{top:0;bottom:0;width:2px;right:3px;background:var(--accent)}
+body.colresize,body.colresize *{cursor:col-resize!important;user-select:none!important}
 .viewer.grid .vr>span.stk{position:sticky;z-index:1;background:var(--panel)}
 .viewer.grid .vr:hover>span.stk{background:var(--hover)}
 .viewer.grid .vr.sel>span.stk{background:var(--sel)}
@@ -176,6 +182,8 @@ main{flex:1;display:grid;grid-template-columns:var(--left-w) 5px 1fr;min-height:
 .ib.lk{color:var(--ioc);opacity:.9}
 .ib.ok{color:var(--ok);opacity:1}
 .ib.slot{visibility:hidden}
+.ib.lkc{width:24px;font:700 10px/1 var(--mono);letter-spacing:-.02em}
+.ib.lkc:not(.slot){border:1.5px solid currentColor;height:18px;margin:3px 1px;border-radius:5px;width:22px}
 .ib svg{width:15px;height:15px}
 .noresults{padding:24px;color:var(--muted);text-align:center}
 
@@ -212,8 +220,11 @@ main{flex:1;display:grid;grid-template-columns:var(--left-w) 5px 1fr;min-height:
 .jt .jend{margin-left:5px}
 .decmenu{width:320px}
 .lkm .lk-list{display:flex;flex-direction:column;gap:6px;margin:8px 0 14px}
-.lkm .lk-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:4px 10px;align-items:center;padding:6px 8px;border:1px solid var(--border);border-radius:6px}
-.lkm .lk-row code{grid-column:1/3;font-size:12px;word-break:break-all;color:var(--muted)}
+.lkm .lkprev{display:inline-flex;opacity:1;cursor:default;flex:none}
+.lkm .lk-ic{width:46px;text-align:center}
+.lkm .lk-f.lk-fi{grid-template-columns:80px 46px auto 1fr}
+.lkm .lk-row{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:4px 10px;align-items:center;padding:6px 8px;border:1px solid var(--border);border-radius:6px}
+.lkm .lk-row code{grid-column:2/4;font-size:12px;word-break:break-all;color:var(--muted)}
 .lkm .lk-form{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--panel2)}
 .lkm .lk-f{display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center}
 .lkm .lk-f>span:first-child{color:var(--muted);font-size:12px}
@@ -1810,6 +1821,12 @@ THE SOFTWARE.
     return null;
   }
   function lookupUrl(o) { return o ? lookupList(o)[0] || null : null; }
+  // The built-in lookup plus one entry per custom link (index = link number), for rows of icons.
+  function lookupSet(o, raw) {
+    var all = lookupList(o, raw), out = { builtin: null, custom: [] };
+    all.forEach(function (x) { if (!x.custom) { if (!out.builtin) out.builtin = x; } else if (!out.custom[x.ci]) out.custom[x.ci] = x; });
+    return out;
+  }
   function lookupFor(v) { return lookupUrl(classify(v)); }
   function defang(text) {
     return String(text).replace(iocRe(), function (m, url, email, arn, ip4, ip6, hash, cve, mitre, sid, reg, path, dom) {
@@ -1866,6 +1883,17 @@ THE SOFTWARE.
     return !!(l && typeof l.name === 'string' && l.name.trim() && typeof l.url === 'string' && /^https?:\/\/\S+$/i.test(l.url) && l.url.indexOf('{value}') !== -1 &&
       Array.isArray(l.types) && l.types.length && l.types.every(function (t) { return LK_TYPES.some(function (x) { return x[0] === t; }); }));
   }
+  // Short text for a lookup link's icon: its own icon text, else initials ("Cisco Talos" CT, "GreyNoise" GN, "Shodan" Sh).
+  function lookupIcon(name, icon) {
+    var s = String(icon || '').trim();
+    if (s) return Array.from(s).slice(0, 2).join('');
+    var n = String(name || '').trim(); if (!n) return '?';
+    var words = n.split(/[\s_\-\/]+/).filter(Boolean);
+    if (words.length >= 2) return (Array.from(words[0])[0] + Array.from(words[1])[0]).toUpperCase();
+    var caps = n.replace(/[^A-Z]/g, '');
+    if (caps.length >= 2) return caps.slice(0, 2);
+    var ch = Array.from(n); return ch[0].toUpperCase() + (ch[1] || '').toLowerCase();
+  }
   function setLookups(list) { CUSTOM_LOOKUPS = (Array.isArray(list) ? list : []).filter(validLookup); return CUSTOM_LOOKUPS.length; }
   function fillTemplate(url, v) { return url.split('{value}').join(encodeURIComponent(v)); }
   function builtinLookups(o) {
@@ -1887,17 +1915,17 @@ THE SOFTWARE.
     if (o) {
       var base = o.type === 'url' && o.host ? o.host : o, cands = base === o ? [o] : [o, base];
       if (base) builtinLookups(base).forEach(push);
-      CUSTOM_LOOKUPS.forEach(function (l) {
+      CUSTOM_LOOKUPS.forEach(function (l, ci) {
         cands.forEach(function (x) {
           var t = LK_TYPE[x.type]; if (!t || l.types.indexOf(t) === -1) return;
           if ((t === 'ip' || t === 'domain' || t === 'url') && !x.public && !l.all) return;
-          push({ site: l.name, url: fillTemplate(l.url, x.value), target: x.value, custom: true });
+          push({ site: l.name, url: fillTemplate(l.url, x.value), target: x.value, custom: true, ci: ci, icon: lookupIcon(l.name, l.icon) });
         });
       });
     }
     if (raw !== undefined && raw !== null) {
       var rv = String(raw).trim();
-      if (rv && rv.length <= 512) CUSTOM_LOOKUPS.forEach(function (l) { if (l.types.indexOf('any') !== -1) push({ site: l.name, url: fillTemplate(l.url, rv), target: rv, custom: true, any: true }); });
+      if (rv && rv.length <= 512) CUSTOM_LOOKUPS.forEach(function (l, ci) { if (l.types.indexOf('any') !== -1) push({ site: l.name, url: fillTemplate(l.url, rv), target: rv, custom: true, any: true, ci: ci, icon: lookupIcon(l.name, l.icon) }); });
     }
     return out;
   }
@@ -2944,6 +2972,16 @@ THE SOFTWARE.
       T('IOC: no false hits on T1, T12345, short CVE or a bare drive letter', none.length === 0, none.join(' | '));
       var js = extractIocs('{"path":"C:\\\\Users\\\\bob\\\\a.exe","key":"HKCU\\\\Software\\\\Run"}').map(function (o) { return o.type + ':' + o.value; });
       T('IOC: paths and registry keys inside JSON text (doubled backslashes)', js.indexOf('path:C:\\Users\\bob\\a.exe') !== -1 && js.indexOf('regkey:HKCU\\Software\\Run') !== -1, js.join(' | '));
+      T('Lookup icons: initials from the name, or the icon text you set', lookupIcon('Shodan') === 'Sh' && lookupIcon('GreyNoise') === 'GN' && lookupIcon('Cisco Talos') === 'CT' && lookupIcon('urlscan.io') === 'Ur' && lookupIcon('Shodan', 'S!x') === 'S!' && lookupIcon('') === '?',
+        [lookupIcon('Shodan'), lookupIcon('GreyNoise'), lookupIcon('Cisco Talos'), lookupIcon('urlscan.io'), lookupIcon('Shodan', 'S!x')].join(' '));
+      (function () {
+        var keep = CUSTOM_LOOKUPS;
+        setLookups([{ name: 'Shodan', url: 'https://www.shodan.io/host/{value}', types: ['ip'] }, { name: 'Dir', url: 'https://idp.example/q={value}', types: ['any'], icon: 'D' }, { name: 'GreyNoise', url: 'https://viz.greynoise.io/ip/{value}', types: ['ip'] }]);
+        var ls = lookupSet(classify('8.8.8.8'), '8.8.8.8'), lp = lookupSet(classify('10.1.1.1'), '10.1.1.1');
+        setLookups(keep);
+        T('Lookup icons: built-in first, then one slot per custom link in order', ls.builtin && ls.builtin.site === 'AbuseIPDB' && ls.custom.length === 3 && ls.custom[0].icon === 'Sh' && ls.custom[1].icon === 'D' && ls.custom[2].site === 'GreyNoise' && !lp.builtin && !lp.custom[0] && lp.custom[1] && !lp.custom[2],
+          JSON.stringify({ b: ls.builtin && ls.builtin.site, c: ls.custom.map(function (x) { return x && x.icon; }), p: lp.custom.map(function (x) { return x && x.icon; }) }));
+      })();
       T('IOC: classify whole values of the new kinds', classify('cve-2024-3094').type === 'cve' && classify('T1003').type === 'mitre' && classify('\\REGISTRY\\MACHINE\\SYSTEM\\CurrentControlSet\\Services\\evil').type === 'regkey');
     });
 
@@ -3092,7 +3130,7 @@ THE SOFTWARE.
     toCSV: toCSV, exportRowsCSV: exportRowsCSV, looksJson: looksJson, tryParse: tryParse, FAIL: FAIL,
     parseTime: parseTime, fmtTime: fmtTime, setTimeColumn: setTimeColumn, setTimeZone: setTimeZone, tzLabel: tzLabel, localOffsetLabel: localOffsetLabel, offLabel: offLabel,
     decode: decode, DECODERS: DECODERS, suggestDecoders: suggestDecoders, gzipInput: gzipInput, bytesText: bytesText, magic: magic, MAGIC_NOTE: MAGIC_NOTE, explain: explain,
-    lookupList: lookupList, setLookups: setLookups, validLookup: validLookup, LK_TYPES: LK_TYPES, subnetKey: subnetKey, gridEntries: gridEntries, rowValues: rowValues,
+    lookupList: lookupList, lookupSet: lookupSet, lookupIcon: lookupIcon, setLookups: setLookups, validLookup: validLookup, LK_TYPES: LK_TYPES, subnetKey: subnetKey, gridEntries: gridEntries, rowValues: rowValues,
     rowHighlights: rowHighlights, valueHighlight: valueHighlight, hlTest: hlTest, HL_COLORS: HL_COLORS,
     extractIocs: extractIocs, extractAll: extractAll, classify: classify, lookupUrl: lookupUrl, lookupFor: lookupFor,
     defang: defang, IOC_LABEL: IOC_LABEL, toQuery: toQuery,
@@ -3123,6 +3161,7 @@ THE SOFTWARE.
   };
 
   var S = {
+    colW: (function () { try { var o = JSON.parse(localStorage.getItem('cfe.colw') || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } })(), viewKey: '', justResized: false,
     gridCols: (function () { try { var g = JSON.parse(localStorage.getItem('cfe.gridcols') || '[]'); return Array.isArray(g) ? g.filter(function (x) { return typeof x === 'string'; }) : []; } catch (e) { return []; } })(),
     rare: { on: false, n: Math.max(1, parseInt(localStorage.getItem('cfe.raren') || '2', 10) || 2) }, subnet: 0, dec: null,
     hide: (function () { try { var h = JSON.parse(localStorage.getItem('cfe.hide') || '[]'); return Array.isArray(h) ? h.filter(function (x) { return typeof x === 'string'; }) : []; } catch (e) { return []; } })(), showHidden: false,
@@ -3139,6 +3178,20 @@ THE SOFTWARE.
   function clip(v, n) { v = oneLine(v); return v.length > n ? v.slice(0, n) + '…' : v; }
   function store(k, v) { try { localStorage.setItem('cfe.' + k, v); } catch (e) {} }
   function load(k) { try { return localStorage.getItem('cfe.' + k); } catch (e) { return null; } }
+  // Lookup icons: the built-in one (arrow), then one lettered icon per lookup link of your own, each in a fixed slot so they line up.
+  var MAX_LK_ICONS = 4;
+  function lkSlots() { return Math.min(MAX_LK_ICONS, (S.lookups || []).length); }
+  function lkTitle(lk) { return 'Check ' + lk.target + ' on ' + lk.site + ' (opens a new tab; sends this value to that site)'; }
+  function appendLookupIcons(box, set) {
+    if (set.builtin) box.appendChild(iconBtn('lookup', ICON.lookup, lkTitle(set.builtin), 'lk'));
+    else { var slot = iconBtn('none', ICON.lookup, '', 'slot'); slot.tabIndex = -1; box.appendChild(slot); }
+    for (var j = 0; j < lkSlots(); j++) {
+      var lk = set.custom[j];
+      if (lk) { var b = iconBtn('lookup', '', lkTitle(lk), 'lk lkc'); b.textContent = lk.icon; b.dataset.ci = j; box.appendChild(b); }
+      else { var sl = iconBtn('none', '', '', 'slot lkc'); sl.tabIndex = -1; box.appendChild(sl); }
+    }
+  }
+  function pickLookup(set, btn) { return btn && btn.dataset.ci !== undefined ? set.custom[+btn.dataset.ci] || null : set.builtin; }
   function iconBtn(act, icon, title, extra) { var b = el('button', 'ib' + (extra ? ' ' + extra : '')); b.type = 'button'; b.dataset.act = act; b.title = title; b.innerHTML = icon; return b; }
 
   var toastTimer;
@@ -3471,6 +3524,20 @@ THE SOFTWARE.
   function showHideMenu(f, x, y) {
     hideQueryMenu(); hideTimeMenu();
     var menu = $('hMenu'); menu.textContent = '';
+    if (S.model && f.kind !== 'raw') {
+      menu.appendChild(el('div', 'qt', 'Grid view'));
+      var gcols = gridColsNow(), gi = gcols.indexOf(f.name), full = gi === -1 && gcols.length >= MAX_GRID;
+      var gb = el('button', 'qf', gi === -1 ? 'Add to grid view' : 'Remove from grid view'); gb.type = 'button';
+      gb.appendChild(el('span', 'c', full ? 'the grid has ' + MAX_GRID + ' columns' : gi === -1 ? 'as column ' + (gcols.length + 1) : 'column ' + (gi + 1)));
+      gb.disabled = full;
+      gb.addEventListener('click', function () { hideHideMenu(); toggleGridField(f.name, false); });
+      menu.appendChild(gb);
+      if (gi === -1 && !full && S.mode !== 'grid') {
+        var go = el('button', 'qf', 'Add and open grid view'); go.type = 'button';
+        go.addEventListener('click', function () { hideHideMenu(); toggleGridField(f.name, true); });
+        menu.appendChild(go);
+      }
+    }
     if (C.isHidden(f.name, S.hide)) {
       menu.appendChild(el('div', 'qt', 'Hidden field'));
       var rules = S.hide.filter(function (r) { return C.hideMatch(r, f.name); });
@@ -3636,6 +3703,21 @@ THE SOFTWARE.
     add.title = 'Choose the grid columns: filter the list, tick up to ' + MAX_GRID + ', apply';
     wrap.appendChild(add);
   }
+  // The grid's columns as they stand (the defaults if none were picked yet), for adding from the field list.
+  function gridColsNow() {
+    var m = S.model, cols = S.gridCols.filter(function (n, i, a) { return m.byName.has(n) && a.indexOf(n) === i; }).slice(0, MAX_GRID);
+    return cols.length ? cols : defaultGridCols();
+  }
+  function toggleGridField(name, open) {
+    var cols = gridColsNow(), i = cols.indexOf(name);
+    if (i === -1) { if (cols.length >= MAX_GRID) { toast('The grid has ' + MAX_GRID + ' columns: remove one first', true); return; } cols.push(name); }
+    else if (cols.length > 1) cols.splice(i, 1);
+    else { toast('The grid needs at least one column', true); return; }
+    S.gridCols = cols; store('gridcols', JSON.stringify(S.gridCols));
+    if (open) { if (!S.field) selectField(S.model.byName.get(name)); setMode('grid'); }
+    else if (S.mode === 'grid') gridChanged();
+    toast((i === -1 ? 'Added ' + name + ' to' : 'Removed ' + name + ' from') + ' the grid view' + (i === -1 && !open && S.mode !== 'grid' ? '. Click Grid to see it' : ''));
+  }
   function gridChanged() { store('gridcols', JSON.stringify(S.gridCols)); S.sortKey = null; S.sortDir = null; $('vbody').scrollTop = 0; renderViewer(); }
   $('gridWrap').addEventListener('click', function (e) {
     var rm = e.target.closest('[data-grm]');
@@ -3758,7 +3840,7 @@ THE SOFTWARE.
 
   // ---------- grid horizontal scroll: keep the header and sticky columns in step
   function syncGridScroll() {
-    var x = S.mode === 'grid' ? $('vbody').scrollLeft : 0;
+    var x = $('vbody').scrollLeft;
     $('thead').style.transform = x ? 'translateX(' + (-x) + 'px)' : '';
     Array.prototype.forEach.call($('thead').querySelectorAll('.stk'), function (h) { h.style.transform = x ? 'translateX(' + x + 'px)' : ''; });
   }
@@ -3874,7 +3956,7 @@ THE SOFTWARE.
 
   function columnsFor() {
     var t = hasTime(), c = [];
-    var ACT = { k: 'act', w: S.mode === 'pivot' ? '64px' : '148px' };
+    var ACT = { k: 'act', w: S.mode === 'pivot' ? '64px' : (148 + 26 * lkSlots()) + 'px' };
     if (S.mode === 'all') {
       c.push({ k: 'chk', w: '34px' }, { k: 'r', label: 'Row', w: '72px', num: 1, sort: 'row' });
       if (t) c.push({ k: 't', label: 'Time (' + C.tzLabel() + ')', w: '150px', sort: 'time', cls: 'tm' });
@@ -3898,8 +3980,30 @@ THE SOFTWARE.
       S.pivotFields.forEach(function (n, j) { c.push({ k: 'b', idx: j, label: n, w: 'minmax(0,1fr)', sort: 'b' + j, cls: 'val' }); });
       c.push(ACT);
     }
+    c.forEach(function (col) {
+      var k = colKey(col), w = k && S.colW[k];
+      if (w) col.w = col.k === 'v' ? 'minmax(' + w + 'px,1fr)' : w + 'px';
+    });
     return c;
   }
+  // Column widths you drag are kept per view and column (grid and pivot columns by field name).
+  var MIN_COLW = 40;
+  function colKey(c) {
+    if (!c || c.k === 'chk' || c.k === 'act') return null;
+    if (c.k === 'g') return 'grid:g:' + c.label;
+    if (c.k === 'b') return 'pivot:b:' + c.label;
+    return S.mode + ':' + c.k;
+  }
+  function pxOf(w) { var m = /(\d+)px/.exec(w); return m ? +m[1] : 0; }
+  function applyCols() {
+    var left = 0;
+    S.cols.forEach(function (c) { if (c.stk !== undefined) { c.stk = left; left += pxOf(c.w); } });
+    var v = $('viewer');
+    v.style.setProperty('--cols', S.cols.map(function (c) { return c.w; }).join(' '));
+    v.style.setProperty('--gridw', S.cols.reduce(function (a, c) { return a + pxOf(c.w); }, 0) + 'px');
+    syncGridScroll();
+  }
+  function relayout() { if (!S.field) return; S.cols = columnsFor(); applyCols(); renderHead(); renderRows(); }
 
   function renderViewer() {
     var f = S.field;
@@ -3919,10 +4023,9 @@ THE SOFTWARE.
     if (S.mode === 'grid' && f) renderGridControls();
     $('viewer').classList.toggle('grid', S.mode === 'grid');
     S.cols = f ? columnsFor() : [];
-    $('viewer').style.setProperty('--cols', S.cols.map(function (c) { return c.w; }).join(' '));
-    $('viewer').style.setProperty('--gridw', S.mode === 'grid' ? S.cols.reduce(function (a, c) { var m = /(\d+)px/.exec(c.w); return a + (m ? +m[1] : 0); }, 0) + 'px' : 'auto');
-    if (S.mode !== 'grid') $('vbody').scrollLeft = 0;
-    syncGridScroll();
+    var vk = S.mode + '|' + (f ? f.name : '');
+    if (vk !== S.viewKey) { S.viewKey = vk; $('vbody').scrollLeft = 0; }
+    applyCols();
     rebuildView();
     S.sel = -1;
     renderSummary(); renderSelBar(); renderHead(); renderRows(); renderDetail();
@@ -3965,7 +4068,7 @@ THE SOFTWARE.
   function renderHead() {
     var h = $('thead'); h.textContent = '';
     var cs = currentSort();
-    S.cols.forEach(function (c) {
+    S.cols.forEach(function (c, ci) {
       var d = el('div', 'th' + (c.num ? ' num' : '') + (c.k === 'chk' ? ' ck' : '') + (c.stk !== undefined ? ' stk' : ''));
       if (c.k === 'chk') {
         var cb = el('input'); cb.type = 'checkbox'; cb.id = 'chkAll'; cb.title = 'Tick or untick every visible value';
@@ -3979,10 +4082,36 @@ THE SOFTWARE.
       d.appendChild(document.createTextNode(c.label || ''));
       if (c.label && c.k === 'g') d.title = c.label + '. Click to sort';
       if (c.sort && cs.key === c.sort) d.appendChild(el('span', 'arr', (c.sort === 'value' || /^[bg]\d+$/.test(c.sort)) ? (cs.dir === 1 ? ' A→Z' : ' Z→A') : (cs.dir === 1 ? ' ▲' : ' ▼')));
+      if (colKey(c)) { var rz = el('span', 'rz'); rz.dataset.col = ci; rz.title = 'Drag to resize. Double-click to reset'; d.appendChild(rz); }
       h.appendChild(d);
     });
   }
+  $('thead').addEventListener('mousedown', function (e) {
+    var h = e.target.closest('.rz'); if (!h || e.button !== 0) return;
+    e.preventDefault(); e.stopPropagation();
+    var c = S.cols[+h.dataset.col], key = colKey(c), x0 = e.clientX, w0 = Math.round(h.parentNode.getBoundingClientRect().width);
+    if (!key) return;
+    h.classList.add('on'); document.body.classList.add('colresize');
+    function mv(ev) {
+      var w = Math.max(MIN_COLW, Math.min(2000, Math.round(w0 + ev.clientX - x0)));
+      S.colW[key] = w; c.w = c.k === 'v' ? 'minmax(' + w + 'px,1fr)' : w + 'px';
+      applyCols(); if (S.mode === 'grid') renderRows();
+    }
+    function up() {
+      document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up);
+      h.classList.remove('on'); document.body.classList.remove('colresize');
+      store('colw', JSON.stringify(S.colW));
+      S.justResized = true; setTimeout(function () { S.justResized = false; }, 0);
+    }
+    document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up);
+  });
+  $('thead').addEventListener('dblclick', function (e) {
+    var h = e.target.closest('.rz'); if (!h) return;
+    var key = colKey(S.cols[+h.dataset.col]); if (!key) return;
+    delete S.colW[key]; store('colw', JSON.stringify(S.colW)); relayout();
+  });
   $('thead').addEventListener('click', function (e) {
+    if (S.justResized || e.target.closest('.rz')) return;
     if (e.target.id === 'chkAll') {
       var on = e.target.checked;
       S.view.forEach(function (it) { if (on) S.checked.add(it.v); else S.checked.delete(it.v); });
@@ -4016,7 +4145,7 @@ THE SOFTWARE.
   function renderRows() {
     var body = $('vbody'), rowsEl = $('vrows'), n = S.view.length;
     $('vspacer').style.height = (n * ROW_H) + 'px';
-    $('vspacer').style.width = S.mode === 'grid' ? 'var(--gridw)' : '';
+    $('vspacer').style.width = 'var(--gridw)';
     rowsEl.textContent = '';
     if (!n) {
       rowsEl.style.transform = '';
@@ -4047,9 +4176,7 @@ THE SOFTWARE.
           if (S.mode !== 'pivot') {
             a.appendChild(iconBtn('exclude', ICON.exclude, 'Exclude rows with this value'));
             a.appendChild(iconBtn('regex', ICON.regex, 'Build a regex for this value'));
-            var lk = C.lookupFor(it.v);
-            if (lk) a.appendChild(iconBtn('lookup', ICON.lookup, 'Check ' + lk.target + ' on ' + lk.site + ' (opens a new tab; sends this value to that site)', 'lk'));
-            else { var slot = iconBtn('none', ICON.lookup, '', 'slot'); slot.tabIndex = -1; a.appendChild(slot); }
+            appendLookupIcons(a, C.lookupSet(C.classify(it.v), it.vals ? null : it.v));
           }
           r.appendChild(a); continue;
         }
@@ -4115,7 +4242,7 @@ THE SOFTWARE.
         case 'filter': filterItem(it, false); return;
         case 'exclude': filterItem(it, true); return;
         case 'regex': select(i); openRegexBuilder(it.v); return;
-        case 'lookup': openLookup(C.lookupFor(it.v)); return;
+        case 'lookup': openLookup(pickLookup(C.lookupSet(C.classify(it.v), it.vals ? null : it.v), btn)); return;
         case 'none': return;
       }
     }
@@ -4483,14 +4610,18 @@ THE SOFTWARE.
     { name: 'Cisco Talos', url: 'https://talosintelligence.com/reputation_center/lookup?search={value}', types: ['ip', 'domain'] }
   ];
   function lkTypeLabel(t) { var x = C.LK_TYPES.filter(function (y) { return y[0] === t; })[0]; return x ? x[1] : t; }
-  function saveLookups() { store('lookups', JSON.stringify(S.lookups)); C.setLookups(S.lookups); if (S.model && S.field) { renderRows(); renderDetail(); } }
+  function saveLookups() { store('lookups', JSON.stringify(S.lookups)); C.setLookups(S.lookups); if (S.model && S.field) { relayout(); renderDetail(); } }
+  function i18nIconHint() { return 'Shown in the value list next to the built-in lookup icon' + (S.lookups.length > MAX_LK_ICONS ? ' (the first ' + MAX_LK_ICONS + ' links get icons; all of them are in the bottom panel)' : '') + '.'; }
   function openLookupManager() {
     hideDecodeMenu();
     var wrap = el('div', 'lkm'), editIdx = -1;
-    var nm = el('input'), url = el('input'), all = el('input'), msg = el('span', 'hint'), boxes = {};
+    var nm = el('input'), url = el('input'), all = el('input'), ic = el('input'), icPrev = el('span', 'ib lk lkc lkprev'), msg = el('span', 'hint'), boxes = {};
+    ic.type = 'text'; ic.maxLength = 2; ic.placeholder = 'auto'; ic.className = 'lk-ic'; ic.title = 'One or two characters shown on the icon. Leave empty to use the initials of the name.';
+    function prev() { icPrev.textContent = C.lookupIcon(nm.value, ic.value); }
+    nm.addEventListener('input', prev); ic.addEventListener('input', prev);
     nm.type = 'text'; nm.placeholder = 'Name, for example Shodan'; url.type = 'text'; url.placeholder = 'https://www.shodan.io/host/{value}'; url.spellcheck = false; all.type = 'checkbox';
     function fill(l) {
-      nm.value = l ? l.name : ''; url.value = l ? l.url : ''; all.checked = !!(l && l.all);
+      nm.value = l ? l.name : ''; url.value = l ? l.url : ''; all.checked = !!(l && l.all); ic.value = l && l.icon ? l.icon : ''; prev();
       C.LK_TYPES.forEach(function (t) { boxes[t[0]].checked = !!(l && l.types.indexOf(t[0]) !== -1); });
       msg.textContent = ''; save.textContent = editIdx >= 0 ? 'Save changes' : 'Add link';
     }
@@ -4502,6 +4633,7 @@ THE SOFTWARE.
       if (!S.lookups.length) list.appendChild(el('div', 'muted', 'No links of your own yet.'));
       S.lookups.forEach(function (l, i) {
         var row = el('div', 'lk-row');
+        row.appendChild(el('span', 'ib lk lkc lkprev', C.lookupIcon(l.name, l.icon)));
         row.appendChild(el('b', '', l.name));
         row.appendChild(el('span', 'muted', l.types.map(lkTypeLabel).join(', ') + (l.all ? ' (also private and internal)' : '')));
         row.appendChild(el('code', '', l.url));
@@ -4512,6 +4644,8 @@ THE SOFTWARE.
       wrap.appendChild(list);
       var form = el('div', 'lk-form');
       var r1 = el('label', 'lk-f'); r1.appendChild(el('span', '', 'Name')); r1.appendChild(nm); form.appendChild(r1);
+      var ri = el('label', 'lk-f lk-fi'); ri.appendChild(el('span', '', 'Icon')); ri.appendChild(ic); ri.appendChild(icPrev);
+      ri.appendChild(el('span', 'muted', i18nIconHint())); form.appendChild(ri);
       var r2 = el('label', 'lk-f'); r2.appendChild(el('span', '', 'Link')); r2.appendChild(url); form.appendChild(r2);
       var r3 = el('div', 'lk-f'); r3.appendChild(el('span', '', 'Show for'));
       var tb = el('span', 'lk-types');
@@ -4534,6 +4668,7 @@ THE SOFTWARE.
     save.addEventListener('click', function () {
       var l = { name: nm.value.trim(), url: url.value.trim(), types: C.LK_TYPES.map(function (t) { return t[0]; }).filter(function (t) { return boxes[t].checked; }) };
       if (all.checked) l.all = true;
+      if (ic.value.trim()) l.icon = Array.from(ic.value.trim()).slice(0, 2).join('');
       if (!l.name) { msg.textContent = 'Give it a name.'; return; }
       if (!/^https?:\/\//i.test(l.url)) { msg.textContent = 'The link must start with https:// or http://'; return; }
       if (l.url.indexOf('{value}') === -1) { msg.textContent = 'Put {value} in the link where the value goes.'; return; }
@@ -4912,8 +5047,7 @@ THE SOFTWARE.
         var acts = el('td', 'acts');
         acts.appendChild(iconBtn('copy', ICON.copy, 'Copy'));
         acts.appendChild(iconBtn('find', ICON.find, 'Show it in its field'));
-        var lk = C.lookupUrl(o);
-        if (lk) acts.appendChild(iconBtn('lookup', ICON.lookup, 'Check ' + lk.target + ' on ' + lk.site + ' (opens a new tab; sends this value to that site)', 'lk'));
+        appendLookupIcons(acts, C.lookupSet(o, o.value));
         r.appendChild(acts); r.dataset.i = i;
         tbl.appendChild(r);
       });
@@ -4923,7 +5057,7 @@ THE SOFTWARE.
       var b = e.target.closest('[data-act]'); if (!b) return;
       var o = shown[+b.closest('tr').dataset.i]; if (!o) return;
       if (b.dataset.act === 'copy') copyOut(o.value).then(function (ok) { if (ok) toast('Copied' + (S.defang ? ' (defanged)' : '')); });
-      else if (b.dataset.act === 'lookup') openLookup(C.lookupUrl(o));
+      else if (b.dataset.act === 'lookup') openLookup(pickLookup(C.lookupSet(o, o.value), b));
       else if (b.dataset.act === 'find') findIoc(o);
     });
     cat.addEventListener('change', render);
@@ -5058,6 +5192,7 @@ THE SOFTWARE.
     ['Fields', [
       ['Field list', 'Each field with how many rows have a value and how many distinct values it has. Tags show arrays and mostly-IOC fields (IP, domain, hash, CVE, path...).'],
       ['Filter fields', 'Type to search field names. Arrow keys move through the list.'],
+      ['Add to grid view', 'Right-click a field (or press H on it) and pick Add to grid view, or Add and open grid view. The same menu removes it again.'],
       ['Hide fields', 'Eye icon, right-click or H on a field: hide it or everything under a parent name (meta.alert). Hide… manages the rules, with prefixes or * wildcards. Hidden fields still count in filters, searches, IOCs and exports.']
     ]],
     ['Views', [
@@ -5068,7 +5203,8 @@ THE SOFTWARE.
       ['Pivot', 'Combinations of this field with up to 5 more fields in the same row. + fields opens a picker: filter the list, tick several fields, Apply.'],
       ['Grid', 'Rows as a table with up to 30 columns you choose (+ columns). Row, Time and the first column stay in place while you scroll sideways. Click a header to sort.'],
       ['Search values', 'Plain text or a regex (tick Regex). In Grid it searches every column.'],
-      ['Sort', 'Click a column header; click again to reverse.']
+      ['Sort', 'Click a column header; click again to reverse.'],
+      ['Column widths', 'Drag the right edge of a column header to resize it. Double-click the edge to reset. Widths are remembered per view (grid and pivot columns by field name). The table scrolls sideways when the columns are wider than the window.']
     ]],
     ['Filtering', [
       ['Filter and exclude', 'Funnel icons on a row, Filter to this / Exclude this in the value panel, or tick several values (Space) and use Filter to these.'],
@@ -5089,7 +5225,7 @@ THE SOFTWARE.
       ['IOCs', 'Every IP, domain, URL, email, hash, CVE, ATT&CK ID, SID, registry key, file path and AWS ARN in the file (or the filtered rows), with the rows and fields it appears in. Copy or export the list, or jump to a value.'],
       ['Defang copies', 'When ticked, copied values have IPs, domains, URLs and emails defanged (hxxp://evil[.]com). Exports and query copies are never defanged.'],
       ['Built-in lookups', 'AbuseIPDB for public IPs, VirusTotal for public domains and file hashes, NVD for CVEs, MITRE ATT&CK for technique and tactic IDs.'],
-      ['Lookup links…', 'Add your own links with {value} where the value goes (Shodan, GreyNoise, urlscan, internal tools). Choose which kinds of value they apply to, including any value, and whether they also apply to private IPs and internal domains.'],
+      ['Lookup links…', 'Add your own links with {value} where the value goes (Shodan, GreyNoise, urlscan, internal tools). Choose which kinds of value they apply to, including any value, and whether they also apply to private IPs and internal domains. Each link gets a lettered icon (its initials, or one or two characters you choose) next to the built-in lookup icon in the value list and the IOC list; the first 4 links get icons, and every link is in the bottom panel.'],
       ['Privacy of lookups', 'A lookup opens only when you click it, in a new tab, and sends just that one value to that site.']
     ]],
     ['Highlight rules', [
@@ -5122,7 +5258,7 @@ THE SOFTWARE.
     ]],
     ['Privacy and offline use', [
       ['Offline', 'A Content-Security-Policy blocks every network request from the page. Files are read in this tab only; nothing is uploaded.'],
-      ['What is stored', 'Browser storage keeps preferences only: theme, tab, time zone, pane width, query format, and the rules and lists you create (hidden-field rules, highlight rules, lookup links, grid columns). Highlight rules contain the values you type into them; nothing is ever saved from the files themselves.'],
+      ['What is stored', 'Browser storage keeps preferences only: theme, tab, time zone, pane and column widths, query format, and the rules and lists you create (hidden-field rules, highlight rules, lookup links, grid columns). Highlight rules contain the values you type into them; nothing is ever saved from the files themselves.'],
       ['Self-test', 'Self-test runs the built-in checks for the CSV, JSON and Pipeline features.']
     ]]
   ];
