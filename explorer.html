@@ -43,25 +43,38 @@ label.chk input{margin:0;accent-color:var(--accent)}
 .spacer{flex:1}
 
 /* header */
-header.top{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--border);flex:none}
+header.top{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--border);flex:none}
 .brand{font-weight:650;font-size:14px;margin-right:4px;white-space:nowrap}
 .fileinfo{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .fileinfo b{color:var(--text);font-weight:600}
 .pill{border-radius:999px;padding:2px 10px;font-size:12px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);white-space:nowrap}
 .pill.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent;cursor:pointer;font-weight:600}
 .hsel{display:inline-flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
+header.top .hsel select{max-width:118px}
+header.top>*{flex:none}
+header.top>.fileinfo{flex:0 1 auto}
+header.top>.spacer{flex:1 1 0}
 .offline{font-size:12px;color:var(--ok);white-space:nowrap}
 
 /* filter bar */
-.filterbar{display:flex;align-items:center;gap:8px;padding:6px 14px;background:var(--accent-weak);border-bottom:1px solid var(--border);flex:none;flex-wrap:wrap}
+.filterbar{display:flex;align-items:center;gap:6px 8px;padding:5px 14px;background:var(--panel2);border-bottom:1px solid var(--border);flex:none;flex-wrap:wrap}
 .filterbar .lbl{font-weight:600}
 #chips{display:contents}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:2px 3px 2px 10px;max-width:520px}
 .chip.ex{border-color:var(--err);background:var(--err-bg)}
 .chip .k{color:var(--muted);white-space:nowrap}
 .chip .v{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chip button{border:0;background:none;cursor:pointer;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0;color:var(--muted);flex:none}
-.chip button:hover{background:var(--hover);color:var(--text)}
+.chip button.x{border:0;background:none;cursor:pointer;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0;color:var(--muted);flex:none}
+.chip button.x:hover{background:var(--hover);color:var(--text)}
+.chip .cb{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;min-width:0;max-width:100%;text-align:left}
+.chip .cb:hover .v{text-decoration:underline}
+.chip .cb:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.chip.off{opacity:.55;border-style:dashed}
+.chip.off .v{text-decoration:line-through}
+.filterbar .btn.small{padding:2px 8px}
+.filterbar #filterCount{white-space:nowrap}
+.btn.icon{padding-left:8px;padding-right:8px;font-size:15px;line-height:1}
+.btn.small.icon{font-size:14px;padding:1px 7px}
 
 /* layout */
 main{flex:1;display:grid;grid-template-columns:var(--left-w) 5px 1fr;min-height:0}
@@ -82,7 +95,10 @@ main{flex:1;display:grid;grid-template-columns:var(--left-w) 5px 1fr;min-height:
 .fi:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .fi.active{background:var(--sel);border-left-color:var(--accent)}
 .fi.dim{opacity:.45}
-.fi .nm{font-family:var(--mono);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi .nm{font-family:var(--mono);font-size:12.5px;display:flex;align-items:center;min-width:0;overflow:hidden;white-space:nowrap}
+.fi .nm .path{direction:rtl;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:0 1 auto}
+.fi .nm .path>bdi{direction:ltr;unicode-bidi:isolate}
+.fi .nm .badge{flex:none}
 .fi .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
 .fi .pre{color:var(--muted)}
 .badge{display:inline-block;font-family:var(--mono);font-size:10px;padding:0 4px;margin-left:6px;border-radius:4px;background:var(--accent-weak);color:var(--accent);vertical-align:1px}
@@ -141,10 +157,10 @@ body.colresize,body.colresize *{cursor:col-resize!important;user-select:none!imp
 .hlm .hl-form input[type=text]{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:5px 8px;outline:none;width:200px}
 .hlm .hl-sw{display:inline-flex;gap:4px}
 .vtoolbar{display:flex;align-items:center;gap:10px;padding:10px 14px 6px;flex-wrap:wrap;background:var(--panel)}
-.ftitle{min-width:0;flex:1 1 200px}
+.ftitle{min-width:0;flex:1 1 120px}
 .ftitle .nm{font-family:var(--mono);font-weight:650;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ftitle .kind{font-size:12px;color:var(--muted)}
-.vtoolbar input[type=search]{width:220px}
+.vtoolbar input[type=search]{width:170px}
 .toggle{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden}
 .toggle button{border:0;background:var(--panel);padding:5px 11px;cursor:pointer}
 .toggle button+button{border-left:1px solid var(--border)}
@@ -155,7 +171,7 @@ body.colresize,body.colresize *{cursor:col-resize!important;user-select:none!imp
 .selbar{display:flex;align-items:center;gap:8px;padding:6px 14px;background:var(--accent-weak);border-bottom:1px solid var(--border);flex-wrap:wrap}
 .selbar .n{font-weight:600;margin-right:4px}
 .thead,.vr{display:grid;grid-template-columns:var(--cols);align-items:center}
-.thead{background:var(--panel2);border-bottom:1px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);flex:none}
+.thead{background:var(--panel2);border-bottom:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted);flex:none}
 .th{padding:6px 12px;user-select:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .th[data-sort]{cursor:pointer}
 .th[data-sort]:hover{color:var(--text)}
@@ -189,7 +205,10 @@ body.colresize,body.colresize *{cursor:col-resize!important;user-select:none!imp
 
 /* detail */
 .detail{flex:none;border-top:1px solid var(--border);background:var(--panel2);display:flex;flex-direction:column;height:240px}
-.detail.collapsed{height:auto}
+.detail.collapsed{height:auto!important}
+.hsplit{flex:none;height:5px;cursor:row-resize;background:var(--border);opacity:.6}
+.hsplit:hover,.hsplit.drag{background:var(--accent);opacity:1}
+body.rowresize,body.rowresize *{cursor:row-resize!important;user-select:none!important}
 .detail.collapsed .dbody,.detail.collapsed .diocs,.detail.collapsed .dexplain,.detail.collapsed .ddecbar{display:none!important}
 .dhead{display:flex;align-items:center;gap:6px;padding:6px 14px;flex-wrap:wrap}
 .dhead .t{font-weight:600}
@@ -298,6 +317,33 @@ body.colresize,body.colresize *{cursor:col-resize!important;user-select:none!imp
 .qmenu button.qf:hover,.qmenu button.qf:focus-visible{background:var(--hover);outline:none}
 .qmenu pre{margin:4px 0 0;padding:6px 8px;background:var(--panel2);border-radius:6px;font-family:var(--mono);font-size:12px;white-space:pre-wrap;word-break:break-all;max-height:120px;overflow:auto}
 .qmenu label{padding:4px 8px}
+.qmenu.moremenu,.qmenu.exmenu{width:auto;min-width:220px}
+.qmenu.fqmenu{width:520px}
+.fqflavors{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.fqmenu pre{max-height:180px}
+.fqwarn{display:flex;flex-direction:column;gap:3px;font-size:12px;padding:2px 4px}
+.fqwarn .warn{color:var(--warn)}
+.fqwarn .warn::before{content:'⚠ '}
+.fqwarn .note{color:var(--muted)}
+.mbox.narrow{width:min(640px,94vw)}
+.fb .wide{width:100%;min-width:0;flex:1}
+.fb .row .fbv{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.fb textarea{min-height:90px}
+.fb .fberr{color:var(--err);min-height:0}
+.fb .fberr:empty,.fb .hint:empty{display:none}
+.fb .fbcount{font-weight:600}
+.fb .fbcount:empty{display:none}
+.fa{display:flex;flex-direction:column;gap:8px}
+.fa-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fa-top input[type=search]{flex:1;min-width:260px;font-family:var(--mono)}
+.fa-tbl{width:100%;border-collapse:collapse}
+.fa-tbl th,.fa-tbl td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+.fa-tbl th{font-size:12px;color:var(--muted);font-weight:600}
+.fa-tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.fa-tbl td.mono{font-family:var(--mono);font-size:12.5px;word-break:break-all}
+.fa-tbl td.v{font-family:var(--mono);font-size:12px;color:var(--muted);max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fa-tbl td.acts{white-space:nowrap}
+.fa-tbl td.acts .btn+.btn{margin-left:4px}
 .tm-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px 6px}
 .tm-row input[type=number]{width:80px;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:4px 7px;outline:none}
 #tmPreview{padding:4px 6px}
@@ -341,6 +387,12 @@ body.colresize,body.colresize *{cursor:col-resize!important;user-select:none!imp
 .rb .out{display:flex;gap:8px;align-items:center}
 .rb .out input{flex:1;font-family:var(--mono);font-size:13px;padding:7px 9px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;min-width:0}
 .rb .out input.bad{border-color:var(--err)}
+.rb .out select{flex:none}
+.rb .rbql{margin-top:10px}
+.rb .rbnotes{margin-top:4px}
+.rb .rbnotelist{margin:4px 0 0;padding-left:18px}
+.rb .rbnotelist:empty{display:none}
+.rb .rbnotelist li{margin:2px 0}
 .rb .test{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:8px 12px}
 .rb .test table td{font-family:var(--mono);font-size:12px;padding:3px 8px}
 .hint{font-size:12px;color:var(--muted)}
@@ -455,22 +507,26 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
   <div id="fileInfo" class="fileinfo csv-only">No file loaded</div>
   <button id="btnWarn" class="pill csv-only" hidden></button>
   <div class="spacer"></div>
-  <label id="timeWrap" class="hsel csv-only" hidden title="Column used for Time, First seen and Last seen. Timestamps without a time zone are read as UTC.">Time field <select id="timeSel"></select></label>
-  <label id="tzWrap" class="hsel csv-only" hidden title="Time zone for every time shown, copied and exported: UTC, this computer's local time, or a fixed offset. Parsing and filtering are not affected.">Show in <select id="tzSel"></select></label>
+  <label id="timeWrap" class="hsel csv-only" hidden title="Time field: the column used for Time, First seen and Last seen. Timestamps without a time zone are read as UTC.">Time <select id="timeSel"></select></label>
+  <label id="tzWrap" class="hsel csv-only" hidden title="Show times in: the time zone for every time shown, copied and exported (UTC, this computer's local time, or a fixed offset). Parsing and filtering are not affected.">Zone <select id="tzSel"></select></label>
   <button id="btnIocs" class="btn csv-only" hidden title="List every IP, domain, URL, email, hash and ARN found in the file (or in the filtered rows)">IOCs</button>
   <label class="chk csv-only" title="When on, copied values have IPs, domains, URLs and emails defanged: hxxp://evil[.]com, 8[.]8[.]8[.]8, bob[@]x[.]org. Exports and query copies are never defanged."><input type="checkbox" id="defang">Defang copies</label>
   <span class="offline" title="This page has no network access: a Content-Security-Policy blocks every outbound request, and files are read only inside this browser tab. The only exception is a reputation lookup you click yourself: it opens AbuseIPDB or VirusTotal in a new tab and sends that one IP or domain to that site.">&#9679; Offline</span>
   <button id="btnHelp" class="btn" title="What this tool can do, and its keyboard shortcuts (F1 or ?)">Help</button>
-  <button id="btnSelfTest" class="btn" title="Run the built-in acceptance tests">Self-test</button>
-  <button id="btnTheme" class="btn" title="Toggle dark mode">Dark mode</button>
+  <button id="btnMore" class="btn icon" title="More: dark mode, self-test, lookup links, highlight rules, hidden fields" aria-label="More options" aria-haspopup="menu">⋯</button>
 </header>
 
 <div id="filterBar" class="filterbar csv-only" hidden>
-  <span class="lbl">Filter:</span>
+  <button id="btnAddFilter" class="btn small primary" title="Add a filter: is, is one of, exists, contains, starts with, regex, range, in CIDR. Works on one field or on any field.">+ Add filter</button>
   <span id="chips"></span>
   <span id="filterCount" class="muted"></span>
-  <button id="btnExportRows" class="btn small" title="Save every column of the matching rows as CSV">Export these rows</button>
-  <button id="btnClearFilter" class="btn small">Clear filter</button>
+  <span class="spacer"></span>
+  <button id="btnUndo" class="btn small icon" title="Undo the last filter change (Ctrl+Z)" aria-label="Undo filter change" disabled>↶</button>
+  <button id="btnRedo" class="btn small icon" title="Redo the filter change (Ctrl+Y)" aria-label="Redo filter change" disabled>↷</button>
+  <button id="btnFindAll" class="btn small" title="Find which fields hold a value, across every field (Ctrl+Shift+F)">Find in all fields…</button>
+  <button id="btnFilterQuery" class="btn small" title="Copy every active filter as one query: Kibana KQL, Elastic Lucene, ES|QL, EQL, Splunk SPL or Sentinel KQL">Copy as query ▾</button>
+  <button id="btnExportRows" class="btn small" title="Save every column of the matching rows as CSV">Export rows</button>
+  <button id="btnClearFilter" class="btn small" title="Remove every filter (Ctrl+Z brings them back)">Clear all</button>
 </div>
 
 <main id="main" class="csv-only">
@@ -501,11 +557,10 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
         <span id="gridWrap" class="pivwrap" hidden></span>
         <input id="valSearch" type="search" placeholder="Search values…" autocomplete="off" spellcheck="false">
         <label class="chk" title="Treat the search text as a regular expression (case-insensitive)"><input type="checkbox" id="regex">Regex</label>
-        <span id="rareWrap" class="rarewrap" hidden title="Show only values (or combinations) found in at most this many rows: the long tail, where unusual activity tends to hide"><label class="chk"><input type="checkbox" id="rareOn">Rare only</label><span>≤</span><input type="number" id="rareN" min="1" value="2"><span>rows</span></span>
+        <button id="btnSearchFilter" class="btn small" hidden title="Filter to matches: turn this search into a filter, so every view and count follows it">Filter</button>
+        <span id="rareWrap" class="rarewrap" hidden title="Show only values (or combinations) found in at most this many rows: the long tail, where unusual activity tends to hide"><label class="chk"><input type="checkbox" id="rareOn">Rare only</label><span>≤</span><input type="number" id="rareN" min="1" value="2" aria-label="At most this many rows"></span>
         <label id="subnetWrap" class="hsel" hidden title="Group IP values into subnets, to spot activity from one range. Filtering on a group filters on all of its IPs.">Group IPs <select id="subnetSel"><option value="0">off</option><option value="24">/24 (IPv6 /64)</option><option value="16">/16 (IPv6 /48)</option><option value="8">/8 (IPv6 /32)</option></select></label>
-        <button id="btnCopyAll" class="btn">Copy all visible values</button>
-        <button id="btnExport" class="btn">Export CSV</button>
-        <label class="chk" title="Excel-safe export: values that start with = + - @ (and are not plain numbers) get a leading apostrophe, so attacker-controlled log text cannot run as an Excel formula."><input type="checkbox" id="excelSafe" checked>Excel-safe</label>
+        <button id="btnExportMenu" class="btn" title="Copy or export the values or rows shown" aria-haspopup="menu">Export ▾</button>
       </div>
       <div id="summary" class="summary"></div>
       <div id="selBar" class="selbar" hidden>
@@ -518,6 +573,7 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
       </div>
       <div id="thead" class="thead"></div>
       <div id="vbody" class="vbody" tabindex="0"><div id="vspacer"></div><div id="vrows" class="vrows"></div></div>
+      <div id="dSplit" class="hsplit" title="Drag to resize the value panel. Double-click to reset."></div>
       <div id="detail" class="detail">
         <div class="dhead">
           <span class="t" id="dTitle">No value selected</span>
@@ -605,14 +661,34 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
 
 <div id="qMenu" class="qmenu" hidden>
   <div class="qt" id="qmTitle">Copy as query</div>
-  <button class="qf" data-flavor="splunk">Splunk SPL</button>
   <button class="qf" data-flavor="kql">Kibana KQL</button>
   <button class="qf" data-flavor="lucene">Elastic Lucene</button>
+  <button class="qf" data-flavor="esql">Elastic ES|QL</button>
+  <button class="qf" data-flavor="eql">Elastic EQL</button>
+  <button class="qf" data-flavor="splunk">Splunk SPL</button>
   <button class="qf" data-flavor="sentinel">Microsoft Sentinel KQL</button>
   <label class="chk"><input type="checkbox" id="qmNot">Negate (NOT)</label>
   <pre id="qmPreview"></pre>
 </div>
 <div id="hMenu" class="qmenu" hidden></div>
+<div id="fqMenu" class="qmenu fqmenu" hidden role="menu" aria-label="Copy filters as query">
+  <div class="qt" id="fqTitle">Copy filters as query</div>
+  <div id="fqFlavors" class="fqflavors"></div>
+  <pre id="fqPreview"></pre>
+  <div id="fqWarn" class="fqwarn"></div>
+</div>
+<div id="moreMenu" class="qmenu moremenu" hidden role="menu" aria-label="More options">
+  <button id="btnTheme" class="qf" type="button" title="Toggle dark mode">Dark mode</button>
+  <button id="mmLookups" class="qf" type="button">Lookup links…</button>
+  <button id="mmHl" class="qf" type="button">Highlight rules…</button>
+  <button id="mmHide" class="qf" type="button">Hidden fields…</button>
+  <button id="btnSelfTest" class="qf" type="button" title="Run the built-in acceptance tests">Run self-test</button>
+</div>
+<div id="exMenu" class="qmenu exmenu" hidden role="menu" aria-label="Export">
+  <button id="btnCopyAll" class="qf" type="button">Copy all visible values</button>
+  <button id="btnExport" class="qf" type="button">Export CSV</button>
+  <label class="chk" title="Excel-safe export: values that start with = + - @ (and are not plain numbers) get a leading apostrophe, so attacker-controlled log text cannot run as an Excel formula."><input type="checkbox" id="excelSafe" checked>Excel-safe CSV</label>
+</div>
 <div id="decMenu" class="qmenu decmenu" hidden></div>
 <div id="pvMenu" class="qmenu pvmenu" hidden role="dialog" aria-label="Choose pivot fields"></div>
 <div id="gvMenu" class="qmenu gvmenu" hidden role="menu" aria-label="Saved grid views"></div>
@@ -1668,6 +1744,8 @@ THE SOFTWARE.
   var HTTP_STATUS = codeTable('100=Continue|101=Switching Protocols|200=OK|201=Created|202=Accepted|204=No Content|206=Partial Content|301=Moved Permanently|302=Found (redirect)|303=See Other|304=Not Modified|307=Temporary Redirect|308=Permanent Redirect|400=Bad Request|401=Unauthorized (not signed in)|403=Forbidden|404=Not Found|405=Method Not Allowed|407=Proxy Authentication Required|408=Request Timeout|409=Conflict|410=Gone|413=Payload Too Large|414=URI Too Long|415=Unsupported Media Type|418=I am a teapot|421=Misdirected Request|422=Unprocessable Content|429=Too Many Requests|431=Request Header Fields Too Large|451=Unavailable For Legal Reasons|500=Internal Server Error|501=Not Implemented|502=Bad Gateway|503=Service Unavailable|504=Gateway Timeout|505=HTTP Version Not Supported');
   var SID_WELL = codeTable('s-1-0-0=Nobody|s-1-1-0=Everyone|s-1-2-0=Local (users logged on locally)|s-1-3-0=Creator Owner|s-1-5-1=Dialup|s-1-5-2=Network|s-1-5-3=Batch|s-1-5-4=Interactive|s-1-5-6=Service|s-1-5-7=Anonymous logon|s-1-5-9=Enterprise Domain Controllers|s-1-5-10=Principal Self|s-1-5-11=Authenticated Users|s-1-5-13=Terminal Server users|s-1-5-14=Remote interactive logon|s-1-5-18=Local System (SYSTEM)|s-1-5-19=Local Service|s-1-5-20=Network Service|s-1-5-32-544=Administrators (built-in group)|s-1-5-32-545=Users (built-in group)|s-1-5-32-546=Guests (built-in group)|s-1-5-32-547=Power Users|s-1-5-32-548=Account Operators|s-1-5-32-549=Server Operators|s-1-5-32-550=Print Operators|s-1-5-32-551=Backup Operators|s-1-5-32-552=Replicators|s-1-5-32-555=Remote Desktop Users|s-1-5-32-556=Network Configuration Operators|s-1-5-32-562=Distributed COM Users|s-1-5-32-573=Event Log Readers|s-1-5-32-578=Hyper-V Administrators|s-1-5-32-580=Remote Management Users|s-1-5-64-10=NTLM authentication|s-1-5-64-14=SChannel authentication|s-1-5-64-21=Digest authentication|s-1-5-113=Local account|s-1-5-114=Local account and member of Administrators|s-1-16-0=Untrusted integrity level|s-1-16-4096=Low integrity level|s-1-16-8192=Medium integrity level|s-1-16-8448=Medium plus integrity level|s-1-16-12288=High integrity level (elevated)|s-1-16-16384=System integrity level|s-1-16-20480=Protected process integrity level');
   var SID_RID = codeTable('500=Built-in Administrator account|501=Guest account|502=krbtgt (Kerberos service account)|512=Domain Admins|513=Domain Users|514=Domain Guests|515=Domain Computers|516=Domain Controllers|517=Cert Publishers|518=Schema Admins|519=Enterprise Admins|520=Group Policy Creator Owners|521=Read-only Domain Controllers|522=Cloneable Domain Controllers|525=Protected Users|526=Key Admins|527=Enterprise Key Admins|553=RAS and IAS Servers|571=Allowed RODC Password Replication Group|572=Denied RODC Password Replication Group');
+  // Common Microsoft Entra ID sign-in result codes (ResultType, status.errorCode, AADSTS errors).
+  var AADSTS = codeTable('0=Success|16000=Account selection needed (more than one account signed in)|50011=Reply URL does not match the app registration|50020=User account from this identity provider does not exist in the tenant|50034=User account does not exist in the directory|50053=Account locked by Smart Lockout, or sign-in from a known malicious IP|50055=Password expired|50056=Invalid or empty password|50057=User account is disabled|50058=Silent sign-in failed: no session or user info|50072=User must enroll for a second factor (MFA registration)|50074=Strong authentication (MFA) required|50076=MFA required because of a location or configuration change|50079=User must register for MFA|50089=Flow token expired|50097=Device authentication required|50105=User is not assigned to a role for this application|50125=Sign-in interrupted by a password reset or registration|50126=Invalid username or password|50133=Session invalid: password expired or recently changed|50140=Interrupt: Keep me signed in prompt|50144=Active Directory password expired|50158=External security challenge not satisfied|50173=Grant expired or revoked: fresh sign-in needed|53000=Conditional Access: device must be managed or compliant|53001=Conditional Access: device must be domain joined|53003=Blocked by Conditional Access|53004=MFA registration blocked because of risk|65001=User or admin has not consented to the application|70008=Authorization code or refresh token expired or revoked|70044=Session expired (sign-in frequency check by Conditional Access)|81010=Seamless SSO failed: Kerberos ticket expired or invalid|90072=Account must be added as an external user in the tenant first|500121=MFA failed or was denied during strong authentication|700016=Application not found in the directory|7000215=Invalid client secret');
   var nameKind = new Map();
   function fieldKindOf(name) {
     var k = nameKind.get(name);
@@ -1677,6 +1755,8 @@ THE SOFTWARE.
       : /logon_?type$/.test(leaf) ? 'logon'
       : /ticket_?options$/.test(leaf) ? 'topt'
       : /(encryption|etype|enc_?type|cipher)/.test(leaf) ? 'etype'
+      : /(^|[._])result_?type$/.test(n) || (/(signin|sign_in|aad|entra|azuread|(^|\.)status\.)/.test(n) && /^error_?code$/.test(leaf)) ? 'aad'
+      : /(response_?code|http_?status|sc_status)/.test(leaf) || (/(^|[._])(http|response)([._]|$)/.test(n) && /(status|code)/.test(leaf)) ? 'http'
       : /(^|_)(failure_?code|result_?code|error_?code|status|sub_?status|substatus|failure_?reason|status_?code|statuscode)$/.test(leaf) ? 'status'
       : /(port$|^(dpt|spt|dport|sport)$)/.test(leaf) ? 'port'
       : /(response_?code|http_?status|sc_status|status_?code|statuscode|^status$)/.test(leaf) ? 'http'
@@ -1705,6 +1785,9 @@ THE SOFTWARE.
       out.push('Ticket options: ' + (fl.length ? fl.join(', ') : 'none set'));
     } else if (kind === 'status' && /^0x[0-9a-f]{1,2}$/i.test(v) && KRB_CODE[lv.replace(/^0x0*(?=[0-9a-f])/, '0x')]) out.push('Kerberos result ' + v + ': ' + KRB_CODE[lv.replace(/^0x0*(?=[0-9a-f])/, '0x')]);
     else if (kind === 'port' && /^\d{1,5}$/.test(v) && PORTS[String(+v)]) out.push('Port ' + (+v) + ': ' + PORTS[String(+v)]);
+    var aad = /^aadsts(\d{5,7})$/.exec(lv);
+    if (aad && AADSTS[aad[1]]) out.push('Entra ID AADSTS' + aad[1] + ': ' + AADSTS[aad[1]]);
+    else if (kind === 'aad' && /^\d{1,7}$/.test(v) && AADSTS[v]) out.push('Entra ID result ' + v + ': ' + AADSTS[v]);
     if ((kind === 'http' || kind === 'status') && /^[1-5]\d\d$/.test(v)) out.push('HTTP ' + v + ': ' + (HTTP_STATUS[v] || ['', 'Informational', 'Success', 'Redirect', 'Client error', 'Server error'][+v[0]]));
     return out;
   }
@@ -2126,7 +2209,460 @@ THE SOFTWARE.
       f = /^[A-Za-z_][A-Za-z0-9_]*$/.test(field) ? field : "['" + field.replace(/'/g, "\\'") + "']";
       return '| where ' + f + (one ? (negate ? ' != ' : ' == ') + qs[0] : (negate ? ' !in (' : ' in (') + qs.join(', ') + ')');
     }
+    if (flavor === 'esql' || flavor === 'eql') return filtersToQuery([{ field: field, values: values, exclude: !!negate }], flavor).text;
     throw new Error('unknown query flavor ' + flavor);
+  }
+
+  // ------------------------------------------------------------------ filters (Kibana-style)
+  // Filter shapes (all can carry exclude: true to invert, off: true to switch them off without removing them):
+  //   { field, values: [...] }                                   is / is one of (exact text)
+  //   { field, op: 'exists' }                                    exists (exclude: does not exist)
+  //   { field, op: 'contains' | 'starts' | 'regex', value, cs }  cs = match case; field '*' = any field
+  //   { field, op: 'range', min, max }                           numbers or IPv4 addresses, inclusive, either end optional
+  //   { field, op: 'cidr', values: ['10.0.0.0/8', ...] }         IPv4 and IPv6
+  //   { time: { from, to }, label }                              time window (epoch ms)
+  function filterOp(flt) { return (flt && flt.op) || 'is'; }
+  function numOf(v) {
+    var s = String(v).trim();
+    if (/^[+-]?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?([eE][+-]?\d+)?$/.test(s) || /^[+-]?\.\d+$/.test(s)) return Number(s.replace(/,/g, ''));
+    return NaN;
+  }
+  function ip4Num(v) {
+    var m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(String(v).trim());
+    if (!m) return NaN;
+    var n = 0;
+    for (var i = 1; i <= 4; i++) { var p = +m[i]; if (p > 255) return NaN; n = n * 256 + p; }
+    return n;
+  }
+  function ip6Big(v) {
+    var g = expandV6(String(v).trim()); if (!g) return null;
+    var b = BigInt(0);
+    for (var i = 0; i < 8; i++) b = (b << BigInt(16)) + BigInt(g[i]);
+    return b;
+  }
+  // "10.0.0.0/8", "10.1.2.3" (a /32), "2001:db8::/32" -> { v: 4|6, lo, hi, bits } or null.
+  function parseCidr(s) {
+    s = String(s).trim();
+    var slash = s.indexOf('/'), ip = slash === -1 ? s : s.slice(0, slash), bt = slash === -1 ? '' : s.slice(slash + 1);
+    if (slash !== -1 && !/^\d{1,3}$/.test(bt)) return null;
+    var a = ip4Num(ip);
+    if (a === a) {
+      var b = bt ? +bt : 32; if (b > 32) return null;
+      var size = Math.pow(2, 32 - b), lo = Math.floor(a / size) * size;
+      return { v: 4, lo: lo, hi: lo + size - 1, bits: b };
+    }
+    var x = ip.indexOf(':') !== -1 ? ip6Big(ip) : null;
+    if (x !== null) {
+      var b6 = bt ? +bt : 128; if (b6 > 128) return null;
+      var sh = BigInt(128 - b6), lo6 = (x >> sh) << sh;
+      return { v: 6, lo: lo6, hi: lo6 + (BigInt(1) << sh) - BigInt(1), bits: b6 };
+    }
+    return null;
+  }
+  function cidrTest(list) {
+    var nets = (list || []).map(parseCidr);
+    if (!nets.length || nets.some(function (x) { return !x; })) return null;
+    var has6 = nets.some(function (x) { return x.v === 6; });
+    return function (v) {
+      var a = ip4Num(v), i;
+      if (a === a) { for (i = 0; i < nets.length; i++) if (nets[i].v === 4 && a >= nets[i].lo && a <= nets[i].hi) return true; return false; }
+      if (!has6 || !/^[0-9A-Fa-f:]{2,39}$/.test(v)) return false;
+      var b = ip6Big(v); if (b === null) return false;
+      for (i = 0; i < nets.length; i++) if (nets[i].v === 6 && b >= nets[i].lo && b <= nets[i].hi) return true;
+      return false;
+    };
+  }
+  function rangeKind(min, max) {
+    var bounds = [min, max].map(function (x) { return x == null ? '' : String(x).trim(); }).filter(Boolean);
+    if (!bounds.length) return null;
+    if (bounds.every(function (b) { return ip4Num(b) === ip4Num(b); })) return 'ip';
+    if (bounds.every(function (b) { return numOf(b) === numOf(b); })) return 'num';
+    return null;
+  }
+  function rangeTest(min, max) {
+    var kind = rangeKind(min, max); if (!kind) return null;
+    var conv = kind === 'ip' ? ip4Num : numOf, lo = String(min == null ? '' : min).trim(), hi = String(max == null ? '' : max).trim();
+    var a = lo ? conv(lo) : -Infinity, z = hi ? conv(hi) : Infinity;
+    return function (v) { var x = conv(v); return x === x && x >= a && x <= z; };
+  }
+  // A test for one value, or null when the filter cannot run (empty text, bad regex, bad CIDR...).
+  function filterTest(flt) {
+    var op = filterOp(flt);
+    if (op === 'is') { var want = new Set(flt.values || [flt.value]); return function (v) { return want.has(v); }; }
+    if (op === 'exists') return function () { return true; };
+    if (op === 'contains' || op === 'starts') {
+      var needle = String(flt.value == null ? '' : flt.value); if (!needle) return null;
+      var cs = !!flt.cs; if (!cs) needle = needle.toLowerCase();
+      return op === 'contains'
+        ? function (v) { return (cs ? v : v.toLowerCase()).indexOf(needle) !== -1; }
+        : function (v) { return (cs ? v : v.toLowerCase()).lastIndexOf(needle, 0) === 0; };
+    }
+    if (op === 'regex') {
+      if (!flt.value) return null;
+      var re; try { re = new RegExp(flt.value, flt.cs ? '' : 'i'); } catch (e) { return null; }
+      return function (v) { return re.test(v); };
+    }
+    if (op === 'range') return rangeTest(flt.min, flt.max);
+    if (op === 'cidr') return cidrTest(flt.values);
+    return null;
+  }
+  function filterValid(flt) { return !!flt && (!!flt.time || (!!flt.field && filterTest(flt) !== null)); }
+  // Fields searched by an any-field filter: everything except the original text of JSON object columns and "(raw)" copies.
+  function anyFields(model) { return model.fields.filter(function (f) { return f.kind !== 'raw' && f.json !== 'object'; }); }
+  // Rows (0/1) where one filter's test is true for at least one value.
+  function filterHits(model, flt, test) {
+    var n = model.rowCount, hit = new Uint8Array(n);
+    var list = flt.field === '*' ? anyFields(model) : [model.byName.get(flt.field)];
+    list.forEach(function (f) {
+      if (!f) return;
+      var cache = new Map();
+      for (var i = 0; i < f.rows.length; i++) {
+        var v = f.vals[i], ok = cache.get(v);
+        if (ok === undefined) { ok = test(v) ? 1 : 0; cache.set(v, ok); }
+        if (ok) hit[f.rows[i]] = 1;
+      }
+    });
+    return hit;
+  }
+
+  // Search every field for text (or a regex): which fields hold it, in how many rows. For "which field is this value in?".
+  function searchAllFields(model, text, o) {
+    o = o || {};
+    var test;
+    if (o.regex) {
+      var re; try { re = new RegExp(text, o.cs ? '' : 'i'); } catch (e) { return { error: e.message, hits: [] }; }
+      test = function (v) { return re.test(v); };
+    } else {
+      var nd = o.cs ? String(text) : String(text).toLowerCase();
+      if (!nd) return { hits: [] };
+      test = function (v) { return (o.cs ? v : v.toLowerCase()).indexOf(nd) !== -1; };
+    }
+    var mask = o.mask, out = [];
+    anyFields(model).forEach(function (f) {
+      var cache = new Map(), rows = 0, lastR = -1, distinct = 0, samples = [];
+      for (var i = 0; i < f.rows.length; i++) {
+        var r = f.rows[i]; if (mask && !mask[r]) continue;
+        var v = f.vals[i], ok = cache.get(v);
+        if (ok === undefined) { ok = test(v); cache.set(v, ok); if (ok) { distinct++; if (samples.length < 3) samples.push(v); } }
+        if (ok && r !== lastR) { rows++; lastR = r; }
+      }
+      if (rows) out.push({ field: f.name, rows: rows, distinct: distinct, samples: samples });
+    });
+    out.sort(function (a, b) { return b.rows - a.rows || (a.field < b.field ? -1 : a.field > b.field ? 1 : 0); });
+    return { hits: out };
+  }
+
+  // ------------------------------------------------------------------ JavaScript regex -> Elastic (Lucene) regexp
+  // Elastic regex always matches the whole value (no ^ or $), has no \d \w \s shorthands, no lookarounds, no lazy
+  // quantifiers and no named groups, and treats " # @ & < > ~ as reserved. Returns { pattern, notes, error }.
+  function toElasticRegex(src0, o) {
+    o = o || {};
+    var notes = [], noted = {}, src = '', i = 0, n = 0;
+    function note(t) { if (!noted[t]) { noted[t] = 1; notes.push(t); } }
+    var SHC = { d: '0-9', w: 'A-Za-z0-9_', s: ' \t\r\n' };
+    var RES = '.?+*|{}[]()"\\#@&<>~';
+    function fold(ch) { return ch === ch.toLowerCase() ? ch.toUpperCase() : ch.toLowerCase(); }
+    function lit(ch) {
+      if (o.caseFold && /[A-Za-z]/.test(ch)) return '[' + ch.toLowerCase() + ch.toUpperCase() + ']';
+      return RES.indexOf(ch) !== -1 ? '\\' + ch : ch;
+    }
+    function clit(ch, noFold) {
+      var r = (']\\^-['.indexOf(ch) !== -1 || '"#@&<>~'.indexOf(ch) !== -1) ? '\\' + ch : ch;
+      if (!noFold && o.caseFold && /[A-Za-z]/.test(ch)) r += fold(ch);
+      return r;
+    }
+    // One escaped character after a backslash at position j (src[j-1] === '\\'): returns { ch, j } with j after it.
+    function escChar(j) {
+      var c = src[j];
+      if (c === 'n') return { ch: '\n', j: j + 1 };
+      if (c === 't') return { ch: '\t', j: j + 1 };
+      if (c === 'r') return { ch: '\r', j: j + 1 };
+      if (c === 'f') return { ch: '\f', j: j + 1 };
+      if (c === 'v') return { ch: '\v', j: j + 1 };
+      if (c === '0') return { ch: '\0', j: j + 1 };
+      if (c === 'x' && /^[0-9a-fA-F]{2}$/.test(src.substr(j + 1, 2))) return { ch: String.fromCharCode(parseInt(src.substr(j + 1, 2), 16)), j: j + 3 };
+      if (c === 'u' && /^[0-9a-fA-F]{4}$/.test(src.substr(j + 1, 4))) return { ch: String.fromCharCode(parseInt(src.substr(j + 1, 4), 16)), j: j + 5 };
+      return { ch: c, j: j + 1 };
+    }
+    function readClass() {
+      var j = i + 1, neg = false, parts = [];
+      if (src[j] === '^') { neg = true; j++; }
+      while (j < n && src[j] !== ']') {
+        var atom;
+        if (src[j] === '\\') {
+          var c = src[j + 1];
+          if (c === undefined) throw new Error('The regex ends with a lone backslash.');
+          if ('dws'.indexOf(c) !== -1) { parts.push(SHC[c]); j += 2; continue; }
+          if ('DWS'.indexOf(c) !== -1) throw new Error('\\' + c + ' inside [ ] cannot be written in Elastic regex. Rewrite it as a [^...] class.');
+          if (c === 'b') { atom = '\b'; j += 2; }
+          else { var e = escChar(j + 1); atom = e.ch; j = e.j; }
+        } else { atom = src[j]; j++; }
+        if (src[j] === '-' && j + 1 < n && src[j + 1] !== ']') {
+          var hi;
+          if (src[j + 1] === '\\') { var e2 = escChar(j + 2); hi = e2.ch; j = e2.j; } else { hi = src[j + 1]; j += 2; }
+          var r = clit(atom, true) + '-' + clit(hi, true);
+          if (o.caseFold && /[A-Za-z]/.test(atom) && /[A-Za-z]/.test(hi) && (atom === atom.toLowerCase()) === (hi === hi.toLowerCase())) r += clit(fold(atom), true) + '-' + clit(fold(hi), true);
+          parts.push(r); continue;
+        }
+        parts.push(clit(atom));
+      }
+      if (j >= n) throw new Error('A [ is not closed.');
+      i = j + 1;
+      return '[' + (neg ? '^' : '') + parts.join('') + ']';
+    }
+    // Top-level alternatives: in JavaScript ^ and $ bind to one alternative, so each is translated on its own.
+    function splitAlt(s) {
+      var depth = 0, cls = false, parts = [], from = 0;
+      for (var k = 0; k < s.length; k++) {
+        var ch = s[k];
+        if (ch === '\\') { k++; continue; }
+        if (cls) { if (ch === ']') cls = false; continue; }
+        if (ch === '[') cls = true; else if (ch === '(') depth++; else if (ch === ')') depth--;
+        else if (ch === '|' && depth === 0) { parts.push(s.slice(from, k)); from = k + 1; }
+      }
+      parts.push(s.slice(from));
+      return parts;
+    }
+    function one(part) {
+      src = part; i = 0; n = src.length;
+      var aStart = false, aEnd = false;
+      if (src[0] === '^') { aStart = true; i = 1; }
+      if (n > i && src[n - 1] === '$') {
+        var bs = 0; for (var k = n - 2; k >= 0 && src[k] === '\\'; k--) bs++;
+        if (bs % 2 === 0) { aEnd = true; n--; }
+      }
+      var out = '';
+      while (i < n) {
+        var ch = src[i];
+        if (ch === '\\') {
+          var c = src[i + 1];
+          if (c === undefined || i + 1 >= n) throw new Error('The regex ends with a lone backslash.');
+          if ('dws'.indexOf(c) !== -1) { out += '[' + SHC[c] + ']'; i += 2; continue; }
+          if ('DWS'.indexOf(c) !== -1) { out += '[^' + SHC[c.toLowerCase()] + ']'; i += 2; continue; }
+          if (c === 'b' || c === 'B') { note('Word boundaries (\\b) do not exist in Elastic regex and were removed.'); i += 2; continue; }
+          if (/[1-9]/.test(c) || c === 'k') throw new Error('Back-references are not supported in Elastic regex.');
+          var e = escChar(i + 1); out += lit(e.ch); i = e.j; continue;
+        }
+        if (ch === '[') { out += readClass(); continue; }
+        if (ch === '(') {
+          if (src[i + 1] === '?') {
+            var rest = src.slice(i);
+            if (/^\(\?<?[=!]/.test(rest)) throw new Error('Lookahead and lookbehind are not supported in Elastic regex.');
+            if (rest.lastIndexOf('(?:', 0) === 0) { out += '('; i += 3; continue; }
+            var mm = /^\(\?<([A-Za-z_][A-Za-z0-9_]*)>/.exec(rest);
+            if (mm) { note('Elastic regex has no named groups: (?<' + mm[1] + '>...) became a plain group.'); out += '('; i += mm[0].length; continue; }
+            throw new Error('Unsupported group: ' + rest.slice(0, 4));
+          }
+          out += '('; i++; continue;
+        }
+        if (ch === '*' || ch === '+' || ch === '?') {
+          out += ch; i++;
+          if (src[i] === '?' && i < n) { note('Lazy quantifiers (*?, +?) do not exist in Elastic regex and became greedy. The whole value is matched, so the result rarely changes.'); i++; }
+          continue;
+        }
+        if (ch === '{') {
+          var q = /^\{\d+(,\d*)?\}/.exec(src.slice(i, n));
+          if (q) { out += q[0]; i += q[0].length; if (src[i] === '?' && i < n) { note('Lazy quantifiers (*?, +?) do not exist in Elastic regex and became greedy. The whole value is matched, so the result rarely changes.'); i++; } continue; }
+          out += lit('{'); i++; continue;
+        }
+        if (ch === '.' || ch === '|' || ch === ')') { out += ch; i++; continue; }
+        if (ch === '^' || ch === '$') { note('Anchors inside the pattern were removed: Elastic regex always matches the whole value.'); i++; continue; }
+        out += lit(ch); i++;
+      }
+      if (!aStart) note('It starts with .* because the regex is not anchored to the start of the value (^). A leading .* is slow on large indices; anchor it if the value always starts this way.');
+      if (!aEnd && aStart) note('It ends with .* because the regex is not anchored to the end of the value ($).');
+      return (aStart ? '' : '.*') + out + (aEnd ? '' : '.*');
+    }
+    try {
+      var pattern = splitAlt(String(src0)).map(one).join('|');
+      if (o.caseFold) note('Letters were written as [aA] classes so the match ignores case.');
+      return { pattern: pattern, notes: notes, error: null };
+    } catch (err) {
+      return { pattern: '', notes: notes, error: err.message };
+    }
+  }
+
+  // ------------------------------------------------------------------ filters -> queries
+  var QUERY_FLAVORS = [['kql', 'Kibana KQL'], ['lucene', 'Elastic Lucene'], ['esql', 'Elastic ES|QL'], ['eql', 'Elastic EQL'], ['splunk', 'Splunk SPL'], ['sentinel', 'Microsoft Sentinel KQL']];
+  function kqlEsc(s) { return String(s).replace(/([\\():<>"*{}\s])/g, '\\$1'); }
+  function luceneEsc(s) { return String(s).replace(/([+\-=&|><!(){}[\]^"~*?:\\\/\s])/g, '\\$1'); }
+  function identOr(f, quote) { return /^[A-Za-z_][A-Za-z0-9_.]*$/.test(f) ? f : quote + f.split(quote).join(quote + quote) + quote; }
+  function splField(f) { return /^[A-Za-z_@][\w.@-]*$/.test(f) ? f : "'" + f.replace(/'/g, "\\'") + "'"; }
+  function snField(f) { return /^[A-Za-z_][A-Za-z0-9_]*$/.test(f) ? f : "['" + f.replace(/'/g, "\\'") + "']"; }
+  function tq(s) { s = String(s); return s.indexOf('"""') === -1 && !/"$/.test(s) ? '"""' + s + '"""' : qstr(s); }
+  function verbatim(s) { return '@"' + String(s).replace(/"/g, '""') + '"'; }
+  // Wrap in ( ) only when an and/or sits outside every bracket and quoted string.
+  function paren(e) {
+    var depth = 0, q = false;
+    for (var i = 0; i < e.length; i++) {
+      var ch = e[i];
+      if (q) { if (ch === '\\') i++; else if (ch === '"') q = false; continue; }
+      if (ch === '"') q = true; else if (ch === '(' || ch === '[') depth++; else if (ch === ')' || ch === ']') depth--;
+      else if (depth === 0 && ch === ' ' && /^ (and|or|AND|OR) /.test(e.slice(i, i + 5))) return '(' + e + ')';
+    }
+    return e;
+  }
+  function iso(t) { return new Date(t).toISOString(); }
+  function rangeVals(flt, quoteIp) {
+    var kind = rangeKind(flt.min, flt.max), lo = String(flt.min == null ? '' : flt.min).trim(), hi = String(flt.max == null ? '' : flt.max).trim();
+    function v(x) { return kind === 'num' ? String(numOf(x)) : quoteIp(x); }
+    return { kind: kind, lo: lo ? v(lo) : null, hi: hi ? v(hi) : null };
+  }
+  function opLabel(flt) {
+    var op = filterOp(flt);
+    return { is: 'is', exists: 'exists', contains: 'contains', starts: 'starts with', regex: 'matches regex', range: 'range', cidr: 'in CIDR' }[op] || op;
+  }
+  function whereName(flt) { return flt.field === '*' ? 'any field' : flt.field; }
+
+  function filterClause(flavor, flt, warn, o) {
+    var op = filterOp(flt), f = flt.field, any = f === '*', vals = flt.values || [flt.value], ex = !!flt.exclude, e = null, pipe = null;
+    var re = null, rx = null;
+    if (op === 'regex') {
+      re = flt.value;
+      if (flavor === 'lucene' || flavor === 'esql' || flavor === 'eql') {
+        rx = toElasticRegex(re, { caseFold: !flt.cs && flavor !== 'eql' });
+        if (rx.error) { warn.push('The regex on ' + whereName(flt) + ' cannot be written for ' + flavor.toUpperCase() + ': ' + rx.error); return null; }
+      }
+    }
+    if (op === 'range' && !rangeKind(flt.min, flt.max)) { warn.push('The range on ' + f + ' has no usable bounds and was left out.'); return null; }
+    if (flavor === 'kql') {
+      var kf = any ? null : kqlEsc(f);
+      if (op === 'is') e = kf + ': ' + (vals.length === 1 ? qstr(vals[0]) : '(' + vals.map(qstr).join(' or ') + ')');
+      else if (op === 'exists') e = kf + ': *';
+      else if (op === 'contains' || op === 'starts') {
+        var w = (op === 'contains' ? '*' : '') + kqlEsc(flt.value) + '*';
+        e = any ? w : kf + ': ' + w;
+        if (!flt.cs) warn.push('KQL wildcards are case-sensitive on keyword fields; this filter ignores case, so Kibana may find fewer rows.');
+      }
+      else if (op === 'regex') { warn.push('KQL has no regular expressions: the regex on ' + whereName(flt) + ' was left out. Use the Lucene or ES|QL output for it.'); return null; }
+      else if (op === 'range') { var kr = rangeVals(flt, qstr), kp = []; if (kr.lo) kp.push(kf + ' >= ' + kr.lo); if (kr.hi) kp.push(kf + ' <= ' + kr.hi); e = kp.length > 1 ? '(' + kp.join(' and ') + ')' : kp[0]; }
+      else if (op === 'cidr') { e = kf + ': ' + (vals.length === 1 ? qstr(vals[0]) : '(' + vals.map(qstr).join(' or ') + ')'); warn.push('CIDR matching in KQL works on ip-type fields only.'); }
+      return { expr: ex ? 'not ' + paren(e) : e };
+    }
+    if (flavor === 'lucene') {
+      var lf = any ? null : luceneEsc(f), pre = any ? '' : lf + ':';
+      if (op === 'is') e = pre + (vals.length === 1 ? qstr(vals[0]) : '(' + vals.map(qstr).join(' OR ') + ')');
+      else if (op === 'exists') e = '_exists_:' + lf;
+      else if (op === 'contains' || op === 'starts') {
+        e = pre + (op === 'contains' ? '*' : '') + luceneEsc(flt.value) + '*';
+        if (!flt.cs) warn.push('Lucene wildcards are case-sensitive on keyword fields; this filter ignores case, so Kibana may find fewer rows.');
+      }
+      else if (op === 'regex') e = pre + '/' + rx.pattern.replace(/\//g, '\\/') + '/';
+      else if (op === 'range') { var lr = rangeVals(flt, qstr); e = lf + ':[' + (lr.lo || '*') + ' TO ' + (lr.hi || '*') + ']'; }
+      else if (op === 'cidr') e = lf + ':' + (vals.length === 1 ? qstr(vals[0]) : '(' + vals.map(qstr).join(' OR ') + ')');
+      return { expr: ex ? 'NOT ' + paren(e) : e };
+    }
+    if (flavor === 'esql') {
+      if (any) { warn.push('ES|QL has no any-field search here: the filter on any field was left out.'); return null; }
+      var qf = identOr(f, '`');
+      if (o.isMulti && o.isMulti(f)) warn.push(f + ' holds several values in some rows. ES|QL comparisons on multi-value fields return null; add "| MV_EXPAND ' + qf + '" before the WHERE lines if rows go missing.');
+      if (op === 'is') e = vals.length === 1 ? qf + ' == ' + qstr(vals[0]) : qf + ' IN (' + vals.map(qstr).join(', ') + ')';
+      else if (op === 'exists') return { expr: qf + (ex ? ' IS NULL' : ' IS NOT NULL') };
+      else if (op === 'contains' || op === 'starts') {
+        var pat = (op === 'contains' ? '*' : '') + String(flt.value).replace(/([\\*?])/g, '\\$1') + '*';
+        e = flt.cs ? qf + ' LIKE ' + tq(pat) : 'TO_LOWER(' + qf + ') LIKE ' + tq(pat.toLowerCase());
+      }
+      else if (op === 'regex') { e = qf + ' RLIKE ' + tq(rx.pattern); }
+      else if (op === 'range') {
+        var er = rangeVals(flt, function (x) { return 'TO_IP(' + qstr(x) + ')'; }), ep = [];
+        if (er.lo) ep.push(qf + ' >= ' + er.lo); if (er.hi) ep.push(qf + ' <= ' + er.hi);
+        e = ep.join(' AND ');
+      }
+      else if (op === 'cidr') e = 'CIDR_MATCH(' + qf + ', ' + vals.map(qstr).join(', ') + ')';
+      return { expr: ex ? '(' + qf + ' IS NULL OR NOT (' + e + '))' : e };
+    }
+    if (flavor === 'eql') {
+      if (any) { warn.push('EQL has no any-field search: the filter on any field was left out.'); return null; }
+      var ef = identOr(f, '`');
+      if (op === 'is') {
+        if (vals.length === 1) e = ef + (ex ? ' != ' : ' == ') + qstr(vals[0]);
+        else e = ef + (ex ? ' not in (' : ' in (') + vals.map(qstr).join(', ') + ')';
+        return { expr: e };
+      }
+      if (op === 'exists') return { expr: ef + (ex ? ' == null' : ' != null') };
+      if (op === 'contains' || op === 'starts') {
+        if (/[*?]/.test(flt.value)) warn.push('The text for ' + f + ' contains * or ?, which EQL reads as wildcards.');
+        e = ef + (flt.cs ? ' like ' : ' like~ ') + qstr((op === 'contains' ? '*' : '') + flt.value + '*');
+      }
+      else if (op === 'regex') e = ef + (flt.cs ? ' regex ' : ' regex~ ') + tq(rx.pattern);
+      else if (op === 'range') {
+        var qr = rangeVals(flt, qstr);
+        if (qr.kind === 'ip') { warn.push('EQL cannot compare IP ranges: the range on ' + f + ' was left out. Use a CIDR filter instead.'); return null; }
+        var qp = []; if (qr.lo) qp.push(ef + ' >= ' + qr.lo); if (qr.hi) qp.push(ef + ' <= ' + qr.hi); e = qp.join(' and ');
+      }
+      else if (op === 'cidr') e = 'cidrMatch(' + ef + ', ' + vals.map(qstr).join(', ') + ')';
+      return { expr: ex ? 'not (' + e + ')' : e };
+    }
+    if (flavor === 'splunk') {
+      var sf = any ? null : splField(f);
+      if (op === 'is') e = vals.length === 1 ? sf + '=' + qstr(vals[0]) : sf + ' IN (' + vals.map(qstr).join(', ') + ')';
+      else if (op === 'exists') e = sf + '=*';
+      else if (op === 'contains' || op === 'starts') {
+        var sv = qstr((op === 'contains' ? '*' : '') + flt.value + '*');
+        e = any ? sv : sf + '=' + sv;
+        if (flt.cs) warn.push('Splunk field searches ignore case; use | where like(...) or | regex for a case-sensitive match on ' + whereName(flt) + '.');
+      }
+      else if (op === 'regex') { pipe = '| regex ' + (any ? '_raw' : sf) + (ex ? '!=' : '=') + '"' + ((flt.cs ? '' : '(?i)') + re).replace(/"/g, '\\"') + '"'; return { pipe: pipe }; }
+      else if (op === 'range') { var pr = rangeVals(flt, qstr), pp = []; if (pr.kind === 'ip') { warn.push('Splunk cannot compare IP ranges in search: the range on ' + f + ' was left out. Use a CIDR filter instead.'); return null; } if (pr.lo) pp.push(sf + '>=' + pr.lo); if (pr.hi) pp.push(sf + '<=' + pr.hi); e = pp.length > 1 ? '(' + pp.join(' ') + ')' : pp[0]; }
+      else if (op === 'cidr') e = vals.length === 1 ? sf + '=' + qstr(vals[0]) : '(' + vals.map(function (x) { return sf + '=' + qstr(x); }).join(' OR ') + ')';
+      return { expr: ex ? 'NOT ' + e : e };
+    }
+    if (flavor === 'sentinel') {
+      if (any) {
+        if (op === 'contains' || op === 'starts') return { pipe: (ex ? '| where not(* has ' : '| search ') + qstr(flt.value) + (ex ? ')' : '') };
+        warn.push('Sentinel has no any-field regex here: the filter on any field was left out.'); return null;
+      }
+      var nf = snField(f);
+      if (op === 'is') e = nf + (vals.length === 1 ? (ex ? ' != ' : ' == ') + qstr(vals[0]) : (ex ? ' !in (' : ' in (') + vals.map(qstr).join(', ') + ')');
+      else if (op === 'exists') e = (ex ? 'isempty(' : 'isnotempty(') + nf + ')';
+      else if (op === 'contains') e = nf + ' ' + (ex ? '!' : '') + (flt.cs ? 'contains_cs ' : 'contains ') + qstr(flt.value);
+      else if (op === 'starts') e = nf + ' ' + (ex ? '!' : '') + (flt.cs ? 'startswith_cs ' : 'startswith ') + qstr(flt.value);
+      else if (op === 'regex') { e = nf + ' matches regex ' + verbatim((flt.cs ? '' : '(?i)') + re); if (ex) e = 'not(' + e + ')'; }
+      else if (op === 'range') {
+        var nr = rangeVals(flt, qstr), np = [];
+        if (nr.kind === 'ip') { warn.push('Sentinel cannot compare IP ranges with >=: the range on ' + f + ' was left out. Use a CIDR filter instead.'); return null; }
+        if (nr.lo) np.push('todouble(' + nf + ') >= ' + nr.lo); if (nr.hi) np.push('todouble(' + nf + ') <= ' + nr.hi);
+        e = np.join(' and '); if (ex) e = 'not(' + e + ')';
+      }
+      else if (op === 'cidr') {
+        var v6 = vals.some(function (x) { return x.indexOf(':') !== -1; });
+        if (v6) warn.push('Sentinel ipv4_is_in_any_range only checks IPv4; use ipv6_is_in_range for IPv6 ranges.');
+        e = 'ipv4_is_in_any_range(' + nf + ', dynamic([' + vals.map(qstr).join(', ') + ']))'; if (ex) e = 'not(' + e + ')';
+      }
+      return { pipe: '| where ' + e };
+    }
+    throw new Error('unknown query flavor ' + flavor);
+  }
+  function timeClause(flavor, tm, tf, warn) {
+    var a = iso(tm.from), b = iso(tm.to);
+    if (flavor === 'kql') return { expr: '(' + kqlEsc(tf) + ' >= ' + qstr(a) + ' and ' + kqlEsc(tf) + ' <= ' + qstr(b) + ')' };
+    if (flavor === 'lucene') return { expr: luceneEsc(tf) + ':[' + qstr(a) + ' TO ' + qstr(b) + ']' };
+    if (flavor === 'esql') { var qf = identOr(tf, '`'); return { expr: qf + ' >= TO_DATETIME(' + qstr(a) + ') AND ' + qf + ' <= TO_DATETIME(' + qstr(b) + ')' }; }
+    if (flavor === 'eql') { warn.push('EQL takes the time range from the rule or the timeline: the time window (' + a + ' to ' + b + ') was left out.'); return null; }
+    if (flavor === 'splunk') return { expr: 'earliest=' + Math.floor(tm.from / 1000) + ' latest=' + (Math.floor(tm.to / 1000) + 1) };
+    if (flavor === 'sentinel') return { pipe: '| where ' + snField(tf) + ' between (datetime(' + a + ') .. datetime(' + b + '))' };
+    return null;
+  }
+  // The active filters as one query. o: { timeField, isMulti(field) }. Returns { text, warnings }.
+  function filtersToQuery(filters, flavor, o) {
+    o = o || {};
+    var parts = [], pipes = [], warn = [], seen = {};
+    (filters || []).forEach(function (flt) {
+      if (!flt || flt.off) return;
+      var c = flt.time ? timeClause(flavor, flt.time, o.timeField || '@timestamp', warn) : filterClause(flavor, flt, warn, o);
+      if (!c) return;
+      if (c.pipe) pipes.push(c.pipe); else parts.push(c.expr);
+    });
+    warn = warn.filter(function (w) { if (seen[w]) return false; seen[w] = 1; return true; });
+    var text;
+    if (flavor === 'kql') text = parts.map(paren).join(' and ');
+    else if (flavor === 'lucene') text = parts.map(paren).join(' AND ');
+    else if (flavor === 'esql') text = parts.map(function (p) { return '| WHERE ' + p; }).join('\n');
+    else if (flavor === 'eql') text = parts.length ? 'any where ' + parts.map(paren).join(' and ') : '';
+    else if (flavor === 'splunk') text = [parts.join(' ')].concat(pipes).filter(Boolean).join(' ');
+    else if (flavor === 'sentinel') text = pipes.join('\n');
+    else throw new Error('unknown query flavor ' + flavor);
+    return { text: text, warnings: warn };
   }
 
   // ------------------------------------------------------------------ pasted JSON
@@ -2533,22 +3069,23 @@ THE SOFTWARE.
     return items;
   }
 
-  // Rows that pass every filter. Filter: { field, values: [...], exclude: bool } (or the older { field, value }),
-  // or a time window { time: { from, to } } (epoch ms, inclusive; rows without a readable time are dropped).
-  // Include keeps rows that contain any of the values; exclude drops them.
+  // Rows that pass every filter that is switched on (filter shapes: see filterOp above). A time filter drops rows
+  // without a readable time. Include keeps rows where the test holds for any value; exclude drops them.
+  // A filter that cannot run (bad regex or CIDR) is skipped.
   function buildMask(model, filters) {
-    if (!filters || !filters.length) return null;
+    var live = (filters || []).filter(function (f) { return f && !f.off; });
+    if (!live.length) return null;
     var n = model.rowCount, mask = new Uint8Array(n).fill(1);
-    for (var x = 0; x < filters.length; x++) {
-      var flt = filters[x];
+    for (var x = 0; x < live.length; x++) {
+      var flt = live[x];
       if (flt.time) {
         var rt = model.rowTime;
         for (var r0 = 0; r0 < n; r0++) { var tt = rt ? rt[r0] : NaN; if (!(tt >= flt.time.from && tt <= flt.time.to)) mask[r0] = 0; }
         continue;
       }
-      var f = model.byName.get(flt.field), want = new Set(flt.values || [flt.value]);
-      var hit = new Uint8Array(n);
-      if (f) for (var i = 0; i < f.rows.length; i++) if (want.has(f.vals[i])) hit[f.rows[i]] = 1;
+      var test = filterTest(flt);
+      if (!test) continue;
+      var hit = filterHits(model, flt, test);
       for (var r = 0; r < n; r++) if (flt.exclude ? hit[r] : !hit[r]) mask[r] = 0;
     }
     return mask;
@@ -3179,6 +3716,52 @@ THE SOFTWARE.
       T('Query: Sentinel KQL', q.f === "| where ['alert.title'] in (\"a\", \"b\")" && q.g === '| where SrcIp != "1.2.3.4"', [q.f, q.g].join(' | '));
     });
 
+    safe('Filter builder', function () {
+      var m = analyze('time,user,ip,code,cmd\n2026-01-01T00:00:00Z,alice,10.1.2.3,404,powershell -enc AAA\n2026-01-01T00:01:00Z,Bob,192.168.1.5,200,whoami\n2026-01-01T00:02:00Z,carol,8.8.8.8,503,\n2026-01-01T00:03:00Z,,2001:db8::5,301,cmd /c Mimikatz\n');
+      function rows(fl) { var k = buildMask(m, fl), o = []; for (var i = 0; i < k.length; i++) if (k[i]) o.push(i); return o; }
+      T('Filter: is, is one of, is not', eq(rows([{ field: 'user', values: ['alice', 'Bob'] }]), [0, 1]) && eq(rows([{ field: 'user', values: ['alice'], exclude: true }]), [1, 2, 3]));
+      T('Filter: exists and does not exist', eq(rows([{ field: 'cmd', op: 'exists' }]), [0, 1, 3]) && eq(rows([{ field: 'user', op: 'exists', exclude: true }]), [3]));
+      T('Filter: contains and starts with ignore case unless Match case is on', eq(rows([{ field: 'cmd', op: 'contains', value: 'MIMI' }]), [3]) && eq(rows([{ field: 'cmd', op: 'contains', value: 'MIMI', cs: true }]), []) && eq(rows([{ field: 'user', op: 'starts', value: 'b' }]), [1]));
+      T('Filter: regex, and a bad regex is skipped', eq(rows([{ field: 'cmd', op: 'regex', value: '-enc\\s' }]), [0]) && eq(rows([{ field: 'cmd', op: 'regex', value: '(' }]), [0, 1, 2, 3]));
+      T('Filter: number range, either end optional, can be inverted', eq(rows([{ field: 'code', op: 'range', min: '400', max: '499' }]), [0]) && eq(rows([{ field: 'code', op: 'range', min: '300' }]), [0, 2, 3]) && eq(rows([{ field: 'code', op: 'range', min: '400', exclude: true }]), [1, 3]));
+      T('Filter: IP address range', eq(rows([{ field: 'ip', op: 'range', min: '10.0.0.0', max: '10.255.255.255' }]), [0]) && rangeKind('10.0.0.0', '') === 'ip' && rangeKind('1,000', '') === 'num' && rangeKind('x', '') === null);
+      T('Filter: in CIDR, IPv4 and IPv6, several ranges', eq(rows([{ field: 'ip', op: 'cidr', values: ['10.0.0.0/8', '192.168.0.0/16'] }]), [0, 1]) && eq(rows([{ field: 'ip', op: 'cidr', values: ['2001:db8::/32'] }]), [3]) && eq(rows([{ field: 'ip', op: 'cidr', values: ['10.0.0.0/8', '192.168.0.0/16', '2001:db8::/32'], exclude: true }]), [2]));
+      T('Filter: a bad CIDR is not valid, a bare IP is a /32', !filterValid({ field: 'ip', op: 'cidr', values: ['10.0.0.0/33'] }) && !filterValid({ field: 'ip', op: 'cidr', values: ['nope'] }) && filterValid({ field: 'ip', op: 'cidr', values: ['10.1.2.3'] }) && parseCidr('10.1.2.3').bits === 32);
+      T('Filter: any field', eq(rows([{ field: '*', op: 'contains', value: 'whoami' }]), [1]) && eq(rows([{ field: '*', op: 'contains', value: '8.8' }]), [2]));
+      T('Filter: switched-off filters are ignored', buildMask(m, [{ field: 'user', values: ['alice'], off: true }]) === null && eq(rows([{ field: 'user', values: ['alice'], off: true }, { field: 'code', values: ['200'] }]), [1]));
+      var s = searchAllFields(m, '8.8'), s2 = searchAllFields(m, '^(alice|bob)$', { regex: true });
+      T('Search all fields: finds the fields that hold the text', s.hits.length === 1 && s.hits[0].field === 'ip' && s.hits[0].rows === 1, JSON.stringify(s.hits));
+      T('Search all fields: regex ignores case, bad regex reports an error', s2.hits.length === 1 && s2.hits[0].rows === 2 && !!searchAllFields(m, '(', { regex: true }).error, JSON.stringify(s2.hits));
+    });
+
+    safe('Filters as queries', function () {
+      var fl = [{ field: 'source.ip', values: ['10.0.0.1', '10.0.0.2'] }, { field: 'user.name', values: ['bob'], exclude: true }, { field: 'host.name', op: 'exists' }, { field: 'http.response.status_code', op: 'range', min: '400', max: '499' }, { field: 'source.ip', op: 'cidr', values: ['10.0.0.0/8'] }, { field: 'x', values: ['y'], off: true }];
+      var k = filtersToQuery(fl, 'kql').text, l = filtersToQuery(fl, 'lucene').text, e = filtersToQuery(fl, 'esql').text, q = filtersToQuery(fl, 'eql').text, sp = filtersToQuery(fl, 'splunk').text;
+      T('Filters as KQL', k === 'source.ip: ("10.0.0.1" or "10.0.0.2") and not user.name: "bob" and host.name: * and (http.response.status_code >= 400 and http.response.status_code <= 499) and source.ip: "10.0.0.0/8"', k);
+      T('Filters as Lucene', l === 'source.ip:("10.0.0.1" OR "10.0.0.2") AND NOT user.name:"bob" AND _exists_:host.name AND http.response.status_code:[400 TO 499] AND source.ip:"10.0.0.0/8"', l);
+      T('Filters as ES|QL (not-equal keeps rows where the field is empty)', e === '| WHERE source.ip IN ("10.0.0.1", "10.0.0.2")\n| WHERE (user.name IS NULL OR NOT (user.name == "bob"))\n| WHERE host.name IS NOT NULL\n| WHERE http.response.status_code >= 400 AND http.response.status_code <= 499\n| WHERE CIDR_MATCH(source.ip, "10.0.0.0/8")', e);
+      T('Filters as EQL', q === 'any where source.ip in ("10.0.0.1", "10.0.0.2") and user.name != "bob" and host.name != null and (http.response.status_code >= 400 and http.response.status_code <= 499) and cidrMatch(source.ip, "10.0.0.0/8")', q);
+      T('Filters as Splunk and Sentinel', sp === 'source.ip IN ("10.0.0.1", "10.0.0.2") NOT user.name="bob" host.name=* (http.response.status_code>=400 http.response.status_code<=499) source.ip="10.0.0.0/8"' && filtersToQuery([{ field: 'user.name', op: 'contains', value: 'adm' }], 'sentinel').text === "| where ['user.name'] contains \"adm\"", sp);
+      var rk = filtersToQuery([{ field: 'url', op: 'regex', value: '^https?://x\\.com/\\d+$' }], 'kql'), rl = filtersToQuery([{ field: 'url', op: 'regex', value: '^https?://x\\.com/\\d+$', cs: true }], 'lucene').text;
+      T('Filters: KQL leaves a regex out with a warning, Lucene translates it', rk.text === '' && /no regular expressions/.test(rk.warnings[0]) && rl === 'url:/https?:\\/\\/x\\.com\\/[0-9]+/', rl);
+      T('Per-value copy as ES|QL and EQL', toQuery('esql', 'event.code', ['4625']) === '| WHERE event.code == "4625"' && toQuery('eql', 'event.code', ['4624', '4625'], true) === 'any where event.code not in ("4624", "4625")');
+      T('Time filter as KQL and Splunk', filtersToQuery([{ time: { from: H(0), to: H(1) } }], 'kql', { timeField: '@timestamp' }).text === '(@timestamp >= "2026-01-01T00:00:00.000Z" and @timestamp <= "2026-01-01T01:00:00.000Z")' && filtersToQuery([{ time: { from: H(0), to: H(1) } }], 'splunk').text === 'earliest=1767225600 latest=1767229201');
+    });
+
+    safe('Elastic regex', function () {
+      function er(x, o) { return toElasticRegex(x, o).pattern; }
+      T('Elastic regex: \\d becomes [0-9], ^ and $ are dropped', er('^\\d{3}-\\d+$') === '[0-9]{3}-[0-9]+', er('^\\d{3}-\\d+$'));
+      T('Elastic regex: an open side gets .*, with a note about speed', er('foo') === '.*foo.*' && er('^foo') === 'foo.*' && /slow/.test(toElasticRegex('foo').notes.join(' ')));
+      T('Elastic regex: reserved @ # & < > ~ " are escaped', er('^a@b#c&d<e>f~g"h$') === 'a\\@b\\#c\\&d\\<e\\>f\\~g\\"h', er('^a@b#c&d<e>f~g"h$'));
+      T('Elastic regex: \\w and \\s inside and outside classes', er('^[\\w.-]+\\s$') === '[A-Za-z0-9_.\\-]+[ \t\r\n]', JSON.stringify(er('^[\\w.-]+\\s$')));
+      T('Elastic regex: named group, lazy quantifier and \\b are simplified with notes', er('^(?<id>a+?)\\b$') === '(a+)' && toElasticRegex('^(?<id>a+?)\\b$').notes.length === 3, er('^(?<id>a+?)\\b$'));
+      T('Elastic regex: lookaround and back-references are refused', !!toElasticRegex('(?=a)b').error && !!toElasticRegex('(a)\\1').error);
+      T('Elastic regex: each top-level alternative keeps its own anchors', er('^a|b$') === 'a.*|.*b' && er('^(GET|POST)$') === '(GET|POST)');
+      T('Elastic regex: ignore case writes letter classes', er('^Ab1$', { caseFold: true }) === '[aA][bB]1' && er('^[a-c]$', { caseFold: true }) === '[a-cA-C]', er('^[a-c]$', { caseFold: true }));
+      T('Field kind: HTTP status before Windows status, Entra result codes', fieldKindOf('http.response.status_code') === 'http' && fieldKindOf('winlog.event_data.Status') === 'status' && fieldKindOf('properties.status.errorCode') === 'aad' && fieldKindOf('ResultType') === 'aad');
+      T('Explain: Entra AADSTS codes', /Invalid username or password/.test(explain('ResultType', '50126').join()) && /Conditional Access/.test(explain('message', 'AADSTS53003').join()) && /Not Found/.test(explain('http.response.status_code', '404').join()), explain('http.response.status_code', '404').join());
+    });
+
     safe('Delimiters', function () {
       var m = analyze('a\tb\n1\t"x\ty"\n');
       T('Tab-delimited file detected', m.delimiter === '\t' && stats(field(m, 'b')).counts.has('x\ty'), JSON.stringify(m.columns));
@@ -3197,7 +3780,8 @@ THE SOFTWARE.
     lookupList: lookupList, lookupSet: lookupSet, lookupIcon: lookupIcon, setLookups: setLookups, validLookup: validLookup, LK_TYPES: LK_TYPES, subnetKey: subnetKey, gridEntries: gridEntries, rowValues: rowValues,
     rowHighlights: rowHighlights, valueHighlight: valueHighlight, hlTest: hlTest, HL_COLORS: HL_COLORS,
     extractIocs: extractIocs, extractAll: extractAll, classify: classify, lookupUrl: lookupUrl, lookupFor: lookupFor,
-    defang: defang, IOC_LABEL: IOC_LABEL, toQuery: toQuery,
+    defang: defang, IOC_LABEL: IOC_LABEL, toQuery: toQuery, QUERY_FLAVORS: QUERY_FLAVORS, filtersToQuery: filtersToQuery, toElasticRegex: toElasticRegex,
+    filterOp: filterOp, filterTest: filterTest, filterValid: filterValid, opLabel: opLabel, parseCidr: parseCidr, rangeKind: rangeKind, numOf: numOf, ip4Num: ip4Num, searchAllFields: searchAllFields,
     buildRegex: buildRegex, groupName: groupName, selfTest: selfTest,
     samples: { sample: SAMPLE, malformed: MALFORMED, plain: PLAIN, kibana: KIBANA }
   };
@@ -3231,7 +3815,8 @@ THE SOFTWARE.
     hide: (function () { try { var h = JSON.parse(localStorage.getItem('cfe.hide') || '[]'); return Array.isArray(h) ? h.filter(function (x) { return typeof x === 'string'; }) : []; } catch (e) { return []; } })(), showHidden: false,
     model: null, fileName: '', encoding: '', field: null, mode: 'all', pivotFields: [], search: '', regex: false,
     sortKey: null, sortDir: null, filters: [], mask: null, maskN: 0, view: [], viewErr: null,
-    sel: -1, fieldSearch: '', statsCache: new Map(), detailCollapsed: false, checked: new Set(), defang: false, cols: []
+    sel: -1, fieldSearch: '', statsCache: new Map(), detailCollapsed: false, checked: new Set(), defang: false, cols: [],
+    fUndo: [], fRedo: [], fLast: '[]'
   };
 
   // ---------- helpers
@@ -3448,6 +4033,7 @@ THE SOFTWARE.
   function setModel(name, m, encoding) {
     S.model = m; S.fileName = name; S.encoding = encoding;
     S.filters = []; S.mask = null; S.maskN = 0; S.statsCache = new Map(); S.checked = new Set();
+    S.fUndo = []; S.fRedo = []; S.fLast = '[]';
     S.field = null; S.search = ''; $('valSearch').value = ''; S.pivotFields = []; S.dec = null;
     recomputeHighlights();
     var info = $('fileInfo'); info.textContent = '';
@@ -3460,10 +4046,10 @@ THE SOFTWARE.
     info.appendChild(document.createTextNode('  ·  ' + bits.join('  ·  ')));
     info.title = name + '\n' + bits.join(', ') + '\nParsed in ' + m.loadMs + ' ms';
     var w = $('btnWarn'); w.hidden = false;
-    w.textContent = plural(m.warnings.length, 'parse warning');
+    w.textContent = plural(m.warnings.length, 'warning');
     w.className = m.warnings.length ? 'pill warn' : 'pill';
     w.disabled = !m.warnings.length;
-    w.title = m.warnings.length ? 'Click to see which rows' : 'Every cell parsed cleanly';
+    w.title = m.warnings.length ? 'Parse warnings: click to see which rows did not parse cleanly' : 'No parse warnings: every cell parsed cleanly';
     // time field selector
     var ts = $('timeSel'); ts.textContent = '';
     var none = el('option', '', '(none)'); none.value = ''; ts.appendChild(none);
@@ -3529,16 +4115,17 @@ THE SOFTWARE.
       var b = el('button', 'fi' + (hid ? ' hid' : '')); b.type = 'button'; b.dataset.id = f.id;
       if (f === S.field) b.classList.add('active');
       if (st.filled === 0) b.classList.add('dim');
-      var nm = el('span', 'nm');
+      var nm = el('span', 'nm'), path = el('span', 'path'), bd = el('bdi');
+      path.appendChild(bd); nm.appendChild(path);
+      var dotted = function (t) { var k = t.lastIndexOf('.'); if (k > 0 && k < t.length - 1) { bd.appendChild(el('span', 'pre', t.slice(0, k + 1))); bd.appendChild(document.createTextNode(t.slice(k + 1))); } else bd.appendChild(document.createTextNode(t)); };
       if (f.kind === 'sub') {
         nm.style.paddingLeft = (Math.min(f.depth, 6) * 12) + 'px';
-        nm.appendChild(el('span', 'pre', f.column));
-        nm.appendChild(document.createTextNode(f.name.slice(f.column.length)));
+        dotted(f.name);
       } else if (f.kind === 'raw') {
-        nm.appendChild(document.createTextNode(f.column));
-        nm.appendChild(el('span', 'pre', ' (raw)'));
+        dotted(f.column);
+        bd.appendChild(el('span', 'pre', ' (raw)'));
       } else {
-        nm.appendChild(document.createTextNode(f.name));
+        dotted(f.name);
         if (f.json) nm.appendChild(el('span', 'badge', f.json === 'array' ? '[ ]' : f.json === 'object' ? '{ }' : '{ [ ]'));
       }
       if (f.kind === 'column' && f.name === S.model.timeCol) nm.appendChild(el('span', 'badge tm', 'time'));
@@ -3592,6 +4179,14 @@ THE SOFTWARE.
     hideQueryMenu(); hideTimeMenu();
     var menu = $('hMenu'); menu.textContent = '';
     if (S.model && f.kind !== 'raw') {
+      menu.appendChild(el('div', 'qt', 'Filter'));
+      [['Add filter on this field…', '', function () { openFilterEditor(null, { field: f.name, values: [''] }); }],
+       ['Rows where it has a value', 'exists', function () { pushFilter({ field: f.name, op: 'exists', exclude: false }); }],
+       ['Rows where it is empty', 'does not exist', function () { pushFilter({ field: f.name, op: 'exists', exclude: true }); }]].forEach(function (x) {
+        var fb = el('button', 'qf', x[0]); fb.type = 'button'; if (x[1]) fb.appendChild(el('span', 'c', x[1]));
+        fb.addEventListener('click', function () { hideHideMenu(); x[2](); });
+        menu.appendChild(fb);
+      });
       menu.appendChild(el('div', 'qt', 'Grid view'));
       var gcols = gridColsNow(), gi = gcols.indexOf(f.name), full = gi === -1 && gcols.length >= MAX_GRID;
       var gb = el('button', 'qf', gi === -1 ? 'Add to grid view' : 'Remove from grid view'); gb.type = 'button';
@@ -4174,7 +4769,7 @@ THE SOFTWARE.
       if (t) c.push({ k: 't', label: 'Time (' + C.tzLabel() + ')', w: '150px', sort: 'time', cls: 'tm' });
       c.push({ k: 'v', label: 'Value', w: 'minmax(0,1fr)', sort: 'value', cls: 'val' }, ACT);
     } else if (S.mode === 'dedup') {
-      c.push({ k: 'chk', w: '34px' }, { k: 'c', label: 'Count', w: '72px', num: 1, sort: 'count', title: 'Occurrences (a value repeated inside one row counts each time)' },
+      c.push({ k: 'chk', w: '34px' }, { k: 'c', label: 'Count', w: '80px', num: 1, sort: 'count', title: 'Occurrences (a value repeated inside one row counts each time)' },
         { k: 'n', label: 'Rows', w: '64px', num: 1, sort: 'rows', title: 'Rows that contain the value' });
       if (subnetActive()) c.push({ k: 'k', label: 'IPs', w: '56px', num: 1, title: 'Distinct IPs in the group' });
       if (t) c.push({ k: 'first', label: 'First seen', w: '150px', sort: 'first', cls: 'tm' }, { k: 'last', label: 'Last seen', w: '150px', sort: 'last', cls: 'tm' });
@@ -4245,6 +4840,7 @@ THE SOFTWARE.
 
   function renderSummary() {
     var s = $('summary'); s.textContent = '';
+    $('btnSearchFilter').hidden = !S.search || !S.field || S.mode === 'pivot';
     if (!S.field) return;
     var st = fieldStats(S.field), empty = totalRows() - st.filled;
     function b(t) { s.appendChild(el('b', '', t)); }
@@ -4394,7 +4990,8 @@ THE SOFTWARE.
         }
         var s = el('span', (c.num ? 'num' : '') + (c.cls ? ' ' + c.cls : '') + (c.k === 'b' && it.bs[c.idx] === null ? ' empty' : '') + (c.stk !== undefined ? ' stk' : ''), cellText(c, it));
         if (c.stk !== undefined) s.style.left = c.stk + 'px';
-        if (c.k === 'g' && it.cells[c.idx] !== null) { var gv = it.cells[c.idx], gx = C.explain(c.label, gv); s.title = c.label + ': ' + (gv.length > 1500 ? gv.slice(0, 1500) + '…' : gv) + (gx.length ? '\n\n' + gx.join('\n') : ''); }
+        if (c.k === 'g') s.dataset.g = c.label;
+        if (c.k === 'g' && it.cells[c.idx] !== null) { var gv = it.cells[c.idx], gx = C.explain(c.label, gv); s.title = c.label + ': ' + (gv.length > 1500 ? gv.slice(0, 1500) + '…' : gv) + (gx.length ? '\n\n' + gx.join('\n') : '') + '\n\nRight-click to filter, exclude, copy or look up'; }
         if (c.k === 'v') { s.title = it.v.length > 1500 ? it.v.slice(0, 1500) + '…' : it.v; if (!it.vals) addExplain(s, S.field.name, it.v); }
         if (c.k === 'b' && it.bs[c.idx] !== null) { var bv = it.bs[c.idx]; s.title = c.label + ': ' + (bv.length > 1500 ? bv.slice(0, 1500) + '…' : bv); addExplain(s, S.pivotFields[c.idx], bv); }
         r.appendChild(s);
@@ -4493,7 +5090,7 @@ THE SOFTWARE.
   $('selClear').addEventListener('click', function () { S.checked = new Set(); renderSelBar(); renderHead(); renderRows(); });
 
   // ---------- query menu
-  var Q = { field: '', values: [], flavor: load('qflavor') || 'splunk' };
+  var Q = { field: '', values: [], flavor: load('qflavor') || 'kql' };
   function qPreview(flavor) { Q.shown = flavor; $('qmPreview').textContent = C.toQuery(flavor, Q.field, Q.values, $('qmNot').checked); }
   function showQueryMenu(anchor, field, values) {
     if (!values.length) return;
@@ -4913,7 +5510,7 @@ THE SOFTWARE.
   });
   $('dToggle').addEventListener('click', function () {
     S.detailCollapsed = !S.detailCollapsed;
-    $('detail').classList.toggle('collapsed', S.detailCollapsed);
+    $('detail').classList.toggle('collapsed', S.detailCollapsed); $('dSplit').hidden = S.detailCollapsed;
     this.textContent = S.detailCollapsed ? 'Show' : 'Hide';
     renderRows();
   });
@@ -4928,8 +5525,8 @@ THE SOFTWARE.
     openRegexBuilder(it.v, a, b);
   });
 
-  function openRegexBuilder(value, selStart, selEnd) {
-    var f = S.field, len = value.length;
+  function openRegexBuilder(value, selStart, selEnd, fieldOverride) {
+    var f = fieldOverride || S.field, len = value.length;
     var leaf = f ? f.name.replace(/ \[json.*\]$| \(raw\)$/, '').split('.').pop() : 'value';
     var B = { start: 0, end: len, pattern: 'literal', flexible: false, before: 0, after: 0, anchorStart: true, anchorEnd: true, genContext: false, capture: false, name: C.groupName(leaf) };
     var last = null;
@@ -4976,14 +5573,21 @@ THE SOFTWARE.
     var btnCopy = el('button', 'btn primary', 'Copy regex'), btnUse = el('button', 'btn', 'Search values with it');
     btnUse.title = 'Put this regex in the value search box (Regex ticked)';
     out.appendChild(outIn); out.appendChild(btnCopy); out.appendChild(btnUse); sec3.appendChild(out);
-    var splunk = el('div', 'out'); splunk.style.marginTop = '6px';
-    var spIn = el('input'); spIn.readOnly = true; spIn.spellcheck = false; var btnSp = el('button', 'btn', 'Copy rex');
-    splunk.appendChild(spIn); splunk.appendChild(btnSp); sec3.appendChild(splunk);
+    sec3.appendChild(el('div', 'lbl rbql', 'As a search'));
+    var splunk = el('div', 'out');
+    var flSel = el('select'); flSel.title = 'Search language for the line below';
+    [['lucene', 'Elastic Lucene'], ['esql', 'Elastic ES|QL'], ['eql', 'Elastic EQL'], ['splunk', 'Splunk SPL'], ['sentinel', 'Sentinel KQL']].forEach(function (x) { opt(flSel, x[0], x[1]); });
+    flSel.value = load('rxflavor') || 'lucene';
+    var spIn = el('input'); spIn.readOnly = true; spIn.spellcheck = false; var btnSp = el('button', 'btn', 'Copy');
+    var cCi = chk('Ignore case', 'Elastic regex is case-sensitive: this writes letters as [aA] classes. Splunk and Sentinel get (?i).');
+    splunk.appendChild(flSel); splunk.appendChild(spIn); splunk.appendChild(btnSp); sec3.appendChild(splunk);
+    var flRow = el('div', 'row rbnotes'); flRow.appendChild(cCi.label); sec3.appendChild(flRow);
+    var flNotes = el('ul', 'hint rbnotelist'); sec3.appendChild(flNotes);
     var outErr = el('div', 'hint'); sec3.appendChild(outErr);
     wrap.appendChild(sec3);
 
     var test = el('div', 'test'); wrap.appendChild(test);
-    wrap.appendChild(el('div', 'hint', 'The regex uses syntax that works in JavaScript, PCRE and Splunk. Testing below is case-sensitive, like Splunk. The value search box ignores case.'));
+    wrap.appendChild(el('div', 'hint', 'The regex above works in JavaScript, PCRE and Splunk. The Elastic forms are translated: Elastic regex always matches the whole value, has no \\d or lookarounds, and is case-sensitive. Testing below is case-sensitive; the value search box ignores case.'));
 
     function setSel(a, b) {
       if (b <= a) { a = 0; b = len; }
@@ -5021,8 +5625,20 @@ THE SOFTWARE.
       last = r;
       outIn.value = r.source; outIn.classList.toggle('bad', !!r.error);
       outErr.textContent = r.error ? 'Invalid regex: ' + r.error : '';
-      splunk.hidden = !B.capture;
-      spIn.value = '| rex field=' + (f ? queryField(f) : 'field') + ' "' + r.source.replace(/"/g, '\\"') + '"';
+      var fname = f ? queryField(f) : 'field', flav = flSel.value, ci = cCi.input.checked, notes = [];
+      flNotes.textContent = '';
+      if (r.error) spIn.value = '';
+      else if (flav === 'splunk' && B.capture) spIn.value = '| rex field=' + fname + ' "' + (ci ? '(?i)' : '') + r.source.replace(/"/g, '\\"') + '"';
+      else if (flav === 'sentinel' && B.capture) spIn.value = '| extend ' + C.groupName(B.name) + ' = extract(@"' + (ci ? '(?i)' : '') + r.source.replace(/\(\?<[A-Za-z_][A-Za-z0-9_]*>/, '(').replace(/"/g, '""') + '", 1, ' + (/^[A-Za-z_][A-Za-z0-9_]*$/.test(fname) ? fname : "['" + fname.replace(/'/g, "\\'") + "']") + ')';
+      else {
+        var qq = C.filtersToQuery([{ field: fname, op: 'regex', value: r.source, cs: !ci }], flav);
+        spIn.value = qq.text; notes = qq.warnings.slice();
+        if (flav === 'lucene' || flav === 'esql' || flav === 'eql') { var tr = C.toElasticRegex(r.source, { caseFold: ci && flav !== 'eql' }); if (!tr.error) notes = tr.notes.concat(notes); }
+        if (flav === 'eql' && ci) notes.push('EQL uses regex~ to ignore case.');
+      }
+      if ((flav === 'lucene' || flav === 'esql' || flav === 'eql') && B.capture) notes.push('Elastic searches cannot extract a capture group; the group only groups. Use a grok or dissect processor, or ES|QL GROK, to extract.');
+      notes.forEach(function (x) { flNotes.appendChild(el('li', '', x)); });
+      btnSp.disabled = !spIn.value;
       btnUse.disabled = btnCopy.disabled = !!r.error;
       clearTimeout(testTimer); testTimer = setTimeout(function () { runTest(r); }, 120);
     }
@@ -5084,6 +5700,8 @@ THE SOFTWARE.
     nameIn.addEventListener('input', function () { B.name = nameIn.value; update(); });
     btnCopy.addEventListener('click', function () { copyText(last.source).then(function (ok) { if (ok) flashButton(btnCopy, 'Copied ✓'); else toast('Copy failed', true); }); });
     btnSp.addEventListener('click', function () { copyText(spIn.value).then(function (ok) { if (ok) flashButton(btnSp, 'Copied ✓'); else toast('Copy failed', true); }); });
+    flSel.addEventListener('change', function () { store('rxflavor', flSel.value); update(); });
+    cCi.input.addEventListener('change', update);
     btnUse.addEventListener('click', function () { closeModal(); setSearch(last.source, true); });
 
     if (selStart != null && selEnd > selStart) setSel(selStart, selEnd); else sync();
@@ -5169,6 +5787,8 @@ THE SOFTWARE.
     applyFilters();
   }
   function applyFilters() {
+    var cur = JSON.stringify(S.filters);
+    if (cur !== S.fLast) { S.fUndo.push(S.fLast); if (S.fUndo.length > 100) S.fUndo.shift(); S.fRedo = []; S.fLast = cur; }
     S.mask = C.buildMask(S.model, S.filters);
     S.maskN = S.mask ? C.maskCount(S.mask) : 0;
     S.statsCache = new Map();
@@ -5177,28 +5797,30 @@ THE SOFTWARE.
   }
   function renderFilterBar() {
     var bar = $('filterBar'), chips = $('chips'); chips.textContent = '';
-    bar.hidden = !S.filters.length;
+    bar.hidden = !S.model;
+    if (!S.model) return;
+    var live = S.filters.filter(function (f) { return !f.off; }).length;
     S.filters.forEach(function (f, i) {
-      if (f.time) {
-        var tc = el('span', 'chip'); tc.title = 'Time window: ' + f.label + '\nRows without a readable time are left out.';
-        tc.appendChild(el('span', 'k', 'Time'));
-        tc.appendChild(el('span', 'v', C.fmtTime(f.time.from) + ' to ' + C.fmtTime(f.time.to) + ' ' + C.tzLabel()));
-        var tx = el('button', '', '×'); tx.type = 'button'; tx.title = 'Remove this filter'; tx.dataset.i = i;
-        tc.appendChild(tx); chips.appendChild(tc); return;
-      }
-      var many = f.values.length > 1;
-      var c = el('span', 'chip' + (f.exclude ? ' ex' : ''));
-      c.title = f.field + (f.exclude ? ' is none of:\n' : ' is one of:\n') + f.values.slice(0, 25).map(function (v) { return '  ' + clip(v, 120); }).join('\n') + (f.values.length > 25 ? '\n  …' : '');
-      c.appendChild(el('span', 'k', f.field + ' ' + (f.exclude ? (many ? 'is none of' : '≠') : (many ? 'is one of' : '='))));
-      c.appendChild(el('span', 'v', many ? fmt(f.values.length) + ' values' : oneLine(f.values[0])));
-      var x = el('button', '', '×'); x.type = 'button'; x.title = 'Remove this filter'; x.dataset.i = i;
+      var p = chipParts(f);
+      var c = el('span', 'chip' + (f.exclude ? ' ex' : '') + (f.off ? ' off' : ''));
+      var cb = el('button', 'cb'); cb.type = 'button'; cb.dataset.m = i;
+      cb.title = (f.off ? '(switched off) ' : '') + p.title + '\n\nClick to edit, invert, switch off or copy as query';
+      cb.appendChild(el('span', 'k', p.k)); cb.appendChild(el('span', 'v', p.v));
+      c.appendChild(cb);
+      var x = el('button', 'x', '×'); x.type = 'button'; x.title = 'Remove this filter'; x.setAttribute('aria-label', 'Remove filter: ' + p.k + ' ' + p.v); x.dataset.i = i;
       c.appendChild(x); chips.appendChild(c);
     });
-    $('filterCount').textContent = S.filters.length ? plural(S.maskN, 'row') + ' of ' + fmt(S.model.rowCount) + ' match' : '';
+    $('filterCount').textContent = live ? plural(S.maskN, 'row') + ' of ' + fmt(S.model.rowCount) + ' match' : S.filters.length ? 'All filters are switched off' : 'No filters';
+    $('btnClearFilter').disabled = !S.filters.length;
+    $('btnExportRows').disabled = !S.mask;
+    $('btnFilterQuery').disabled = !live;
+    $('btnUndo').disabled = !S.fUndo.length; $('btnRedo').disabled = !S.fRedo.length;
   }
   $('chips').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-i]'); if (!b) return;
-    S.filters.splice(+b.dataset.i, 1); applyFilters();
+    var x = e.target.closest('button[data-i]');
+    if (x) { S.filters.splice(+x.dataset.i, 1); applyFilters(); return; }
+    var m = e.target.closest('button[data-m]');
+    if (m) { e.stopPropagation(); showChipMenu(+m.dataset.m, m); }
   });
   $('btnClearFilter').addEventListener('click', function () { S.filters = []; applyFilters(); });
   $('btnExportRows').addEventListener('click', function () {
@@ -5206,6 +5828,420 @@ THE SOFTWARE.
     var csv = '\uFEFF' + C.exportRowsCSV(S.model, S.mask, $('excelSafe').checked);
     saveFile(safeName(S.fileName) + '_filtered_' + S.maskN + '_rows.csv', csv, this);
   });
+
+  // ---------- filter builder (Kibana-style)
+  var FOPS = [
+    ['is', 'is', 'is', false], ['isnot', 'is not', 'is', true], ['oneof', 'is one of', 'is', false], ['notoneof', 'is not one of', 'is', true],
+    ['exists', 'exists', 'exists', false], ['notexists', 'does not exist', 'exists', true],
+    ['contains', 'contains', 'contains', false], ['notcontains', 'does not contain', 'contains', true],
+    ['starts', 'starts with', 'starts', false], ['notstarts', 'does not start with', 'starts', true],
+    ['regex', 'matches regex', 'regex', false], ['notregex', 'does not match regex', 'regex', true],
+    ['range', 'is between', 'range', false], ['notrange', 'is not between', 'range', true],
+    ['cidr', 'is in CIDR range', 'cidr', false], ['notcidr', 'is not in CIDR range', 'cidr', true]
+  ];
+  var FOP_HINT = {
+    is: 'The exact value, as shown in the value list.',
+    oneof: 'One value per line. Rows with any of them match.',
+    exists: 'Rows where this field has a value.',
+    notexists: 'Rows where this field is empty or missing.',
+    contains: 'Text anywhere in the value. Ignores case unless Match case is ticked.',
+    starts: 'Text at the start of the value. Ignores case unless Match case is ticked.',
+    regex: 'JavaScript regex, found anywhere in the value (anchor with ^ and $). Ignores case unless Match case is ticked.',
+    range: 'Numbers (1,000 is fine) or IPv4 addresses. Both ends count. Leave one end blank for no limit.',
+    cidr: 'One range per line, IPv4 or IPv6, for example 10.0.0.0/8 or 2001:db8::/32. A bare IP means that one address.'
+  };
+  function fopOf(key) { for (var i = 0; i < FOPS.length; i++) if (FOPS[i][0] === key) return FOPS[i]; return FOPS[0]; }
+  function fopKey(f) {
+    var op = C.filterOp(f), ex = !!f.exclude;
+    if (op === 'is') return (f.values || []).length > 1 ? (ex ? 'notoneof' : 'oneof') : (ex ? 'isnot' : 'is');
+    for (var i = 0; i < FOPS.length; i++) if (FOPS[i][2] === op && FOPS[i][3] === ex && FOPS[i][0] !== 'oneof' && FOPS[i][0] !== 'notoneof') return FOPS[i][0];
+    return 'is';
+  }
+  function fieldLabel(name) { return name === '*' ? 'any field' : name; }
+  function lineList(t) { var seen = new Set(); return String(t).split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { if (!s || seen.has(s)) return false; seen.add(s); return true; }); }
+  function chipParts(f) {
+    if (f.time) return { k: 'Time', v: C.fmtTime(f.time.from) + ' to ' + C.fmtTime(f.time.to) + ' ' + C.tzLabel(), title: 'Time window: ' + f.label + '\nRows without a readable time are left out.' };
+    var op = C.filterOp(f), ex = !!f.exclude, fl = fieldLabel(f.field), k, v, title = '';
+    if (op === 'is') {
+      var vals = f.values || [f.value], many = vals.length > 1;
+      k = fl + ' ' + (ex ? (many ? 'is none of' : '≠') : (many ? 'is one of' : '='));
+      v = many ? fmt(vals.length) + ' values' : vals[0];
+      title = f.field + (ex ? ' is none of:\n' : ' is one of:\n') + vals.slice(0, 25).map(function (x) { return '  ' + clip(x, 120); }).join('\n') + (vals.length > 25 ? '\n  …' : '');
+    } else if (op === 'exists') { k = fl; v = ex ? 'does not exist' : 'exists'; }
+    else if (op === 'range') { k = fl + (ex ? ' not in range' : ' in range'); v = f.min && f.max ? f.min + ' to ' + f.max : f.min ? '≥ ' + f.min : '≤ ' + f.max; }
+    else if (op === 'cidr') { k = fl + (ex ? ' not in' : ' in'); v = f.values.join(', '); }
+    else {
+      k = fl + ' ' + (ex ? { contains: 'does not contain', starts: 'does not start with', regex: 'does not match' }[op] : { contains: 'contains', starts: 'starts with', regex: 'matches' }[op]);
+      v = op === 'regex' ? '/' + f.value + '/' + (f.cs ? '' : 'i') : f.value + (f.cs ? ' (match case)' : '');
+    }
+    return { k: k, v: oneLine(v), title: title || k + ' ' + v };
+  }
+  function sameFilter(a, b) {
+    function norm(f) { var c = JSON.parse(JSON.stringify(f)); delete c.off; c.exclude = !!c.exclude; if (c.values) c.values = c.values.slice().sort(); return JSON.stringify(Object.keys(c).sort().map(function (k) { return [k, c[k]]; })); }
+    return norm(a) === norm(b);
+  }
+  function pushFilter(f) {
+    if (S.filters.some(function (x) { return !x.time && sameFilter(x, f); })) { toast('That filter is already on'); return false; }
+    S.filters.push(f); S.checked = new Set(); applyFilters(); return true;
+  }
+  function topValues(name, n) {
+    var f = S.model && S.model.byName.get(name); if (!f) return [];
+    var arr = []; fieldStats(f).counts.forEach(function (c, v) { arr.push([c, v]); });
+    arr.sort(function (a, b) { return b[0] - a[0]; });
+    return arr.slice(0, n).map(function (x) { return x[1]; });
+  }
+  function openFilterEditor(idx, pre) {
+    if (!S.model) return;
+    var editing = idx !== null && idx !== undefined && S.filters[idx] && !S.filters[idx].time;
+    var f0 = editing ? S.filters[idx] : (pre || { field: S.field ? S.field.name : '', values: [''] });
+    var wrap = el('div', 'rb fb'), grid = el('div', 'grid');
+    function rowOf(k, nodes) { var kk = el('div', 'k', k), d = el('div', 'row'); nodes.forEach(function (n) { d.appendChild(n); }); grid.appendChild(kk); grid.appendChild(d); return d; }
+    function txt(cls, ph) { var i = el('input', cls || ''); i.type = 'text'; i.spellcheck = false; i.autocomplete = 'off'; if (ph) i.placeholder = ph; return i; }
+    var fin = txt('wide mono', 'Field name, or * for any field'), fdl = el('datalist');
+    fdl.id = 'fbFields'; fin.setAttribute('list', 'fbFields'); fin.value = f0.field || '';
+    var anyO = el('option'); anyO.value = '*'; anyO.label = 'any field'; fdl.appendChild(anyO);
+    S.model.fields.forEach(function (f) { if (f.kind !== 'raw') { var o = el('option'); o.value = f.name; fdl.appendChild(o); } });
+    rowOf('Field', [fin, fdl]);
+    var opSel = el('select');
+    FOPS.forEach(function (o) { var op = el('option', '', o[1]); op.value = o[0]; opSel.appendChild(op); });
+    opSel.value = fopKey(f0);
+    rowOf('Operator', [opSel]);
+    var vSingle = el('span', 'fbv'), vin = txt('wide mono'), vdl = el('datalist');
+    vdl.id = 'fbVals'; vin.setAttribute('list', 'fbVals'); vSingle.appendChild(vin); vSingle.appendChild(vdl);
+    var vMulti = el('span', 'fbv'), vta = el('textarea', 'mono'); vta.rows = 5; vta.spellcheck = false; vMulti.appendChild(vta);
+    var vRange = el('span', 'fbv'), rmin = txt('mono', 'from'), rmax = txt('mono', 'to');
+    vRange.appendChild(rmin); vRange.appendChild(el('span', 'muted', 'to')); vRange.appendChild(rmax);
+    var vNone = el('span', 'fbv muted', 'No value needed.');
+    var vRow = rowOf('Value', [vSingle, vMulti, vRange, vNone]);
+    var csL = el('label', 'chk'), csIn = el('input'); csIn.type = 'checkbox'; csL.appendChild(csIn); csL.appendChild(document.createTextNode('Match case'));
+    var optRow = rowOf('', [csL]);
+    wrap.appendChild(grid);
+    var hint = el('div', 'hint'), err = el('div', 'hint fberr'), cnt = el('div', 'fbcount');
+    wrap.appendChild(hint); wrap.appendChild(err); wrap.appendChild(cnt);
+    var foot = el('div', 'row'), save = el('button', 'btn primary', editing ? 'Save filter' : 'Add filter'), cancel = el('button', 'btn', 'Cancel');
+    foot.appendChild(save); foot.appendChild(cancel); wrap.appendChild(foot);
+    // prefill
+    var k0 = opSel.value, op0 = fopOf(k0)[2];
+    if (op0 === 'is') { var v0 = f0.values || [f0.value || '']; if (k0 === 'oneof' || k0 === 'notoneof') vta.value = v0.join('\n'); else vin.value = v0[0] || ''; }
+    else if (op0 === 'contains' || op0 === 'starts' || op0 === 'regex') vin.value = f0.value || '';
+    else if (op0 === 'range') { rmin.value = f0.min || ''; rmax.value = f0.max || ''; }
+    else if (op0 === 'cidr') vta.value = (f0.values || []).join('\n');
+    csIn.checked = !!f0.cs;
+    var lastKey = k0, lastField = null;
+    function fillValues() {
+      var name = fin.value.trim(); if (name === lastField) return; lastField = name;
+      vdl.textContent = '';
+      topValues(name, 300).forEach(function (v) { if (v.length <= 200) { var o = el('option'); o.value = v; vdl.appendChild(o); } });
+    }
+    function layout() {
+      var key = opSel.value, op = fopOf(key)[2];
+      if (key !== lastKey) { // carry the typed value over to the new editor
+        var was = fopOf(lastKey)[2], cur = (lastKey === 'oneof' || lastKey === 'notoneof' || was === 'cidr') ? lineList(vta.value) : was === 'range' ? [rmin.value] : [vin.value];
+        if (key === 'oneof' || key === 'notoneof' || op === 'cidr') { if (!vta.value.trim() || was !== 'is' && was !== 'cidr') vta.value = cur.filter(Boolean).join('\n'); }
+        else if (op === 'is' || op === 'contains' || op === 'starts' || op === 'regex') { if (cur[0]) vin.value = cur[0]; }
+        lastKey = key;
+      }
+      vSingle.hidden = !(key === 'is' || key === 'isnot' || op === 'contains' || op === 'starts' || op === 'regex');
+      vMulti.hidden = !(key === 'oneof' || key === 'notoneof' || op === 'cidr');
+      vRange.hidden = op !== 'range'; vNone.hidden = op !== 'exists';
+      optRow.hidden = !(op === 'contains' || op === 'starts' || op === 'regex');
+      vin.placeholder = op === 'regex' ? 'regex, for example ^svc-[a-z]+$' : op === 'is' ? 'value' : 'text';
+      vta.placeholder = op === 'cidr' ? '10.0.0.0/8\n192.168.0.0/16' : 'one value per line';
+      hint.textContent = FOP_HINT[key] || FOP_HINT[op] || '';
+      if (fin.value.trim() === '*') hint.textContent += ' Any field searches every field except the original text of JSON columns.';
+    }
+    function build() {
+      var key = opSel.value, o = fopOf(key), op = o[2], fld = fin.value.trim(), f = { field: fld };
+      if (!fld) return { error: 'Pick a field.' };
+      if (fld !== '*' && !S.model.byName.has(fld)) return { error: 'There is no field called "' + fld + '" in this file.' };
+      if (fld === '*' && op !== 'contains' && op !== 'starts' && op !== 'regex') return { error: 'Any field (*) works with contains, starts with and matches regex.' };
+      if (op === 'is') {
+        var vs = key === 'is' || key === 'isnot' ? [vin.value] : lineList(vta.value);
+        if (!vs.length || vs[0] === '') return { error: 'Enter a value.' };
+        f.values = vs;
+      } else if (op === 'exists') f.op = 'exists';
+      else if (op === 'contains' || op === 'starts' || op === 'regex') {
+        f.op = op; f.value = vin.value;
+        if (!f.value) return { error: op === 'regex' ? 'Enter a regex.' : 'Enter the text to look for.' };
+        if (op === 'regex') { try { new RegExp(f.value); } catch (e) { return { error: 'Invalid regex: ' + e.message }; } }
+        if (csIn.checked) f.cs = true;
+      } else if (op === 'range') {
+        f.op = 'range'; f.min = rmin.value.trim(); f.max = rmax.value.trim();
+        if (!f.min && !f.max) return { error: 'Enter at least one end of the range.' };
+        if (!C.rangeKind(f.min, f.max)) return { error: 'Use numbers, or IPv4 addresses, for both ends.' };
+      } else if (op === 'cidr') {
+        f.op = 'cidr'; f.values = vta.value.split(/[\s,]+/).filter(Boolean);
+        if (!f.values.length) return { error: 'Enter at least one CIDR range.' };
+        var bad = f.values.filter(function (x) { return !C.parseCidr(x); });
+        if (bad.length) return { error: 'Not a CIDR range or IP: ' + bad.slice(0, 3).join(', ') };
+      }
+      f.exclude = o[3];
+      return { filter: f };
+    }
+    var pvTimer, touched = false;
+    function preview(e) {
+      if (e) touched = true;
+      clearTimeout(pvTimer);
+      pvTimer = setTimeout(function () {
+        var b = build();
+        err.textContent = !touched && /^Enter /.test(b.error || '') ? '' : b.error || ''; save.disabled = !!b.error;
+        if (b.error) { cnt.textContent = ''; return; }
+        var alone = C.maskCount(C.buildMask(S.model, [b.filter]));
+        var others = S.filters.filter(function (x, i) { return i !== idx && !x.off; });
+        var both = others.length ? C.maskCount(C.buildMask(S.model, others.concat([b.filter]))) : alone;
+        cnt.textContent = 'Matches ' + plural(alone, 'row') + ' of ' + fmt(S.model.rowCount) + (others.length ? '; ' + fmt(both) + ' together with the other filters' : '');
+      }, 120);
+    }
+    function submit() {
+      var b = build(); if (b.error) { err.textContent = b.error; return; }
+      if (editing) {
+        if (S.filters.some(function (x, i) { return i !== idx && !x.time && sameFilter(x, b.filter); })) { err.textContent = 'That filter is already on.'; return; }
+        S.filters[idx] = b.filter; closeModal(); S.checked = new Set(); applyFilters();
+      } else if (pushFilter(b.filter)) closeModal();
+    }
+    fin.addEventListener('input', function () { fillValues(); layout(); preview(); });
+    opSel.addEventListener('change', function () { layout(); preview(); });
+    [vin, vta, rmin, rmax].forEach(function (x) { x.addEventListener('input', preview); });
+    csIn.addEventListener('change', preview);
+    [fin, vin, rmin, rmax].forEach(function (x) { x.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } }); });
+    vta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submit(); } });
+    save.addEventListener('click', submit); cancel.addEventListener('click', closeModal);
+    fillValues(); layout(); preview();
+    openModal(editing ? 'Edit filter' : 'Add filter', wrap, { narrow: true });
+    setTimeout(function () { var t = !fin.value ? fin : !vSingle.hidden ? vin : !vMulti.hidden ? vta : !vRange.hidden ? rmin : opSel; t.focus(); if (t.select) t.select(); }, 0);
+  }
+  function showChipMenu(i, anchor) {
+    var f = S.filters[i]; if (!f) return;
+    hideQueryMenu(); hideTimeMenu(); hideFilterQueryMenu();
+    var menu = $('hMenu'); menu.textContent = '';
+    var p = chipParts(f);
+    menu.appendChild(el('div', 'qt', clip(p.k + ' ' + p.v, 80)));
+    function item(label, note, fn) { var b = el('button', 'qf', label); b.type = 'button'; if (note) b.appendChild(el('span', 'c', note)); b.addEventListener('click', function (e) { e.stopPropagation(); hideHideMenu(); fn(); }); menu.appendChild(b); }
+    if (!f.time) item('Edit filter…', '', function () { openFilterEditor(i); });
+    if (!f.time) item(f.exclude ? 'Include results' : 'Exclude results', f.exclude ? 'keep the matching rows instead' : 'drop the matching rows instead', function () { f.exclude = !f.exclude; applyFilters(); });
+    item(f.off ? 'Switch on' : 'Switch off for now', f.off ? '' : 'the chip stays, greyed out', function () { if (f.off) delete f.off; else f.off = true; applyFilters(); });
+    item('Copy as query…', 'this filter only', function () { showFilterQueryMenu(anchor, [f]); });
+    item('Remove', '', function () { S.filters.splice(i, 1); applyFilters(); });
+    menu.hidden = false;
+    var r = anchor.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left)) + 'px';
+    var y = r.bottom + 4; if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 4);
+    menu.style.top = y + 'px';
+    var first = menu.querySelector('.qf'); if (first) first.focus();
+  }
+  function filterUndo(redo) {
+    var from = redo ? S.fRedo : S.fUndo, to = redo ? S.fUndo : S.fRedo;
+    if (!from.length) { toast(redo ? 'Nothing to redo' : 'No filter change to undo'); return; }
+    to.push(S.fLast); S.fLast = from.pop(); S.filters = JSON.parse(S.fLast); S.checked = new Set(); applyFilters();
+    toast((redo ? 'Redo: ' : 'Undo: ') + (S.filters.length ? plural(S.filters.length, 'filter') : 'no filters'));
+  }
+  $('btnAddFilter').addEventListener('click', function () {
+    var it = S.view[S.sel], pre = null;
+    if (S.field && it && S.mode !== 'pivot' && S.mode !== 'grid' && !it.vals) pre = { field: S.field.name, values: [it.v] };
+    openFilterEditor(null, pre);
+  });
+  $('btnUndo').addEventListener('click', function () { filterUndo(false); });
+  $('btnRedo').addEventListener('click', function () { filterUndo(true); });
+
+  // ---------- copy filters as one query
+  var FQ = { list: [], flavor: load('fqflavor') || 'kql', shown: '' };
+  (function () {
+    var box = $('fqFlavors');
+    C.QUERY_FLAVORS.forEach(function (x) { var b = el('button', 'qf', x[1]); b.type = 'button'; b.dataset.fq = x[0]; box.appendChild(b); });
+  })();
+  function fqOpts() {
+    return { timeField: (S.model && S.model.timeCol) || '@timestamp', isMulti: function (n) { var f = S.model && S.model.byName.get(n); return !!f && C.stats(f).filled < f.rows.length; } };
+  }
+  function fqPreview(flavor) {
+    FQ.shown = flavor;
+    var q = C.filtersToQuery(FQ.list, flavor, fqOpts());
+    $('fqPreview').textContent = q.text || '(none of these filters can be written in this language)';
+    var w = $('fqWarn'); w.textContent = '';
+    if (flavor === 'esql' && q.text) w.appendChild(el('div', 'note', 'Put FROM <index pattern> on the line above.'));
+    if (flavor === 'eql' && q.text) w.appendChild(el('div', 'note', 'Replace "any" with the event category (process, network...) if you know it.'));
+    q.warnings.forEach(function (x) { w.appendChild(el('div', 'warn', x)); });
+    return q;
+  }
+  function showFilterQueryMenu(anchor, list) {
+    var live = list.filter(function (f) { return !f.off; });
+    if (!live.length) { toast('No filters are on', true); return; }
+    hideQueryMenu(); hideTimeMenu(); hideHideMenu();
+    FQ.list = live;
+    $('fqTitle').textContent = live.length === 1 ? 'Copy filter as query' : 'Copy ' + live.length + ' filters as one query';
+    var menu = $('fqMenu'); menu.hidden = false;
+    fqPreview(FQ.flavor);
+    var r = anchor.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w)) + 'px';
+    var y = r.bottom + 4; if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 4);
+    menu.style.top = y + 'px';
+    var b = menu.querySelector('[data-fq="' + FQ.flavor + '"]'); if (b) b.focus();
+  }
+  function hideFilterQueryMenu() { $('fqMenu').hidden = true; }
+  $('fqMenu').addEventListener('mouseover', function (e) { var b = e.target.closest('[data-fq]'); if (b && b.dataset.fq !== FQ.shown) fqPreview(b.dataset.fq); });
+  $('fqMenu').addEventListener('focusin', function (e) { var b = e.target.closest('[data-fq]'); if (b && b.dataset.fq !== FQ.shown) fqPreview(b.dataset.fq); });
+  $('fqMenu').addEventListener('click', function (e) {
+    e.stopPropagation();
+    var b = e.target.closest('[data-fq]'); if (!b) return;
+    var q = fqPreview(b.dataset.fq);
+    if (!q.text) { toast('None of these filters can be written in ' + b.textContent, true); return; }
+    FQ.flavor = b.dataset.fq; store('fqflavor', FQ.flavor);
+    copyText(q.text).then(function (ok) { if (ok) toast('Copied ' + b.textContent + ' query' + (q.warnings.length ? ' (' + plural(q.warnings.length, 'note') + ', see the menu)' : '')); else toast('Copy failed', true); });
+    hideFilterQueryMenu();
+  });
+  document.addEventListener('click', function (e) { if (!$('fqMenu').hidden && !e.target.closest('#fqMenu')) hideFilterQueryMenu(); });
+  $('btnFilterQuery').addEventListener('click', function (e) { e.stopPropagation(); showFilterQueryMenu(this, S.filters); });
+
+  // ---------- filter to the value search
+  $('btnSearchFilter').addEventListener('click', function () {
+    var q = S.search; if (!q || !S.field) return;
+    if (S.regex) { try { new RegExp(q); } catch (e) { toast('Fix the regex first', true); return; } }
+    var f = { field: S.mode === 'grid' ? '*' : S.field.name, op: S.regex ? 'regex' : 'contains', value: q, exclude: false };
+    if (pushFilter(f)) { setSearch('', S.regex); toast('Filter added: ' + chipParts(f).k + ' ' + chipParts(f).v); }
+  });
+
+  // ---------- grid cell menu (right-click a cell)
+  function showCellMenu(name, vals, cell, x, y) {
+    hideQueryMenu(); hideTimeMenu(); hideFilterQueryMenu();
+    var menu = $('hMenu'); menu.textContent = '';
+    var f = S.model.byName.get(name), one = vals.length === 1 ? vals[0] : null;
+    menu.appendChild(el('div', 'qt', clip(name, 70)));
+    function item(label, note, fn) { var b = el('button', 'qf', label); b.type = 'button'; if (note) b.appendChild(el('span', 'c', note)); b.addEventListener('click', function (e) { e.stopPropagation(); hideHideMenu(); fn(); }); menu.appendChild(b); return b; }
+    if (!vals.length) {
+      item('Filter to rows where it is empty', '', function () { pushFilter({ field: name, op: 'exists', exclude: true }); });
+      item('Filter to rows where it has a value', '', function () { pushFilter({ field: name, op: 'exists', exclude: false }); });
+    } else {
+      item(one !== null ? 'Filter to = ' + clip(oneLine(one), 40) : 'Filter to any of these ' + vals.length + ' values', '', function () { pushFilter({ field: name, values: vals, exclude: false }); });
+      item(one !== null ? 'Exclude ≠ ' + clip(oneLine(one), 40) : 'Exclude rows with any of these ' + vals.length + ' values', '', function () { pushFilter({ field: name, values: vals, exclude: true }); });
+      item('Copy value' + (one !== null ? '' : 's'), '', function () { copyOut(vals.join('\n')).then(function (ok) { toast(ok ? 'Copied' + (S.defang ? ' (defanged)' : '') + ': ' + clip(vals.join(' | '), 60) : 'Copy failed', !ok); }); });
+      item('Copy as query…', '', function () { showQueryMenu(cell, name, vals); });
+      if (one !== null) item('Build regex…', '', function () { openRegexBuilder(one, undefined, undefined, f); });
+      vals.slice(0, 3).forEach(function (v) {
+        var set = C.lookupSet(C.classify(v), v), lks = (set.builtin ? [set.builtin] : []).concat(set.custom.filter(Boolean));
+        lks.forEach(function (lk) { item('Look up in ' + lk.site, clip(lk.target, 40), function () { openLookup(lk); }); });
+      });
+    }
+    if (f) item('Open this field', 'Dedup, searched for this value', function () { selectField(f); if (S.mode !== 'dedup') setMode('dedup'); if (one !== null) setSearch(one, false); });
+    item('Add filter on ' + clip(name, 30) + '…', '', function () { openFilterEditor(null, { field: name, values: [one !== null ? one : ''] }); });
+    menu.hidden = false;
+    var w = menu.offsetWidth, h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x)) + 'px';
+    menu.style.top = Math.max(8, Math.min(window.innerHeight - h - 8, y)) + 'px';
+    var first = menu.querySelector('.qf'); if (first) first.focus();
+  }
+  $('vrows').addEventListener('contextmenu', function (e) {
+    if (S.mode !== 'grid' || !S.model) return;
+    var cell = e.target.closest('[data-g]'), row = e.target.closest('.vr'); if (!cell || !row) return;
+    e.preventDefault(); e.stopPropagation();
+    var i = +row.dataset.i, it = S.view[i], name = cell.dataset.g; if (!it) return;
+    select(i);
+    var f = S.model.byName.get(name), raw = f ? C.rowValues(S.model, f)[it.r - 1] : undefined;
+    showCellMenu(name, raw === undefined ? [] : typeof raw === 'string' ? [raw] : raw.slice(), cell, e.clientX, e.clientY);
+  });
+
+  // ---------- find a value in every field
+  function openFindAll(prefill) {
+    if (!S.model) return;
+    var wrap = el('div', 'fa'), top = el('div', 'fa-top');
+    function chk(label, title) { var l = el('label', 'chk'), i = el('input'); i.type = 'checkbox'; l.appendChild(i); l.appendChild(document.createTextNode(label)); if (title) l.title = title; return { label: l, input: i }; }
+    var q = el('input'); q.type = 'search'; q.placeholder = 'Text or regex to find in every field…'; q.spellcheck = false; q.autocomplete = 'off'; q.value = prefill || '';
+    var rx = chk('Regex', 'JavaScript regex, found anywhere in the value'), cs = chk('Match case'), only = chk('Only filtered rows', 'Search only the rows that pass the filters');
+    only.input.checked = !!S.mask; only.label.hidden = !S.mask;
+    top.appendChild(q); top.appendChild(rx.label); top.appendChild(cs.label); top.appendChild(only.label);
+    var status = el('div', 'muted fa-status'), act = el('div', 'row fa-act'), res = el('div', 'fa-res');
+    var anyB = el('button', 'btn small', 'Filter rows where any field matches');
+    anyB.title = 'Add an any-field filter for this text';
+    act.appendChild(anyB);
+    wrap.appendChild(top); wrap.appendChild(status); wrap.appendChild(act); wrap.appendChild(res);
+    var nFields = S.model.fields.filter(function (f) { return f.kind !== 'raw' && f.json !== 'object'; }).length;
+    function filt(field) { return { field: field, op: rx.input.checked ? 'regex' : 'contains', value: q.value, cs: cs.input.checked || undefined, exclude: false }; }
+    function run() {
+      var text = q.value; res.textContent = '';
+      act.hidden = true;
+      if (!text) { status.textContent = 'Searches the values of all ' + plural(nFields, 'field') + '. Answers "which field holds this IP, user or hash?"'; return; }
+      var t0 = performance.now();
+      var r = C.searchAllFields(S.model, text, { regex: rx.input.checked, cs: cs.input.checked, mask: only.input.checked ? S.mask : null });
+      if (r.error) { status.textContent = 'Invalid regex: ' + r.error; return; }
+      status.textContent = r.hits.length ? 'Found in ' + plural(r.hits.length, 'field') + (r.hits.length > 300 ? ' (showing 300)' : '') + ', ' + Math.max(1, Math.round(performance.now() - t0)) + ' ms' : 'Not found in any field' + (only.input.checked && S.mask ? ' of the filtered rows' : '') + '.';
+      if (!r.hits.length) return;
+      act.hidden = false;
+      var tbl = el('table', 'fa-tbl'), hr = el('tr');
+      ['Field', 'Rows', 'Distinct', 'Matching values', ''].forEach(function (h, i) { hr.appendChild(el('th', i === 1 || i === 2 ? 'num' : '', h)); });
+      tbl.appendChild(hr);
+      r.hits.slice(0, 300).forEach(function (h) {
+        var tr = el('tr');
+        tr.appendChild(el('td', 'mono', h.field));
+        tr.appendChild(el('td', 'num', fmt(h.rows)));
+        tr.appendChild(el('td', 'num', fmt(h.distinct)));
+        var sm = el('td', 'v'); sm.textContent = h.samples.map(function (s) { return clip(oneLine(s), 70); }).join('  ·  ') + (h.distinct > h.samples.length ? '  ·  …' : '');
+        sm.title = h.samples.join('\n'); tr.appendChild(sm);
+        var ab = el('td', 'acts'), ob = el('button', 'btn small', 'Open'), fb = el('button', 'btn small', 'Filter');
+        ob.title = 'Show this field in Dedup, searched for the text'; fb.title = 'Add a filter: ' + h.field + (rx.input.checked ? ' matches ' : ' contains ') + text;
+        ob.addEventListener('click', function () { var f = S.model.byName.get(h.field); closeModal(); if (!f) return; selectField(f); if (S.mode !== 'dedup') setMode('dedup'); setSearch(text, rx.input.checked); });
+        fb.addEventListener('click', function () { if (pushFilter(filt(h.field))) { closeModal(); toast('Filter added on ' + h.field); } });
+        ab.appendChild(ob); ab.appendChild(fb); tr.appendChild(ab);
+        tbl.appendChild(tr);
+      });
+      res.appendChild(tbl);
+    }
+    var faTimer;
+    q.addEventListener('input', function () { clearTimeout(faTimer); faTimer = setTimeout(run, 220); });
+    q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { clearTimeout(faTimer); run(); } });
+    [rx.input, cs.input, only.input].forEach(function (x) { x.addEventListener('change', run); });
+    anyB.addEventListener('click', function () { if (pushFilter(filt('*'))) { closeModal(); toast('Filter added on any field'); } });
+    run();
+    openModal('Find in all fields', wrap);
+    setTimeout(function () { q.focus(); q.select(); }, 0);
+  }
+  $('btnFindAll').addEventListener('click', function () { var it = S.view[S.sel]; openFindAll(S.search || (it && S.mode !== 'grid' && S.mode !== 'pivot' && !it.vals && it.v.length <= 200 ? it.v : '')); });
+
+  // ---------- header "more" menu and Export menu
+  function placeMenu(menu, anchor, alignRight) {
+    menu.hidden = false;
+    var r = anchor.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, alignRight ? r.right - w : r.left)) + 'px';
+    var y = r.bottom + 4; if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 4);
+    menu.style.top = y + 'px';
+  }
+  $('btnMore').addEventListener('click', function (e) {
+    e.stopPropagation();
+    var m = $('moreMenu'); if (!m.hidden) { m.hidden = true; return; }
+    $('mmLookups').disabled = false; $('mmHl').disabled = !S.model; $('mmHide').disabled = !S.model;
+    placeMenu(m, this, true); var b = m.querySelector('.qf'); if (b) b.focus();
+  });
+  $('moreMenu').addEventListener('click', function (e) { if (e.target.closest('.qf')) $('moreMenu').hidden = true; e.stopPropagation(); });
+  $('mmLookups').addEventListener('click', function () { openLookupManager(); });
+  $('mmHl').addEventListener('click', function () { openHighlightManager(); });
+  $('mmHide').addEventListener('click', function () { openHideManager(); });
+  $('btnExportMenu').addEventListener('click', function (e) {
+    e.stopPropagation();
+    var m = $('exMenu'); if (!m.hidden) { m.hidden = true; return; }
+    placeMenu(m, this, true); var b = m.querySelector('.qf'); if (b) b.focus();
+  });
+  $('exMenu').addEventListener('click', function (e) { if (e.target.closest('button.qf')) setTimeout(function () { $('exMenu').hidden = true; }, 900); e.stopPropagation(); });
+  document.addEventListener('click', function () { $('moreMenu').hidden = true; $('exMenu').hidden = true; });
+
+  // ---------- value panel height
+  (function () {
+    var split = $('dSplit'), det = $('detail'), drag = null;
+    function setH(h, save) {
+      var max = Math.max(120, $('viewer').clientHeight - 140);
+      h = Math.round(Math.max(90, Math.min(max, h)));
+      det.style.height = h + 'px';
+      if (save) store('detailh', String(h));
+    }
+    var saved = parseInt(load('detailh') || '', 10); if (saved > 0) det.style.height = saved + 'px';
+    split.addEventListener('mousedown', function (e) {
+      if (e.button !== 0 || S.detailCollapsed) return;
+      e.preventDefault(); drag = { y: e.clientY, h: det.offsetHeight }; split.classList.add('drag'); document.body.classList.add('rowresize');
+    });
+    window.addEventListener('mousemove', function (e) { if (drag) setH(drag.h - (e.clientY - drag.y), false); });
+    window.addEventListener('mouseup', function () {
+      if (!drag) return; drag = null; split.classList.remove('drag'); document.body.classList.remove('rowresize');
+      setH(det.offsetHeight, true); if (S.field) renderRows();
+    });
+    split.addEventListener('dblclick', function () { det.style.height = ''; try { localStorage.removeItem('cfe.detailh'); } catch (e) {} if (S.field) renderRows(); });
+  })();
+
 
   // ---------- IOC view
   function iocCat(o) {
@@ -5309,8 +6345,10 @@ THE SOFTWARE.
   $('btnIocs').addEventListener('click', openIocView);
 
   // ---------- modal
-  function openModal(title, content) {
-    hideQueryMenu(); hideTimeMenu(); hideHideMenu(); hidePivotPicker(); hideDecodeMenu(); hideGridViewMenu();
+  function openModal(title, content, opts) {
+    hideQueryMenu(); hideTimeMenu(); hideHideMenu(); hidePivotPicker(); hideDecodeMenu(); hideGridViewMenu(); hideFilterQueryMenu();
+    $('moreMenu').hidden = true; $('exMenu').hidden = true;
+    document.querySelector('#modal .mbox').classList.toggle('narrow', !!(opts && opts.narrow));
     $('mTitle').textContent = title;
     var b = $('mBody'); b.textContent = ''; b.appendChild(content);
     $('modal').hidden = false; $('mClose').focus();
@@ -5383,9 +6421,14 @@ THE SOFTWARE.
 
   // ---------- global keys
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (!$('gvMenu').hidden) { hideGridViewMenu(); return; } if (!$('decMenu').hidden) { hideDecodeMenu(); return; } if (!$('pvMenu').hidden) { hidePivotPicker(); return; } if (!$('hMenu').hidden) { hideHideMenu(); return; } if (!$('tMenu').hidden) { hideTimeMenu(); return; } if (!$('qMenu').hidden) { hideQueryMenu(); return; } if (!$('modal').hidden) { closeModal(); return; } }
+    if (e.key === 'Escape') { if (!$('fqMenu').hidden) { hideFilterQueryMenu(); return; } if (!$('moreMenu').hidden || !$('exMenu').hidden) { $('moreMenu').hidden = true; $('exMenu').hidden = true; return; } if (!$('gvMenu').hidden) { hideGridViewMenu(); return; } if (!$('decMenu').hidden) { hideDecodeMenu(); return; } if (!$('pvMenu').hidden) { hidePivotPicker(); return; } if (!$('hMenu').hidden) { hideHideMenu(); return; } if (!$('tMenu').hidden) { hideTimeMenu(); return; } if (!$('qMenu').hidden) { hideQueryMenu(); return; } if (!$('modal').hidden) { closeModal(); return; } }
     var onPipe = document.body.dataset.tab === 'pipe';
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'o') { e.preventDefault(); if (onPipe) window.CFEPipeApp.openPicker(); else openPicker(); return; }
+    if ((e.ctrlKey || e.metaKey) && !onPipe && S.model && $('modal').hidden && !e.altKey) {
+      var kk = e.key.toLowerCase(), tg = e.target, typing = tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.tagName === 'SELECT' || tg.isContentEditable);
+      if (!typing && (kk === 'z' || kk === 'y')) { e.preventDefault(); filterUndo(kk === 'y' || e.shiftKey); return; }
+      if (kk === 'f' && e.shiftKey) { e.preventDefault(); $('btnFindAll').click(); return; }
+    }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && onPipe) { e.preventDefault(); $('pSearch').focus(); $('pSearch').select(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && S.field) { e.preventDefault(); $('valSearch').focus(); $('valSearch').select(); }
   });
@@ -5397,8 +6440,8 @@ THE SOFTWARE.
       ['Paste JSON', 'Ctrl+V anywhere on the CSV tab, or Paste JSON…. Kibana and Elasticsearch responses (hits, rawResponse, responses[]), JSON arrays, NDJSON and Splunk JSON results.'],
       ['Paste CSV text', 'Ctrl+V with comma- or tab-separated text copied from a spreadsheet or a SIEM table.'],
       ['Nested JSON', 'JSON objects in cells or records become subfields (meta.alert.facts.src_ip). Arrays list each element separately.'],
-      ['Time field', 'Picked automatically (@timestamp, _time, timestamp...). Change it with Time field.'],
-      ['Show in (time zone)', 'Show every time in UTC, this computer\'s local time or a fixed offset. Applies to the lists, the value panel, copies and exports.'],
+      ['Time field', 'Picked automatically (@timestamp, _time, timestamp...). Change it with Time in the header.'],
+      ['Zone (time zone)', 'Show every time in UTC, this computer\'s local time or a fixed offset. Applies to the lists, the value panel, copies and exports.'],
       ['Parse warnings', 'Rows that did not parse cleanly (wrong column count, broken JSON). Click the pill to see them.']
     ]],
     ['Fields', [
@@ -5421,16 +6464,24 @@ THE SOFTWARE.
     ]],
     ['Filtering', [
       ['Filter and exclude', 'Funnel icons on a row, Filter to this / Exclude this in the value panel, or tick several values (Space) and use Filter to these.'],
+      ['+ Add filter', 'Build a filter like in Kibana: a field (or * for any field), an operator and a value. Operators: is, is not, is one of, exists, does not exist, contains, starts with, matches regex, is between (numbers or IPv4 addresses) and is in CIDR range (IPv4 and IPv6), each with a negated form. Text tests ignore case unless Match case is ticked. The dialog shows how many rows match, alone and with the other filters.'],
+      ['Filter chips', 'Every filter shows as a chip. Click a chip to edit it, invert it (include or exclude), switch it off for now (it stays greyed out) or copy it as a query. × removes one; Clear all removes them all. Counts everywhere follow the filters.'],
+      ['Undo and redo', 'Ctrl+Z undoes the last filter change, Ctrl+Y (or Ctrl+Shift+Z) redoes it. The ↶ ↷ buttons do the same.'],
+      ['Filter to matches', 'With text in the value search box, Filter turns the search into a filter (contains, or matches regex when Regex is ticked). In Grid it becomes an any-field filter.'],
+      ['Field menu', 'Right-click a field: add a filter on it, or keep rows where it has a value or is empty.'],
+      ['Grid cells', 'Right-click a Grid cell to filter or exclude its value, copy it, copy it as a query, build a regex, look it up, or open its field. An empty cell offers "is empty" and "has a value".'],
+      ['Find in all fields…', 'Ctrl+Shift+F. Type a value to see which fields hold it, with row counts and examples. Open shows the field in Dedup; Filter adds a filter on that field, or on any field.'],
+      ['Copy as query (filters)', 'Copy every filter that is on as one query: Kibana KQL, Elastic Lucene, ES|QL, EQL, Splunk SPL or Microsoft Sentinel KQL. Notes explain what a language cannot express (KQL has no regex; EQL takes its time range from the rule) and what was translated.'],
       ['Time window', '± Time… or T: keep rows within a range before and after the selected row, or around when a value was first and last seen.'],
-      ['Filter bar', 'Every filter shows as a chip. × removes one; Clear filter removes them all. Counts everywhere follow the filters.'],
-      ['Export these rows', 'Save the filtered rows with every original column as CSV.']
+      ['Export rows', 'Save the filtered rows with every original column as CSV.']
     ]],
     ['Value panel', [
       ['Full value', 'The selected value in full. JSON shows as a colored tree you can fold, or Pretty, or Raw. Wrap toggles long lines.'],
-      ['What codes mean', 'Built-in reference for Windows event IDs, Sysmon IDs, logon types, NTSTATUS codes and logon failure reasons, Kerberos result codes, encryption types and ticket options, ports, HTTP status codes and well-known SIDs. Shown in the panel and next to values in the list (hover for the full text).'],
+      ['What codes mean', 'Built-in reference for Windows event IDs, Sysmon IDs, logon types, NTSTATUS codes and logon failure reasons, Kerberos result codes, encryption types and ticket options, ports, HTTP status codes, Microsoft Entra ID sign-in result codes (AADSTS) and well-known SIDs. Shown in the panel and next to values in the list (hover for the full text).'],
       ['Decode', 'Base64, PowerShell -EncodedCommand, gzip/deflate, URL, hex, HTML entities, backslash escapes and reverse. Likely decoders are listed first. Highlight text first to decode only that part; decode the result again to chain steps. IOCs in the result are listed with lookup links.'],
-      ['Build regex…', 'A regex for the whole value or for a highlighted part, with options for how strict it is.'],
-      ['Copy as query', 'A search clause for the value(s) in Splunk SPL, Kibana KQL, Elastic Lucene or Microsoft Sentinel KQL, optionally negated.'],
+      ['Build regex…', 'A regex for the whole value or for a highlighted part, with options for how strict it is. As a search writes it for Elastic Lucene, ES|QL RLIKE, EQL, Splunk or Sentinel. The Elastic forms are translated: Elastic regex always matches the whole value, so ^ and $ are dropped and an open end gets .*; \\d becomes [0-9]; @ # & < > ~ are escaped; Ignore case writes letters as [aA]. Notes list every change.'],
+      ['Copy as query', 'A search clause for the value(s) in Kibana KQL, Elastic Lucene, ES|QL, EQL, Splunk SPL or Microsoft Sentinel KQL, optionally negated.'],
+      ['Panel height', 'Drag the bar above the value panel to make it taller or shorter. Double-click the bar to reset. Hide folds the panel away.'],
       ['Highlight…', 'Color every row that has this value.'],
       ['Show row', 'Every column of the selected row.']
     ]],
@@ -5445,6 +6496,7 @@ THE SOFTWARE.
       ['Highlight rules…', 'At the right of the summary line. A rule is a field, a test (is, contains, starts with, matches regex), a value and a color. Rows that match are colored in All values and Grid; matching values are colored in Dedup and Pivot. The first matching rule wins; ↑ reorders. Rules apply to every file with that field name.']
     ]],
     ['Copy and export', [
+      ['Export ▾', 'The Export menu in the toolbar holds Copy all visible, Export CSV and the Excel-safe option.'],
       ['Copy all visible', 'Copy every value (or every Grid row, with a header line) currently shown, ready to paste into Excel or a ticket.'],
       ['Export CSV', 'Save what the view shows. Excel-safe adds an apostrophe to values that start with = + - @ so attacker-controlled text cannot run as a formula.']
     ]],
@@ -5458,6 +6510,8 @@ THE SOFTWARE.
       ['Ctrl+O', 'Open a file'],
       ['Ctrl+V', 'Paste JSON or CSV text (CSV tab)'],
       ['Ctrl+F', 'Search values (Pipeline tab: search the table)'],
+      ['Ctrl+Shift+F', 'Find a value in all fields'],
+      ['Ctrl+Z, Ctrl+Y', 'Undo or redo a filter change'],
       ['↑ ↓  PgUp PgDn  Home End', 'Move through fields or values'],
       ['Enter', 'Filter to the selected value'],
       ['Space', 'Tick the selected value'],
@@ -5471,8 +6525,8 @@ THE SOFTWARE.
     ]],
     ['Privacy and offline use', [
       ['Offline', 'A Content-Security-Policy blocks every network request from the page. Files are read in this tab only; nothing is uploaded.'],
-      ['What is stored', 'Browser storage keeps preferences only: theme, tab, time zone, pane and column widths, query format, and the rules and lists you create (hidden-field rules, highlight rules, lookup links, grid columns, saved grid views with the field names they match). Highlight rules contain the values you type into them; nothing is ever saved from the files themselves.'],
-      ['Self-test', 'Self-test runs the built-in checks for the CSV, JSON and Pipeline features.']
+      ['What is stored', 'Browser storage keeps preferences only: theme, tab, time zone, pane, column and value-panel sizes, query and regex output languages, and the rules and lists you create (hidden-field rules, highlight rules, lookup links, grid columns, saved grid views with the field names they match). Highlight rules contain the values you type into them; nothing is ever saved from the files themselves. Filters and their undo history live only until you load another file or close the tab.'],
+      ['Self-test', 'In the ⋯ menu at the top right, with dark mode, lookup links, highlight rules and hidden fields. Runs the built-in checks for the CSV, JSON and Pipeline features.']
     ]]
   ];
   function openHelp() {
