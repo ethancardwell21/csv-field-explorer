@@ -252,6 +252,19 @@ body.colresize,body.colresize *{cursor:col-resize!important;user-select:none!imp
 #busy{background:rgba(0,0,0,.18);font-size:15px}
 #busy div{background:var(--panel);padding:14px 22px;border-radius:10px;box-shadow:var(--shadow)}
 #modal{background:rgba(0,0,0,.35)}
+.gvbtn{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gvmenu{width:400px}
+.gvmenu .gv-empty{padding:4px 8px 8px;font-size:12px;line-height:1.45}
+.gvmenu button.qf.on{color:var(--accent);font-weight:600}
+.gvmenu button.qf[disabled]{opacity:.5;cursor:default}
+.gvsave .gv-f{display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:start;margin:10px 0}
+.gvsave .gv-f>span:first-child{color:var(--muted);font-size:12px;padding-top:6px}
+.gvsave input[type=text],.gvm input[type=text]{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:5px 8px;outline:none}
+.gvsave .gv-cols{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--mono);font-size:12px;padding-top:6px}
+.gvsave .gv-open{margin-left:88px}
+.gvsave .gv-actions{display:flex;gap:10px;align-items:center;margin:12px 0 0 88px}
+.gvm .gvm-row{display:grid;grid-template-columns:220px 1fr auto auto auto;gap:6px 10px;align-items:center;padding:8px;border:1px solid var(--border);border-radius:8px;margin-top:8px}
+.gvm .gvm-cols{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--muted);word-break:break-word}
 .help-top{position:sticky;top:-1px;background:var(--panel);padding-bottom:8px;z-index:1;display:flex;flex-direction:column;gap:8px}
 .help-top input{width:100%}
 .help-nav{display:flex;flex-wrap:wrap;gap:4px 14px}
@@ -602,6 +615,7 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
 <div id="hMenu" class="qmenu" hidden></div>
 <div id="decMenu" class="qmenu decmenu" hidden></div>
 <div id="pvMenu" class="qmenu pvmenu" hidden role="dialog" aria-label="Choose pivot fields"></div>
+<div id="gvMenu" class="qmenu gvmenu" hidden role="menu" aria-label="Saved grid views"></div>
 <div id="tMenu" class="qmenu" hidden>
   <div class="qt" id="tmTitle">Time window</div>
   <div class="tm-row">
@@ -1883,6 +1897,40 @@ THE SOFTWARE.
     return !!(l && typeof l.name === 'string' && l.name.trim() && typeof l.url === 'string' && /^https?:\/\/\S+$/i.test(l.url) && l.url.indexOf('{value}') !== -1 &&
       Array.isArray(l.types) && l.types.length && l.types.every(function (t) { return LK_TYPES.some(function (x) { return x[0] === t; }); }));
   }
+  // ------------------------------------------------------------------ saved grid views
+  // A saved view keeps its columns and the field names of the file it was saved on (its "shape").
+  // A file matches a view when most of the view's columns are in it and its field names overlap the shape.
+  var GV_MAX_SIG = 600;
+  function gridViewSig(names) {
+    var seen = new Set(), out = [];
+    (names || []).forEach(function (n) { if (typeof n === 'string' && n && !seen.has(n) && out.length < GV_MAX_SIG) { seen.add(n); out.push(n); } });
+    return out;
+  }
+  function validGridView(v) {
+    return !!(v && typeof v.name === 'string' && v.name.trim() && Array.isArray(v.cols) && v.cols.length && v.cols.every(function (c) { return typeof c === 'string' && c; }) && (!v.sig || Array.isArray(v.sig)));
+  }
+  function gridViewMatch(view, names) {
+    var set = names instanceof Set ? names : new Set(names || []);
+    var cols = view.cols.filter(function (n, i, a) { return set.has(n) && a.indexOf(n) === i; });
+    var colShare = view.cols.length ? cols.length / view.cols.length : 0;
+    var sig = view.sig || [], inter = 0;
+    sig.forEach(function (n) { if (set.has(n)) inter++; });
+    var shape = sig.length ? inter / (sig.length + set.size - inter) : colShare;
+    var ok = cols.length > 0 && colShare >= 0.75 && shape >= 0.3;
+    return { cols: cols, colShare: colShare, shape: shape, ok: ok, score: ok ? shape * 0.6 + colShare * 0.4 : 0 };
+  }
+  // Best saved view for a file's field names, or null. Ties go to the view used most recently.
+  function bestGridView(views, names) {
+    var set = new Set(names || []), best = null;
+    (views || []).forEach(function (v, i) {
+      if (!validGridView(v)) return;
+      var m = gridViewMatch(v, set); if (!m.ok) return;
+      m.i = i;
+      if (!best || m.score > best.score + 1e-9 || (Math.abs(m.score - best.score) <= 1e-9 && (v.used || 0) > (views[best.i].used || 0))) best = m;
+    });
+    return best;
+  }
+
   // Short text for a lookup link's icon: its own icon text, else initials ("Cisco Talos" CT, "GreyNoise" GN, "Shodan" Sh).
   function lookupIcon(name, icon) {
     var s = String(icon || '').trim();
@@ -2972,6 +3020,21 @@ THE SOFTWARE.
       T('IOC: no false hits on T1, T12345, short CVE or a bare drive letter', none.length === 0, none.join(' | '));
       var js = extractIocs('{"path":"C:\\\\Users\\\\bob\\\\a.exe","key":"HKCU\\\\Software\\\\Run"}').map(function (o) { return o.type + ':' + o.value; });
       T('IOC: paths and registry keys inside JSON text (doubled backslashes)', js.indexOf('path:C:\\Users\\bob\\a.exe') !== -1 && js.indexOf('regkey:HKCU\\Software\\Run') !== -1, js.join(' | '));
+      (function () {
+        var az = ['time', 'userPrincipalName', 'ipAddress', 'appDisplayName', 'conditionalAccessStatus', 'status.errorCode', 'location.city', 'deviceDetail.browser', 'clientAppUsed', 'resourceDisplayName'];
+        var okta = ['published', 'actor.alternateId', 'client.ipAddress', 'eventType', 'outcome.result', 'displayMessage', 'client.userAgent.browser'];
+        var views = [
+          { name: 'Azure sign-ins', cols: ['userPrincipalName', 'ipAddress', 'appDisplayName', 'status.errorCode'], sig: gridViewSig(az), used: 1 },
+          { name: 'Okta', cols: ['actor.alternateId', 'client.ipAddress', 'eventType', 'outcome.result'], sig: gridViewSig(okta), used: 2 }
+        ];
+        var azMore = az.concat(['riskLevelDuringSignIn', 'mfaDetail.authMethod']), azLess = az.filter(function (n) { return n !== 'status.errorCode'; });
+        var b1 = bestGridView(views, azMore), b2 = bestGridView(views, okta), b3 = bestGridView(views, ['_time', 'host', 'ipAddress', 'userPrincipalName']), b4 = bestGridView(views, azLess);
+        T('Grid views: a file with the same shape (plus extra fields) picks its view; another source picks its own', b1 && b1.i === 0 && b1.cols.length === 4 && b2 && b2.i === 1, JSON.stringify([b1 && b1.i, b2 && b2.i]));
+        T('Grid views: an unrelated file with two of the columns does not match', b3 === null, JSON.stringify(b3));
+        T('Grid views: a column missing from the file is skipped; the rest still load', b4 && b4.i === 0 && b4.cols.join() === 'userPrincipalName,ipAddress,appDisplayName', JSON.stringify(b4 && b4.cols));
+        var tie = bestGridView([{ name: 'A', cols: ['x'], sig: ['x', 'y'], used: 5 }, { name: 'B', cols: ['x'], sig: ['x', 'y'], used: 9 }], ['x', 'y']);
+        T('Grid views: two equal matches go to the one used last; bad entries are ignored', tie && tie.i === 1 && !validGridView({ name: '', cols: ['x'] }) && !validGridView({ name: 'x', cols: [] }) && bestGridView([null, { name: 'z' }], ['x']) === null);
+      })();
       T('Lookup icons: initials from the name, or the icon text you set', lookupIcon('Shodan') === 'Sh' && lookupIcon('GreyNoise') === 'GN' && lookupIcon('Cisco Talos') === 'CT' && lookupIcon('urlscan.io') === 'Ur' && lookupIcon('Shodan', 'S!x') === 'S!' && lookupIcon('') === '?',
         [lookupIcon('Shodan'), lookupIcon('GreyNoise'), lookupIcon('Cisco Talos'), lookupIcon('urlscan.io'), lookupIcon('Shodan', 'S!x')].join(' '));
       (function () {
@@ -3130,6 +3193,7 @@ THE SOFTWARE.
     toCSV: toCSV, exportRowsCSV: exportRowsCSV, looksJson: looksJson, tryParse: tryParse, FAIL: FAIL,
     parseTime: parseTime, fmtTime: fmtTime, setTimeColumn: setTimeColumn, setTimeZone: setTimeZone, tzLabel: tzLabel, localOffsetLabel: localOffsetLabel, offLabel: offLabel,
     decode: decode, DECODERS: DECODERS, suggestDecoders: suggestDecoders, gzipInput: gzipInput, bytesText: bytesText, magic: magic, MAGIC_NOTE: MAGIC_NOTE, explain: explain,
+    gridViewSig: gridViewSig, validGridView: validGridView, gridViewMatch: gridViewMatch, bestGridView: bestGridView,
     lookupList: lookupList, lookupSet: lookupSet, lookupIcon: lookupIcon, setLookups: setLookups, validLookup: validLookup, LK_TYPES: LK_TYPES, subnetKey: subnetKey, gridEntries: gridEntries, rowValues: rowValues,
     rowHighlights: rowHighlights, valueHighlight: valueHighlight, hlTest: hlTest, HL_COLORS: HL_COLORS,
     extractIocs: extractIocs, extractAll: extractAll, classify: classify, lookupUrl: lookupUrl, lookupFor: lookupFor,
@@ -3409,8 +3473,11 @@ THE SOFTWARE.
     $('empty').hidden = true; $('viewer').hidden = false;
     renderFilterBar();
     renderFieldList();
+    var auto = autoGridView();
     var first = m.fields[0];
+    if (auto && auto.view.open && m.byName.has(auto.match.cols[0])) first = m.byName.get(auto.match.cols[0]);
     if (first) selectField(first); else renderViewer();
+    if (auto) toast('Grid view "' + auto.view.name + '" loaded for this file: ' + gridViewNote(auto.view, auto.match) + (S.mode === 'grid' ? '' : '. Click Grid to see it'));
   }
   $('timeSel').addEventListener('change', function () {
     if (!S.model) return;
@@ -3702,6 +3769,149 @@ THE SOFTWARE.
     var add = el('button', 'btn small', '+ columns'); add.type = 'button'; add.id = 'gridAdd';
     add.title = 'Choose the grid columns: filter the list, tick up to ' + MAX_GRID + ', apply';
     wrap.appendChild(add);
+    var gv = el('button', 'btn small gvbtn'); gv.type = 'button'; gv.id = 'gridViews';
+    var av = activeGridView();
+    gv.textContent = av ? '▣ ' + av.name + (gridViewDirty() ? ' *' : '') + ' ▾' : 'Saved views ▾';
+    gv.title = av ? 'Grid view "' + av.name + '"' + (gridViewDirty() ? ' (columns changed since it was saved)' : '') + '. Click to save, switch or manage views' : 'Save these columns as a view. A saved view loads by itself when you open a file with the same fields';
+    wrap.appendChild(gv);
+  }
+  // ---------- saved grid views: columns per data shape, loaded automatically for a matching file
+  S.gridViews = (function () { try { var v = JSON.parse(load('gridviews') || '[]'); return Array.isArray(v) ? v.filter(C.validGridView) : []; } catch (e) { return []; } })();
+  S.gridView = null;
+  function saveGridViews() { store('gridviews', JSON.stringify(S.gridViews)); }
+  function fileFieldNames() { return S.model ? S.model.fields.map(function (f) { return f.name; }) : []; }
+  function activeGridView() { var v = S.gridView && S.gridViews.filter(function (x) { return x.name === S.gridView; })[0]; return v || null; }
+  function gridViewDirty() {
+    var v = activeGridView(); if (!v || !S.model) return false;
+    var want = C.gridViewMatch(v, fileFieldNames()).cols;
+    return want.join('\n') !== gridColsNow().join('\n');
+  }
+  function useGridView(v, quiet) {
+    var m = C.gridViewMatch(v, fileFieldNames());
+    if (!m.cols.length) { toast('None of the columns of "' + v.name + '" are in this file', true); return false; }
+    S.gridCols = m.cols.slice(); store('gridcols', JSON.stringify(S.gridCols));
+    S.gridView = v.name; v.used = Date.now(); saveGridViews();
+    if (!quiet) {
+      if (S.mode === 'grid') gridChanged(); else setMode('grid');
+      toast('Grid view "' + v.name + '": ' + gridViewNote(v, m));
+    }
+    return true;
+  }
+  function gridViewNote(v, m) {
+    var miss = v.cols.length - m.cols.length;
+    return plural(m.cols.length, 'column') + (miss ? ' (' + miss + ' not in this file)' : '');
+  }
+  // On file load: pick the saved view that fits this file best.
+  function autoGridView() {
+    S.gridView = null;
+    var b = C.bestGridView(S.gridViews, fileFieldNames()); if (!b) return null;
+    var v = S.gridViews[b.i];
+    useGridView(v, true);
+    if (v.open) S.mode = 'grid';
+    return { view: v, match: b };
+  }
+  function hideGridViewMenu() { $('gvMenu').hidden = true; }
+  function showGridViewMenu(anchor) {
+    hideQueryMenu(); hideTimeMenu(); hideHideMenu(); hidePivotPicker(); hideDecodeMenu();
+    var menu = $('gvMenu'); menu.textContent = '';
+    var names = new Set(fileFieldNames()), av = activeGridView();
+    menu.appendChild(el('div', 'qt', 'Saved grid views'));
+    if (!S.gridViews.length) menu.appendChild(el('div', 'gv-empty muted', 'No saved views yet. Save the columns you picked and they come back by themselves the next time you open a file with the same fields (for example the next Azure sign-in export).'));
+    var list = S.gridViews.map(function (v, i) { return { v: v, i: i, m: C.gridViewMatch(v, names) }; });
+    list.sort(function (a, b) { return (b.m.ok - a.m.ok) || (b.m.score - a.m.score) || a.v.name.localeCompare(b.v.name); });
+    list.forEach(function (x) {
+      var b = el('button', 'qf' + (av === x.v ? ' on' : '') + (x.m.cols.length ? '' : ' off'), (av === x.v ? '✓ ' : '') + x.v.name); b.type = 'button';
+      b.appendChild(el('span', 'c', x.m.ok ? 'fits this file · ' + gridViewNote(x.v, x.m) : x.m.cols.length ? plural(x.m.cols.length, 'column') + ' of ' + x.v.cols.length + ' in this file' : 'for another kind of file'));
+      b.disabled = !x.m.cols.length;
+      b.addEventListener('click', function () { hideGridViewMenu(); useGridView(x.v); });
+      menu.appendChild(b);
+    });
+    if (av && gridViewDirty()) {
+      var up = el('button', 'qf', 'Save changes to "' + av.name + '"'); up.type = 'button';
+      up.appendChild(el('span', 'c', plural(gridColsNow().length, 'column')));
+      up.addEventListener('click', function () { hideGridViewMenu(); av.cols = gridColsNow(); av.sig = C.gridViewSig(fileFieldNames()); av.used = Date.now(); saveGridViews(); renderGridControls(); toast('Saved grid view "' + av.name + '"'); });
+      menu.appendChild(up);
+    }
+    var nb = el('button', 'qf', 'Save these columns as a new view…'); nb.type = 'button';
+    nb.addEventListener('click', function () { hideGridViewMenu(); openSaveGridView(); });
+    menu.appendChild(nb);
+    if (S.gridViews.length) {
+      var mb = el('button', 'qf', 'Manage views…'); mb.type = 'button';
+      mb.addEventListener('click', function () { hideGridViewMenu(); openGridViewManager(); });
+      menu.appendChild(mb);
+    }
+    menu.hidden = false;
+    var r = anchor.getBoundingClientRect(), w = menu.offsetWidth;
+    menu.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left)) + 'px';
+    menu.style.top = Math.min(window.innerHeight - menu.offsetHeight - 8, r.bottom + 4) + 'px';
+    var first = menu.querySelector('.qf:not([disabled])'); if (first) first.focus();
+  }
+  document.addEventListener('click', function (e) { if (!$('gvMenu').hidden && !e.target.closest('#gvMenu,#gridViews')) hideGridViewMenu(); });
+  function guessViewName() {
+    var n = String(S.fileName || '').replace(/\.(csv|tsv|txt|json|ndjson|jsonl)$/i, '').replace(/[_\-]+/g, ' ').replace(/\s*\d{4}[ .\-]?\d{2}[ .\-]?\d{2}.*$/, '').trim();
+    return n && n !== 'Pasted JSON' ? n : '';
+  }
+  function openSaveGridView() {
+    var cols = gridColsNow(), wrap = el('div', 'gvsave');
+    var nm = el('input'), open = el('input'), msg = el('span', 'hint'), save = el('button', 'btn primary', 'Save view');
+    nm.type = 'text'; nm.placeholder = 'Name, for example Azure sign-ins'; nm.value = guessViewName(); nm.maxLength = 80;
+    open.type = 'checkbox'; open.checked = true; save.type = 'button';
+    wrap.appendChild(el('p', 'muted', 'The view keeps these columns and the field names of this file. When you open a file with the same fields, its grid fills with these columns by itself. Only field names are saved, never values.'));
+    var r1 = el('label', 'gv-f'); r1.appendChild(el('span', '', 'Name')); r1.appendChild(nm); wrap.appendChild(r1);
+    var r2 = el('div', 'gv-f'); r2.appendChild(el('span', '', 'Columns'));
+    var cl = el('div', 'gv-cols'); cols.forEach(function (c, i) { cl.appendChild(el('span', 'gv-col', (i + 1) + '. ' + c)); }); r2.appendChild(cl); wrap.appendChild(r2);
+    var r3 = el('label', 'chk gv-open'); r3.appendChild(open); r3.appendChild(document.createTextNode('Open the grid straight away when a matching file loads')); wrap.appendChild(r3);
+    var r4 = el('div', 'gv-actions'); r4.appendChild(save); r4.appendChild(msg); wrap.appendChild(r4);
+    function check() {
+      var ex = S.gridViews.some(function (v) { return v.name.toLowerCase() === nm.value.trim().toLowerCase(); });
+      save.textContent = ex ? 'Replace view' : 'Save view'; msg.textContent = ex ? 'A view with this name exists; saving replaces it.' : '';
+    }
+    nm.addEventListener('input', check); check();
+    function doSave() {
+      var name = nm.value.trim(); if (!name) { msg.textContent = 'Give the view a name.'; nm.focus(); return; }
+      var v = { name: name, cols: cols.slice(), sig: C.gridViewSig(fileFieldNames()), used: Date.now() };
+      if (open.checked) v.open = true;
+      S.gridViews = S.gridViews.filter(function (x) { return x.name.toLowerCase() !== name.toLowerCase(); });
+      S.gridViews.push(v); saveGridViews(); S.gridView = name;
+      closeModal(); renderGridControls(); toast('Saved grid view "' + name + '". It loads by itself for files with these fields');
+    }
+    save.addEventListener('click', doSave);
+    nm.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doSave(); } });
+    openModal('Save grid view', wrap);
+    setTimeout(function () { nm.focus(); nm.select(); }, 0);
+  }
+  function openGridViewManager() {
+    var wrap = el('div', 'gvm');
+    function draw() {
+      wrap.textContent = '';
+      wrap.appendChild(el('p', 'muted', 'When you open a file, the view that fits its fields best fills the grid by itself (most of the view\'s columns must be in the file, and its field names must overlap the file the view was saved on). Views are kept in this browser and hold field names only.'));
+      if (!S.gridViews.length) { wrap.appendChild(el('div', 'muted', 'No saved views.')); return; }
+      var names = new Set(fileFieldNames()), av = activeGridView();
+      S.gridViews.forEach(function (v, i) {
+        var m = C.gridViewMatch(v, names), row = el('div', 'gvm-row');
+        var nm = el('input'); nm.type = 'text'; nm.value = v.name; nm.maxLength = 80; nm.title = 'Rename';
+        nm.addEventListener('change', function () {
+          var n = nm.value.trim();
+          if (!n || S.gridViews.some(function (x, j) { return j !== i && x.name.toLowerCase() === n.toLowerCase(); })) { nm.value = v.name; toast(n ? 'Another view has that name' : 'A view needs a name', true); return; }
+          if (S.gridView === v.name) S.gridView = n;
+          v.name = n; saveGridViews(); if (S.mode === 'grid') renderGridControls();
+        });
+        row.appendChild(nm);
+        row.appendChild(el('span', 'muted', plural(v.cols.length, 'column') + ' · ' + (m.ok ? 'fits this file' : m.cols.length ? m.cols.length + ' of its columns in this file' : 'another kind of file') + (av === v ? ' · in use' : '')));
+        var ob = el('label', 'chk'), oc = el('input'); oc.type = 'checkbox'; oc.checked = !!v.open;
+        oc.addEventListener('change', function () { if (oc.checked) v.open = true; else delete v.open; saveGridViews(); });
+        ob.appendChild(oc); ob.appendChild(document.createTextNode('Open grid on load')); row.appendChild(ob);
+        var ub = el('button', 'btn small', 'Use'); ub.type = 'button'; ub.disabled = !m.cols.length;
+        ub.addEventListener('click', function () { closeModal(); useGridView(v); });
+        var db = el('button', 'btn small', 'Delete'); db.type = 'button';
+        db.addEventListener('click', function () { S.gridViews.splice(i, 1); if (S.gridView === v.name) S.gridView = null; saveGridViews(); draw(); if (S.mode === 'grid' && S.field) renderGridControls(); });
+        row.appendChild(ub); row.appendChild(db);
+        row.appendChild(el('div', 'gvm-cols', v.cols.join(' · ')));
+        wrap.appendChild(row);
+      });
+    }
+    draw();
+    openModal('Saved grid views', wrap);
   }
   // The grid's columns as they stand (the defaults if none were picked yet), for adding from the field list.
   function gridColsNow() {
@@ -3720,6 +3930,8 @@ THE SOFTWARE.
   }
   function gridChanged() { store('gridcols', JSON.stringify(S.gridCols)); S.sortKey = null; S.sortDir = null; $('vbody').scrollTop = 0; renderViewer(); }
   $('gridWrap').addEventListener('click', function (e) {
+    var gvb = e.target.closest('#gridViews');
+    if (gvb) { e.stopPropagation(); if ($('gvMenu').hidden) showGridViewMenu(gvb); else hideGridViewMenu(); return; }
     var rm = e.target.closest('[data-grm]');
     if (rm) { S.gridCols.splice(+rm.dataset.grm, 1); gridChanged(); return; }
     var pk = e.target.closest('[data-gpick],#gridAdd');
@@ -5098,7 +5310,7 @@ THE SOFTWARE.
 
   // ---------- modal
   function openModal(title, content) {
-    hideQueryMenu(); hideTimeMenu(); hideHideMenu(); hidePivotPicker(); hideDecodeMenu();
+    hideQueryMenu(); hideTimeMenu(); hideHideMenu(); hidePivotPicker(); hideDecodeMenu(); hideGridViewMenu();
     $('mTitle').textContent = title;
     var b = $('mBody'); b.textContent = ''; b.appendChild(content);
     $('modal').hidden = false; $('mClose').focus();
@@ -5171,7 +5383,7 @@ THE SOFTWARE.
 
   // ---------- global keys
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (!$('decMenu').hidden) { hideDecodeMenu(); return; } if (!$('pvMenu').hidden) { hidePivotPicker(); return; } if (!$('hMenu').hidden) { hideHideMenu(); return; } if (!$('tMenu').hidden) { hideTimeMenu(); return; } if (!$('qMenu').hidden) { hideQueryMenu(); return; } if (!$('modal').hidden) { closeModal(); return; } }
+    if (e.key === 'Escape') { if (!$('gvMenu').hidden) { hideGridViewMenu(); return; } if (!$('decMenu').hidden) { hideDecodeMenu(); return; } if (!$('pvMenu').hidden) { hidePivotPicker(); return; } if (!$('hMenu').hidden) { hideHideMenu(); return; } if (!$('tMenu').hidden) { hideTimeMenu(); return; } if (!$('qMenu').hidden) { hideQueryMenu(); return; } if (!$('modal').hidden) { closeModal(); return; } }
     var onPipe = document.body.dataset.tab === 'pipe';
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'o') { e.preventDefault(); if (onPipe) window.CFEPipeApp.openPicker(); else openPicker(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && onPipe) { e.preventDefault(); $('pSearch').focus(); $('pSearch').select(); return; }
@@ -5199,6 +5411,7 @@ THE SOFTWARE.
       ['All values', 'Every value of the field in row order, with the row number and time.'],
       ['Dedup', 'Distinct values with count, rows, first seen and last seen.'],
       ['Group IPs', 'In Dedup on an IP field: roll IPs up into /24, /16 or /8 subnets (IPv6 /64, /48, /32), with the number of distinct IPs per group. Filtering on a group filters on all of its IPs.'],
+      ['Saved grid views', 'In Grid, Saved views ▾ saves the columns as a named view (for example Azure sign-ins). The view remembers the field names of the file. When you open a file with the same fields, the best-fitting view fills the grid by itself, and can open the grid straight away. A * on the button means the columns changed; Save changes updates the view. Manage views… renames, deletes or switches views.'],
       ['Rare only', 'In Dedup and Pivot: show only values or combinations found in at most N rows. The long tail is where unusual activity hides.'],
       ['Pivot', 'Combinations of this field with up to 5 more fields in the same row. + fields opens a picker: filter the list, tick several fields, Apply.'],
       ['Grid', 'Rows as a table with up to 30 columns you choose (+ columns). Row, Time and the first column stay in place while you scroll sideways. Click a header to sort.'],
@@ -5258,7 +5471,7 @@ THE SOFTWARE.
     ]],
     ['Privacy and offline use', [
       ['Offline', 'A Content-Security-Policy blocks every network request from the page. Files are read in this tab only; nothing is uploaded.'],
-      ['What is stored', 'Browser storage keeps preferences only: theme, tab, time zone, pane and column widths, query format, and the rules and lists you create (hidden-field rules, highlight rules, lookup links, grid columns). Highlight rules contain the values you type into them; nothing is ever saved from the files themselves.'],
+      ['What is stored', 'Browser storage keeps preferences only: theme, tab, time zone, pane and column widths, query format, and the rules and lists you create (hidden-field rules, highlight rules, lookup links, grid columns, saved grid views with the field names they match). Highlight rules contain the values you type into them; nothing is ever saved from the files themselves.'],
       ['Self-test', 'Self-test runs the built-in checks for the CSV, JSON and Pipeline features.']
     ]]
   ];
@@ -5295,7 +5508,7 @@ THE SOFTWARE.
 
   // test hooks
   window.CFEApp = {
-    openHelp: openHelp,
+    openHelp: openHelp, showGridViewMenu: function () { showGridViewMenu($('gridViews')); }, openSaveGridView: openSaveGridView, openGridViewManager: openGridViewManager,
     openPivotPicker: function () { var b = $('pivotAdd'); if (b) openPivotPicker(b); },
     addHideRule: addHideRule, openHideManager: openHideManager, showHideMenu: showHideMenu,
     setGridCols: function (names) { S.gridCols = names.slice(); gridChanged(); },
