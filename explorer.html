@@ -254,10 +254,23 @@ body:not([data-tab=pipe]) .pipe-only{display:none!important}
 .p-input{background:var(--panel);border-bottom:1px solid var(--border);padding:8px 14px;display:flex;flex-direction:column;gap:6px;flex:none}
 .p-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .p-bar .lbl{font-weight:600}
-#pText{width:100%;height:200px;min-height:60px;resize:vertical;font-family:var(--mono);font-size:12.5px;line-height:1.45;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px;outline:none;tab-size:2;white-space:pre;overflow:auto}
+.p-ed{position:relative;background:var(--panel2);border-radius:6px}
+#pText,.p-backdrop{font-family:var(--mono);font-size:12.5px;line-height:1.45;padding:8px;border:1px solid var(--border);border-radius:6px;tab-size:2;white-space:pre;letter-spacing:0;word-spacing:0}
+#pText{position:relative;z-index:1;display:block;width:100%;height:200px;min-height:60px;resize:vertical;background:transparent;color:var(--text);outline:none;overflow:auto;margin:0}
+.p-backdrop{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:transparent;border-color:transparent;margin:0}
+.p-backdrop mark{color:transparent;background:rgba(250,204,21,.42);border-radius:2px;box-shadow:0 0 0 1px rgba(202,138,4,.5)}
+.p-backdrop mark.x{background:rgba(37,99,235,.16);box-shadow:none}
+[data-theme=dark] .p-backdrop mark{background:rgba(250,204,21,.25);box-shadow:0 0 0 1px rgba(250,204,21,.45)}
+[data-theme=dark] .p-backdrop mark.x{background:rgba(91,143,249,.2)}
+.p-loc{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.p-loc .sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:rgba(250,204,21,.6);vertical-align:-1px;margin-right:4px}
+.p-loc .sw.x{background:rgba(37,99,235,.3)}
+.p-loc .linkbtn{color:var(--accent);font-size:12px}
+.ptable tbody tr:not(.tplrow){cursor:pointer}
+.ptable tr.psel td{background:var(--sel)}
 #pText:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-weak)}
 #pText::selection{background:var(--accent);color:#fff}
-.p-input.collapsed #pText{display:none}
+.p-input.collapsed .p-ed,.p-input.collapsed .p-loc{display:none!important}
 .p-errors{background:var(--err-bg);color:var(--err);border-radius:6px;padding:6px 10px;font-size:12.5px}
 .p-errors pre{margin:6px 0 4px;font-family:var(--mono);font-size:12px;color:var(--text);white-space:pre;overflow:auto;background:var(--panel);border-radius:4px;padding:6px 8px}
 .p-errors .hint{color:var(--muted)}
@@ -419,7 +432,8 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
       <span class="spacer"></span>
       <button id="pToggle" class="btn small" title="Hide or show the text box">Hide editor</button>
     </div>
-    <textarea id="pText" spellcheck="false" autocomplete="off" wrap="off" placeholder="Paste the pipeline YAML here (pipeline_meta:, pipeline_code:, pipeline:), or drop a .yaml / .txt file on the window. Then click Parse or press Ctrl+Enter."></textarea>
+    <div class="p-ed"><div id="pBackdrop" class="p-backdrop" aria-hidden="true"></div><textarea id="pText" spellcheck="false" autocomplete="off" wrap="off" placeholder="Paste the pipeline YAML here (pipeline_meta:, pipeline_code:, pipeline:), or drop a .yaml / .txt file on the window. Then click Parse or press Ctrl+Enter."></textarea></div>
+    <div id="pLoc" class="p-loc" hidden></div>
     <div id="pErrors" class="p-errors" hidden></div>
     <div id="pWarnings" class="p-warnings" hidden></div>
   </div>
@@ -850,7 +864,7 @@ THE SOFTWARE.
         } else if (key === 'lookups') {
           var lk = [];
           if (isObj(val)) Object.keys(val).forEach(function (k) { lk.push([k, val[k], false]); });
-          else if (Array.isArray(val)) val.forEach(function (it, i) { lk.push([isObj(it) && (it.name || it.id) ? String(it.name || it.id) : '#' + (i + 1), it, true]); });
+          else if (Array.isArray(val)) val.forEach(function (it, i) { lk.push([isObj(it) && (it.name || it.id) ? String(it.name || it.id) : '#' + (i + 1), it, true, i]); });
           else { setting(stage, key, val); return; }
           lk.forEach(function (l) {
             var ent = l[1], value = isObj(ent) ? ent.value : ent, kindv = isObj(ent) && ent.kind != null ? String(ent.kind) : '';
@@ -858,7 +872,7 @@ THE SOFTWARE.
             var ex = value === undefined || value === null ? { refs: [], metas: [], snippets: [] } : extractTemplate(str(value), ctx, []);
             var templates = [{ label: 'value', text: str(value) }];
             if (isObj(ent)) { var rest = {}; Object.keys(ent).forEach(function (k) { if (k !== 'value') rest[k] = ent[k]; }); if (Object.keys(rest).length) templates.push({ label: 'settings', text: dump(rest) }); }
-            row(stage, 'lookup', label, ex, templates, { lookup: l[0], lookupKind: kindv });
+            row(stage, 'lookup', label, ex, templates, { lookup: l[0], lookupKind: kindv, lookupIndex: l[2] ? l[3] : -1 });
           });
         } else setting(stage, key, val);
       });
@@ -878,6 +892,86 @@ THE SOFTWARE.
     out.sources = Array.from(src.values());
     out.factRefs = Array.from(fr.values());
     return out;
+  }
+
+  // ---------- where is a row in the YAML text? (for highlighting in the editor)
+  // A small indentation scanner: good for block-style YAML, which is how pipeline configs are written.
+  function yamlIndex(text) {
+    var lines = text.split('\n'), starts = [], pos = 0;
+    for (var i = 0; i < lines.length; i++) { starts.push(pos); pos += lines[i].length + 1; }
+    function blankAt(i) { return /^\s*(#.*)?$/.test(lines[i]); }
+    function ind(i) { return lines[i].match(/^ */)[0].length; }
+    function isItem(i) { return /^\s*-(\s|$)/.test(lines[i]); }
+    function nextNonBlank(i, end) { for (var j = i; j < end; j++) if (!blankAt(j)) return j; return -1; }
+    // End (exclusive) of the block that starts at line i.
+    function blockEnd(i) {
+      var n = lines.length;
+      if (i < 0) return n;
+      var base = ind(i), nx = nextNonBlank(i + 1, n);
+      var sameIndentList = nx !== -1 && ind(nx) === base && isItem(nx) && !isItem(i) && /:\s*(#.*)?$/.test(lines[i]);
+      for (var j = i + 1; j < n; j++) {
+        if (blankAt(j)) continue;
+        var d = ind(j);
+        if (d > base) continue;
+        if (sameIndentList && d === base && isItem(j)) continue;
+        return j;
+      }
+      return n;
+    }
+    function esc(k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function keyRe(k) { return new RegExp('^\\s*(?:-\\s+)?(?:' + esc(k) + '|\'' + esc(k.replace(/'/g, "''")) + '\'|"' + esc(k.replace(/"/g, '\\"')) + '")\\s*:(?=\\s|$)'); }
+    // Direct children of the block at line p (p = -1 for the top level).
+    function children(p) {
+      var end = blockEnd(p), first = nextNonBlank(p + 1, end);
+      if (first === -1) return [];
+      var ci = ind(first), out = [];
+      for (var j = first; j < end; j++) if (!blankAt(j) && ind(j) === ci) out.push(j);
+      return out;
+    }
+    function child(p, key) {
+      if (p === null || p === undefined) return null;
+      var re = keyRe(String(key)), ch = children(p);
+      for (var k = 0; k < ch.length; k++) if (re.test(lines[ch[k]]) && !isItem(ch[k])) return ch[k];
+      return null;
+    }
+    function item(p, n) {
+      if (p === null || p === undefined) return null;
+      var its = children(p).filter(isItem);
+      return n < its.length ? its[n] : null;
+    }
+    function range(i) {
+      if (i === null || i === undefined || i < 0) return null;
+      var end = blockEnd(i), last = i;
+      for (var j = i; j < end; j++) if (!blankAt(j)) last = j;
+      var st = starts[i] + ind(i);
+      return { start: st, end: starts[last] + lines[last].replace(/\s+$/, '').length, line: i + 1, lastLine: last + 1 };
+    }
+    return { child: child, item: item, range: range, lines: lines };
+  }
+  function locateRow(text, r) {
+    var Y = yamlIndex(String(text || '')), out = { main: null, extras: [] };
+    var top = Y.child(-1, 'pipeline'), stage = Y.child(top, r.stage), at = null;
+    if (stage !== null) {
+      if (r.type === 'output') at = Y.child(Y.child(stage, 'result_facts_update'), r.output);
+      else if (r.type === 'search') {
+        var sk = Y.child(stage, 'search'), m = /#(\d+)$/.exec(r.output);
+        at = Y.item(sk, m ? +m[1] - 1 : 0);
+        if (at === null) at = sk;
+      } else if (r.type === 'group') at = Y.child(stage, 'group_fields');
+      else if (r.type === 'time') at = Y.child(stage, 'time_field');
+      else if (r.type === 'lookup') {
+        var lk = Y.child(stage, 'lookups');
+        at = r.lookupIndex >= 0 ? Y.item(lk, r.lookupIndex) : Y.child(lk, r.lookup);
+        if (at === null) at = lk;
+      } else if (r.type === 'setting') at = r.output === '(stage value)' ? stage : Y.child(stage, r.output);
+      if (at === null) at = stage;
+    }
+    out.main = Y.range(at);
+    if (out.main) out.main.exact = at !== stage || r.type === 'setting';
+    var code = Y.child(-1, 'pipeline_code'), meta = Y.child(-1, 'pipeline_meta');
+    (r.snippets || []).forEach(function (sn) { var g = Y.range(Y.child(code, sn.name)); if (g) { g.label = 'pipeline_code: ' + sn.name; out.extras.push(g); } });
+    (r.metas || []).forEach(function (mn) { var g = Y.range(Y.child(meta, mn)); if (g) { g.label = 'pipeline_meta: ' + mn; out.extras.push(g); } });
+    return out.main ? out : null;
   }
 
   // ---------- export
@@ -1033,6 +1127,24 @@ THE SOFTWARE.
       T('Unresolved count = 3', m.unresolved === 3, m.unresolved);
     });
 
+    safe('Editor highlight', function () {
+      var m = analyze(SAMPLE);
+      function slice(name) { var r = out(m, name), l = r && locateRow(SAMPLE, r); return l ? SAMPLE.slice(l.main.start, l.main.end) : null; }
+      var a = slice('acme.alert.account');
+      T('Locate: acme.alert.account -> its key and template lines', a && a.indexOf('acme.alert.account:') === 0 && a.indexOf('SRC.accountRef') !== -1 && a.indexOf('acme.alert.region') === -1, J(a));
+      var sid = slice('acme.alert.short_id');
+      T('Locate: folded block scalar output covers all its lines (short_id)', sid && /^acme\.alert\.short_id: >-/.test(sid) && /rsplit/.test(sid) && sid.indexOf('time_field') === -1, J(sid));
+      T('Locate: search -> the list item', /^- SRC\.source:"example\.service"/.test(slice('search') || ''), J(slice('search')));
+      T('Locate: time_field and group_fields', slice('time_field') === 'time_field: meta.finished' && /^group_fields:[\s\S]*SRC\.region$/.test(slice('group_fields') || ''), J(slice('group_fields')));
+      T('Locate: map lookup "ip" and list lookup #1', /^ip:[\s\S]*SRC\.clientIp/.test(slice('lookup ip (kind: ip)') || '') && /^- kind: user[\s\S]*fget/.test(slice('lookup #1 (kind: user)') || ''), J(slice('lookup #1 (kind: user)')));
+      var tl = locateRow(SAMPLE, out(m, 'acme.alert.target'));
+      T('Locate: target also marks snippets target, name_param and meta name_params', tl && eq(tl.extras.map(function (x) { return x.label; }), ['pipeline_code: target', 'pipeline_code: name_param', 'pipeline_meta: name_params']) && /^target: >-/.test(SAMPLE.slice(tl.extras[0].start, tl.extras[0].end)), tl && J(tl.extras.map(function (x) { return x.label + ' L' + x.line + '-' + x.lastLine; })));
+      var two = 'pipeline:\n  a:\n    result_facts_update:\n      "x.y": \'{{ result.rget("A") }}\'\n  b:\n    plugin: p\n    result_facts_update:\n      x.y:\n        - \'{{ result.rget("B") }}\'\n';
+      var m2 = analyze(two), rb = m2.rows.filter(function (r) { return r.stage === 'b' && r.output === 'x.y'; })[0], ra = m2.rows.filter(function (r) { return r.stage === 'a'; })[0];
+      var lb = locateRow(two, rb), la = locateRow(two, ra), lp = locateRow(two, m2.rows.filter(function (r) { return r.output === 'plugin'; })[0]);
+      T('Locate: same output name in two stages goes to the right stage; quoted keys work', lb && lb.main.line === 8 && la && la.main.line === 4 && lp && lp.main.line === 6, (la && la.main.line) + ', ' + (lb && lb.main.line) + ', ' + (lp && lp.main.line));
+    });
+
     safe('Search and dynamic keys', function () {
       var f = searchFields('NOT host.name:"a:b" AND (event.code:4625 OR -user.name:bob*) AND _exists_:proc.args AND url:"http://x" AND msg:"x y:z"');
       T('Search fields: NOT/-/( prefixes, _exists_, quoted colons ignored', eq(f, ['host.name', 'event.code', 'user.name', 'proc.args', 'url', 'msg']), J(f));
@@ -1052,7 +1164,7 @@ THE SOFTWARE.
 
   window.CFEP = {
     parseYaml: parseYaml, analyze: analyze, extractTemplate: extractTemplate, searchFields: searchFields,
-    howText: howText, fieldText: fieldText, tableRows: tableRows, selfTest: selfTest, samples: { config: SAMPLE }
+    howText: howText, fieldText: fieldText, tableRows: tableRows, locateRow: locateRow, selfTest: selfTest, samples: { config: SAMPLE }
   };
 })(window);
 </script>
@@ -3781,7 +3893,7 @@ THE SOFTWARE.
       return m;
     }
     m.ms = ms;
-    PS.model = m; PS.stale = false; PS.open = new Set();
+    PS.model = m; PS.stale = false; PS.open = new Set(); clearHighlight();
     if (PS.srcFilter && PS.srcFilter.kind !== 'unresolved' && !m.sources.concat(m.factRefs).some(function (x) { return x.field === PS.srcFilter.field; })) PS.srcFilter = null;
     renderStatus(); renderAll();
     return m;
@@ -3829,7 +3941,7 @@ THE SOFTWARE.
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); parse(); }
   });
   $('pClear').addEventListener('click', function () {
-    $('pText').value = ''; PS.model = null; PS.fileName = ''; PS.srcFilter = null; PS.stale = false;
+    $('pText').value = ''; PS.model = null; PS.fileName = ''; PS.srcFilter = null; PS.stale = false; clearHighlight();
     showErrors({}); renderStatus(); renderAll(); $('pText').focus();
   });
   $('pToggle').addEventListener('click', function () {
@@ -3988,7 +4100,8 @@ THE SOFTWARE.
     var rows = m.rows.filter(rowVisible), prevStage = null;
     PS.visible = rows;
     rows.forEach(function (r) {
-      var tr = el('tr', r.type === 'setting' ? 'setting' : r.type);
+      var tr = el('tr', (r.type === 'setting' ? 'setting' : r.type) + (r.index === HL.row ? ' psel' : '')); tr.dataset.row = r.index;
+      tr.title = 'Click to highlight this entry in the editor';
       if (r.stage !== prevStage && prevStage !== null) tr.classList.add('stage-start');
       prevStage = r.stage;
       tr.appendChild(el('td', 'stage', r.stage));
@@ -4061,7 +4174,12 @@ THE SOFTWARE.
   }
   $('pTbody').addEventListener('click', function (e) {
     if (onCopyClick(e)) return;
-    var t = e.target.closest('[data-toggle]'); if (!t) return;
+    var t = e.target.closest('[data-toggle]');
+    if (!t) {
+      if (window.getSelection && String(window.getSelection()).length) return;
+      var tr = e.target.closest('tr[data-row]'); if (tr) highlightRow(+tr.dataset.row);
+      return;
+    }
     var i = +t.dataset.toggle;
     if (PS.open.has(i)) PS.open.delete(i); else PS.open.add(i);
     renderTable();
@@ -4072,6 +4190,57 @@ THE SOFTWARE.
     this.textContent = all ? 'Expand all' : 'Collapse all';
     renderTable();
   });
+
+  // ---------- highlight a row in the editor
+  var HL = { marks: [], row: -1 };
+  function renderMarks() {
+    var bd = $('pBackdrop'), ta = $('pText'), text = ta.value;
+    bd.textContent = '';
+    if (!HL.marks.length) return;
+    var pos = 0;
+    HL.marks.slice().sort(function (a, b) { return a.start - b.start; }).forEach(function (m) {
+      var st = Math.max(m.start, pos), en = Math.max(st, m.end);
+      if (st > pos) bd.appendChild(document.createTextNode(text.slice(pos, st)));
+      if (en > st) bd.appendChild(el('mark', m.cls || '', text.slice(st, en)));
+      pos = Math.max(pos, en);
+    });
+    bd.appendChild(document.createTextNode(text.slice(pos) + '\n '));
+    syncBackdrop();
+  }
+  function syncBackdrop() { var bd = $('pBackdrop'), ta = $('pText'); bd.scrollTop = ta.scrollTop; bd.scrollLeft = ta.scrollLeft; }
+  function clearHighlight() {
+    HL.marks = []; HL.row = -1; renderMarks(); $('pLoc').hidden = true;
+    Array.prototype.forEach.call($('pTbody').querySelectorAll('tr.psel'), function (t) { t.classList.remove('psel'); });
+  }
+  function scrollToLine(line) {
+    var ta = $('pText'), lh = parseFloat(getComputedStyle(ta).lineHeight) || 18;
+    ta.scrollTop = Math.max(0, (line - 3) * lh); ta.scrollLeft = 0; syncBackdrop();
+  }
+  function lines(g) { return g.line === g.lastLine ? 'line ' + g.line : 'lines ' + g.line + '-' + g.lastLine; }
+  function highlightRow(idx) {
+    var r = PS.model && PS.model.rows[idx]; if (!r) return;
+    var loc = P.locateRow($('pText').value, r);
+    if (!loc) { U.toast('Could not find this row in the text. Was it edited after parsing?', true); return; }
+    if ($('pInput').classList.contains('collapsed')) { $('pInput').classList.remove('collapsed'); $('pToggle').textContent = 'Hide editor'; }
+    HL.row = idx;
+    HL.marks = [{ start: loc.main.start, end: loc.main.end, cls: '' }].concat(loc.extras.map(function (g) { return { start: g.start, end: g.end, cls: 'x' }; }));
+    renderMarks(); scrollToLine(loc.main.line);
+    Array.prototype.forEach.call($('pTbody').querySelectorAll('tr'), function (t) { t.classList.toggle('psel', +t.dataset.row === idx); });
+    var bar = $('pLoc'); bar.textContent = ''; bar.hidden = false;
+    var me = el('span'); me.appendChild(el('span', 'sw')); me.appendChild(document.createTextNode(r.stage + ' › ' + r.output + ': '));
+    var mb = el('button', 'linkbtn', lines(loc.main)); mb.type = 'button'; mb.addEventListener('click', function () { scrollToLine(loc.main.line); });
+    me.appendChild(mb);
+    if (!loc.main.exact) me.appendChild(document.createTextNode(' (could not find the exact key, so the whole stage is marked)'));
+    bar.appendChild(me);
+    loc.extras.forEach(function (g) {
+      var x = el('span'); x.appendChild(el('span', 'sw x')); x.appendChild(document.createTextNode(g.label + ': '));
+      var b = el('button', 'linkbtn', lines(g)); b.type = 'button'; b.addEventListener('click', function () { scrollToLine(g.line); });
+      x.appendChild(b); bar.appendChild(x);
+    });
+    var cl = el('button', 'linkbtn', 'Clear'); cl.type = 'button'; cl.addEventListener('click', clearHighlight); bar.appendChild(cl);
+  }
+  $('pText').addEventListener('scroll', syncBackdrop);
+  $('pText').addEventListener('input', function () { if (HL.marks.length) clearHighlight(); });
 
   // ---------- copy all / export
   $('pCopyAll').addEventListener('click', function () {
@@ -4093,6 +4262,7 @@ THE SOFTWARE.
 
   window.CFEPipeApp = {
     state: PS, parse: parse, setTab: setTab, loadSample: loadSample, loadFile: loadFile, openPicker: openPicker,
+    highlightRow: highlightRow, clearHighlight: clearHighlight,
     setText: function (t) { $('pText').value = t; }, setSearch: function (q) { $('pSearch').value = q; PS.search = q; renderAll(); },
     filterSource: function (f, kind) { PS.srcFilter = f ? { field: f, kind: kind || 'source' } : null; renderAll(); }
   };
