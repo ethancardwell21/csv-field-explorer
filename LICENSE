@@ -19,7 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-explorer.html includes js-yaml 4.1.0 (https://github.com/nodeca/js-yaml),
-Copyright (C) 2011-2015 by Vitaly Puzrin, also under the MIT License. Its full
-notice is kept inside explorer.html.
