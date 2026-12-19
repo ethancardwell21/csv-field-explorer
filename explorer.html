@@ -205,7 +205,24 @@ main{flex:1;display:grid;grid-template-columns:var(--left-w) 5px 1fr;min-height:
 #tmPreview{padding:4px 6px}
 .pivwrap{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted)}
 .pivwrap .pf{display:inline-flex;align-items:center;gap:2px}
-.pivwrap .pf select{max-width:170px}
+.pivwrap .pf .pfb{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:4px 8px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;font-family:var(--mono);font-size:12px}
+.pivwrap .pf .pfb:hover{border-color:var(--accent)}
+.pvmenu{width:440px}
+.pvmenu .pv-top{display:flex;gap:6px;align-items:center}
+.pvmenu .pv-top input{flex:1;font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:6px 8px;outline:none}
+.pvmenu .pv-top input:focus{border-color:var(--accent)}
+.pvmenu .pv-sel{display:flex;flex-wrap:wrap;gap:4px;min-height:22px;padding:2px 0}
+.pvmenu .pv-sel .ch{font-family:var(--mono);font-size:11.5px;background:var(--sel);border-radius:4px;padding:1px 4px 1px 6px;display:inline-flex;align-items:center;gap:2px}
+.pvmenu .pv-sel .ch button{border:0;background:none;cursor:pointer;color:var(--muted);padding:0 2px;font-size:13px;line-height:1}
+.pvmenu .pv-list{max-height:320px;overflow:auto;border:1px solid var(--border);border-radius:6px;padding:2px}
+.pvmenu .pv-it{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:6px;align-items:center;padding:4px 6px;border-radius:4px;cursor:pointer;font-family:var(--mono);font-size:12px}
+.pvmenu .pv-it .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvmenu .pv-it .c{color:var(--muted);font-family:var(--sans,inherit);font-size:11px}
+.pvmenu .pv-it.act{background:var(--hover)}
+.pvmenu .pv-it.dis{opacity:.45;cursor:not-allowed}
+.pvmenu .pv-it input{margin:0}
+.pvmenu .pv-foot{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:12px;color:var(--muted)}
+.pvmenu .pv-foot .grow{flex:1}
 .pivwrap .rm{border:0;background:none;cursor:pointer;color:var(--muted);width:20px;height:20px;border-radius:50%;padding:0}
 .pivwrap .rm:hover{background:var(--hover);color:var(--text)}
 
@@ -488,6 +505,7 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
   <pre id="qmPreview"></pre>
 </div>
 <div id="hMenu" class="qmenu" hidden></div>
+<div id="pvMenu" class="qmenu pvmenu" hidden role="dialog" aria-label="Choose pivot fields"></div>
 <div id="tMenu" class="qmenu" hidden>
   <div class="qt" id="tmTitle">Time window</div>
   <div class="tm-row">
@@ -1761,6 +1779,12 @@ THE SOFTWARE.
     if (rule.indexOf('*') !== -1) return new RegExp('^' + rule.split('*').map(reEscape).join('.*') + '$').test(name);
     return name === rule || name.indexOf(rule + '.') === 0 || name.indexOf(rule + ' (') === 0 || name.indexOf(rule + ' [') === 0;
   }
+  // Field-name filter: every space-separated term must appear (case-insensitive).
+  function nameMatches(name, query) {
+    var terms = String(query || '').toLowerCase().split(/\s+/).filter(Boolean), n = String(name).toLowerCase();
+    for (var i = 0; i < terms.length; i++) if (n.indexOf(terms[i]) === -1) return false;
+    return true;
+  }
   function isHidden(name, rules) {
     if (!rules || !rules.length) return false;
     for (var i = 0; i < rules.length; i++) if (hideMatch(rules[i], name)) return true;
@@ -2362,6 +2386,13 @@ THE SOFTWARE.
       T('JSON: IOC tag on src_ip (IP)', field(m, 'meta.alert.facts.src_ip').ioc === 'IP', field(m, 'meta.alert.facts.src_ip').ioc);
     });
 
+    safe('Pivot field picker filter', function () {
+      var names = analyzeJson(KIBANA).fields.map(function (f) { return f.name; });
+      var a = names.filter(function (n) { return nameMatches(n, 'src ip'); });
+      T('Filter "src ip": every term must appear, any case, any order', JSON.stringify(a) === JSON.stringify(['meta.alert.facts.src_ip']) && nameMatches('Meta.Alert.SRC_IP', 'ip SRC'), JSON.stringify(a));
+      T('Empty filter matches everything; no match gives nothing', names.every(function (n) { return nameMatches(n, '  '); }) && !names.some(function (n) { return nameMatches(n, 'zzz'); }));
+    });
+
     safe('Hidden fields', function () {
       var m = analyzeJson(KIBANA), rules = ['meta.alert'];
       var hid = m.fields.filter(function (f) { return isHidden(f.name, rules); }).map(function (f) { return f.name; });
@@ -2445,7 +2476,7 @@ THE SOFTWARE.
 
   root.CFE = {
     decodeBuffer: decodeBuffer, parseCSV: parseCSV, sniffDelimiter: sniffDelimiter, analyze: analyze, stats: stats,
-    analyzeJson: analyzeJson, jsonRecords: jsonRecords, analyzeRecords: analyzeRecords, hideMatch: hideMatch, isHidden: isHidden, hidePrefixes: hidePrefixes,
+    analyzeJson: analyzeJson, jsonRecords: jsonRecords, analyzeRecords: analyzeRecords, hideMatch: hideMatch, isHidden: isHidden, nameMatches: nameMatches, hidePrefixes: hidePrefixes,
     buildMask: buildMask, maskCount: maskCount, listEntries: listEntries, valueDetails: valueDetails, pivot: pivot,
     toCSV: toCSV, exportRowsCSV: exportRowsCSV, looksJson: looksJson, tryParse: tryParse, FAIL: FAIL,
     parseTime: parseTime, fmtTime: fmtTime, setTimeColumn: setTimeColumn,
@@ -2926,31 +2957,118 @@ THE SOFTWARE.
     if (!S.pivotFields.length) { var d = defaultPivotField(); if (d) S.pivotFields = [d]; }
     wrap.appendChild(document.createTextNode('with'));
     S.pivotFields.forEach(function (name, j) {
-      var box = el('span', 'pf'), sel = el('select'); sel.dataset.j = j; sel.title = 'Field ' + (j + 2) + ' of the pivot';
-      m.fields.forEach(function (x) {
-        if (x === f || (x.name !== name && S.pivotFields.indexOf(x.name) !== -1)) return;
-        if (x.name !== name && C.isHidden(x.name, S.hide)) return;
-        var o = el('option', '', x.name); o.value = x.name; sel.appendChild(o);
-      });
-      sel.value = name; box.appendChild(sel);
+      var box = el('span', 'pf'), sel = el('button', 'pfb', name); sel.type = 'button'; sel.dataset.pick = j;
+      sel.title = name + '\nField ' + (j + 2) + ' of the pivot. Click to choose fields (filterable, several at once)';
+      box.appendChild(sel);
       if (S.pivotFields.length > 1) { var rm = el('button', 'rm', '×'); rm.type = 'button'; rm.dataset.rm = j; rm.title = 'Remove this field from the pivot'; box.appendChild(rm); }
       wrap.appendChild(box);
     });
-    var add = el('button', 'btn small', '+ field'); add.type = 'button'; add.id = 'pivotAdd';
-    add.disabled = S.pivotFields.length >= MAX_PIVOT || S.pivotFields.length >= m.fields.length - 1;
-    add.title = add.disabled ? 'Up to ' + MAX_PIVOT + ' extra fields' : 'Add another field to the pivot (up to ' + MAX_PIVOT + ')';
+    var add = el('button', 'btn small', S.pivotFields.length >= MAX_PIVOT ? 'Fields…' : '+ fields'); add.type = 'button'; add.id = 'pivotAdd';
+    add.title = 'Choose pivot fields: filter the list, tick up to ' + MAX_PIVOT + ' at once';
     wrap.appendChild(add);
   }
   function pivotChanged() { S.sortKey = null; S.sortDir = null; $('vbody').scrollTop = 0; renderViewer(); }
-  $('pivotWrap').addEventListener('change', function (e) {
-    var sel = e.target.closest('select[data-j]'); if (!sel) return;
-    S.pivotFields[+sel.dataset.j] = sel.value; pivotChanged();
-  });
   $('pivotWrap').addEventListener('click', function (e) {
     var rm = e.target.closest('[data-rm]');
     if (rm) { S.pivotFields.splice(+rm.dataset.rm, 1); pivotChanged(); return; }
-    if (e.target.id === 'pivotAdd') { var d = defaultPivotField(); if (d) { S.pivotFields.push(d); pivotChanged(); } }
+    var pk = e.target.closest('[data-pick],#pivotAdd');
+    if (pk) { e.stopPropagation(); openPivotPicker(pk); }
   });
+  // ---------- pivot field picker: filter + tick several fields, then Apply
+  var PV = null;
+  function hidePivotPicker() { $('pvMenu').hidden = true; PV = null; }
+  function openPivotPicker(anchor) {
+    if (!S.field || !S.model) return;
+    hideQueryMenu(); hideTimeMenu(); hideHideMenu();
+    var m = S.model, f = S.field;
+    PV = { sel: S.pivotFields.slice(), q: '', act: 0, items: [], anchor: anchor };
+    var menu = $('pvMenu'); menu.textContent = '';
+    menu.appendChild(el('div', 'qt', 'Pivot ' + f.name + ' with…'));
+    var top = el('div', 'pv-top'), inp = el('input'); inp.type = 'search'; inp.placeholder = 'Filter fields (several words: all must match)'; inp.spellcheck = false; inp.autocomplete = 'off';
+    top.appendChild(inp); menu.appendChild(top);
+    var chips = el('div', 'pv-sel'); menu.appendChild(chips);
+    var list = el('div', 'pv-list'); list.setAttribute('role', 'listbox'); list.setAttribute('aria-multiselectable', 'true'); menu.appendChild(list);
+    var foot = el('div', 'pv-foot'), info = el('span', 'grow');
+    var clr = el('button', 'btn small', 'Clear'); clr.type = 'button';
+    var cancel = el('button', 'btn small', 'Cancel'); cancel.type = 'button';
+    var apply = el('button', 'btn primary small', 'Apply'); apply.type = 'button';
+    foot.appendChild(info); foot.appendChild(clr); foot.appendChild(cancel); foot.appendChild(apply); menu.appendChild(foot);
+    var all = m.fields.filter(function (x) { return x !== f && (PV.sel.indexOf(x.name) !== -1 || !C.isHidden(x.name, S.hide)); });
+    var filled = {}; all.forEach(function (x) { filled[x.name] = C.stats(x, null).filled; });
+    function drawChips() {
+      chips.textContent = '';
+      if (!PV.sel.length) chips.appendChild(el('span', 'muted', 'Nothing ticked yet. Pick at least one field.'));
+      PV.sel.forEach(function (n, i) {
+        var c = el('span', 'ch'); c.appendChild(document.createTextNode((i + 1) + '. ' + n));
+        var x = el('button', '', '×'); x.type = 'button'; x.title = 'Untick ' + n;
+        x.addEventListener('click', function (e) { e.stopPropagation(); toggle(n); });
+        c.appendChild(x); chips.appendChild(c);
+      });
+      info.textContent = PV.sel.length + ' of ' + MAX_PIVOT + ' ticked' + (PV.sel.length >= MAX_PIVOT ? ' (limit)' : '');
+      apply.disabled = !PV.sel.length;
+    }
+    function drawList() {
+      list.textContent = '';
+      PV.items = all.filter(function (x) { return C.nameMatches(x.name, PV.q); });
+      if (PV.act >= PV.items.length) PV.act = Math.max(0, PV.items.length - 1);
+      if (!PV.items.length) list.appendChild(el('div', 'muted', '  No field matches.'));
+      var full = PV.sel.length >= MAX_PIVOT, frag = document.createDocumentFragment();
+      PV.items.forEach(function (x, i) {
+        var on = PV.sel.indexOf(x.name) !== -1, dis = !on && full;
+        var it = el('div', 'pv-it' + (i === PV.act ? ' act' : '') + (dis ? ' dis' : '')); it.dataset.i = i;
+        it.setAttribute('role', 'option'); it.setAttribute('aria-selected', on ? 'true' : 'false');
+        var cb = el('input'); cb.type = 'checkbox'; cb.checked = on; cb.disabled = dis; cb.tabIndex = -1;
+        it.appendChild(cb); it.appendChild(el('span', 'nm', x.name));
+        it.appendChild(el('span', 'c', fmt(filled[x.name]) + ' filled'));
+        it.title = dis ? 'Limit of ' + MAX_PIVOT + ' fields reached: untick one first' : x.name;
+        frag.appendChild(it);
+      });
+      list.appendChild(frag);
+    }
+    function scrollAct() { var a = list.querySelector('.pv-it.act'); if (a) a.scrollIntoView({ block: 'nearest' }); }
+    function toggle(n) {
+      var i = PV.sel.indexOf(n);
+      if (i !== -1) PV.sel.splice(i, 1);
+      else if (PV.sel.length < MAX_PIVOT) PV.sel.push(n);
+      else { toast('Up to ' + MAX_PIVOT + ' pivot fields: untick one first', true); return; }
+      var st = list.scrollTop; drawChips(); drawList(); list.scrollTop = st;
+    }
+    function doApply() {
+      if (!PV || !PV.sel.length) return;
+      var changed = PV.sel.join('\n') !== S.pivotFields.join('\n');
+      S.pivotFields = PV.sel.slice(); hidePivotPicker();
+      if (changed) pivotChanged();
+      var b = $('pivotAdd'); if (b) b.focus();
+    }
+    list.addEventListener('mousedown', function (e) { if (e.target.closest('.pv-it')) e.preventDefault(); });
+    list.addEventListener('click', function (e) {
+      var it = e.target.closest('.pv-it'); if (!it) return;
+      e.preventDefault(); PV.act = +it.dataset.i; toggle(PV.items[PV.act].name); inp.focus();
+    });
+    list.addEventListener('dblclick', function (e) {
+      var it = e.target.closest('.pv-it'); if (!it) return;
+      var n = PV.items[+it.dataset.i].name; if (PV.sel.indexOf(n) === -1) toggle(n); doApply();
+    });
+    inp.addEventListener('input', function () { PV.q = inp.value; PV.act = 0; drawList(); list.scrollTop = 0; });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); PV.act = Math.max(0, Math.min(PV.items.length - 1, PV.act + (e.key === 'ArrowDown' ? 1 : -1))); var st = list.scrollTop; drawList(); list.scrollTop = st; scrollAct(); }
+      else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); doApply(); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (PV.items[PV.act]) toggle(PV.items[PV.act].name); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); hidePivotPicker(); }
+    });
+    clr.addEventListener('click', function () { PV.sel = []; drawChips(); drawList(); inp.focus(); });
+    cancel.addEventListener('click', hidePivotPicker);
+    apply.addEventListener('click', doApply);
+    menu.appendChild(el('div', 'muted', 'Click or Enter ticks a field. Ctrl+Enter or Apply pivots on the ticked fields, in the order shown above. Double-click a field to tick it and apply.'));
+    menu.lastChild.style.fontSize = '11.5px';
+    drawChips(); drawList();
+    menu.hidden = false;
+    var r = anchor.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left)) + 'px';
+    menu.style.top = (r.bottom + 4 + h > window.innerHeight - 8 ? Math.max(8, r.top - h - 4) : r.bottom + 4) + 'px';
+    inp.focus();
+  }
+  document.addEventListener('mousedown', function (e) { if (PV && !e.target.closest('#pvMenu')) hidePivotPicker(); });
 
   function rebuildView() {
     var f = S.field;
@@ -3761,7 +3879,7 @@ THE SOFTWARE.
 
   // ---------- modal
   function openModal(title, content) {
-    hideQueryMenu(); hideTimeMenu(); hideHideMenu();
+    hideQueryMenu(); hideTimeMenu(); hideHideMenu(); hidePivotPicker();
     $('mTitle').textContent = title;
     var b = $('mBody'); b.textContent = ''; b.appendChild(content);
     $('modal').hidden = false; $('mClose').focus();
@@ -3834,7 +3952,7 @@ THE SOFTWARE.
 
   // ---------- global keys
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (!$('hMenu').hidden) { hideHideMenu(); return; } if (!$('tMenu').hidden) { hideTimeMenu(); return; } if (!$('qMenu').hidden) { hideQueryMenu(); return; } if (!$('modal').hidden) { closeModal(); return; } }
+    if (e.key === 'Escape') { if (!$('pvMenu').hidden) { hidePivotPicker(); return; } if (!$('hMenu').hidden) { hideHideMenu(); return; } if (!$('tMenu').hidden) { hideTimeMenu(); return; } if (!$('qMenu').hidden) { hideQueryMenu(); return; } if (!$('modal').hidden) { closeModal(); return; } }
     var onPipe = document.body.dataset.tab === 'pipe';
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'o') { e.preventDefault(); if (onPipe) window.CFEPipeApp.openPicker(); else openPicker(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f' && onPipe) { e.preventDefault(); $('pSearch').focus(); $('pSearch').select(); return; }
@@ -3843,6 +3961,7 @@ THE SOFTWARE.
 
   // test hooks
   window.CFEApp = {
+    openPivotPicker: function () { var b = $('pivotAdd'); if (b) openPivotPicker(b); },
     addHideRule: addHideRule, openHideManager: openHideManager, showHideMenu: showHideMenu,
     loadText: loadText, loadJson: loadJson, openPasteDialog: openPasteDialog, state: S, runSelfTest: runSelfTest, openRegexBuilder: openRegexBuilder, openIocView: openIocView,
     selectField: function (name) { var f = S.model && S.model.byName.get(name); if (f) selectField(f); return !!f; },
