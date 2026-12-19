@@ -1,0 +1,12 @@
+# OS and editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Never commit real exports: keep test data synthetic
+*.local.csv
+*.local.json
+exports/
+node_modules/

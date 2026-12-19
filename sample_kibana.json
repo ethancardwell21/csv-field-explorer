@@ -1,0 +1,691 @@
+{
+  "took": 1234,
+  "timed_out": false,
+  "_shards": {
+    "total": 6,
+    "successful": 6,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": 3,
+    "max_score": null,
+    "hits": [
+      {
+        "_index": "0001-alerts-000002",
+        "_type": "_doc",
+        "_id": "example.alert_rule_one:::RID:::0a1b2c3d4e5f60718293a4b5c6d7e8f901234567:::RID:::1767225600",
+        "_version": 1,
+        "_score": null,
+        "_source": {
+          "meta": {
+            "alert": {
+              "detail": {
+                "title": "Example rule one title",
+                "score": 7
+              },
+              "kind": [
+                "alertable",
+                "user",
+                "ip"
+              ],
+              "target": [
+                "svc-scanner",
+                "198.51.100.10"
+              ],
+              "tags": [
+                "tag_alpha",
+                "tag_bravo"
+              ],
+              "facts": {
+                "account": [
+                  "111122223333"
+                ],
+                "region": [
+                  "region-a"
+                ],
+                "event_id": [
+                  "00000000-0000-4000-8000-000000000001"
+                ],
+                "identity_type": [
+                  "AssumedRole"
+                ],
+                "principal_id": [
+                  "AROAEXAMPLEID000001:svc-scanner"
+                ],
+                "principal": [
+                  "arn:aws:sts::111122223333:assumed-role/ExampleScannerRole/svc-scanner"
+                ],
+                "issuer": [
+                  "arn:aws:iam::111122223333:role/ExampleScannerRole"
+                ],
+                "mfa": [
+                  "false"
+                ],
+                "client": [
+                  "SDK"
+                ],
+                "resource": [
+                  "web-01"
+                ],
+                "resource_type": [
+                  "Instance"
+                ],
+                "request": [
+                  "requestParameters.itemName=web-01"
+                ],
+                "agent": [
+                  "example-sdk/2.0.0 os/linux lang/go#1.0.0",
+                  "app/EXAMPLE_PARTNER_ID m/E"
+                ],
+                "user": [
+                  "svc-scanner"
+                ],
+                "src_ip": [
+                  "198.51.100.10"
+                ],
+                "action": [
+                  "GetExampleDetails"
+                ],
+                "action_type": [
+                  "ApiCall"
+                ],
+                "arn": [
+                  "arn:aws:sts::111122223333:assumed-role/ExampleScannerRole/svc-scanner"
+                ]
+              },
+              "count": 1,
+              "earliest": "2026-01-01T12:00:00.000000Z",
+              "latest": "2026-01-01T12:00:00.000000Z",
+              "timespan": 0,
+              "times": {
+                "assembled": "2026-01-01T12:20:00.000000Z",
+                "finished": {
+                  "earliest": "2026-01-01T12:10:00.000000Z",
+                  "latest": "2026-01-01T12:10:00.000000Z",
+                  "timespan": 0
+                },
+                "initiated": "2026-01-01T12:19:58.000000Z",
+                "received": {
+                  "earliest": "2026-01-01T12:10:00.000000Z",
+                  "latest": "2026-01-01T12:10:00.000000Z",
+                  "timespan": 0
+                },
+                "timestamp": {
+                  "earliest": "2026-01-01T12:00:00.000000Z",
+                  "latest": "2026-01-01T12:00:00.000000Z",
+                  "timespan": 0
+                }
+              },
+              "deltas": {
+                "finished": {
+                  "earliest": 600.0,
+                  "latest": 600.0
+                },
+                "initiated": 2.0,
+                "received": {
+                  "earliest": 600.0,
+                  "latest": 600.0
+                },
+                "timestamp": {
+                  "earliest": 1200.0,
+                  "latest": 1200.0
+                }
+              },
+              "cites": [
+                {
+                  "backend": "elastic",
+                  "index": "0001-events-000010",
+                  "time": "2026-01-01T12:00:00.000000Z",
+                  "unique": "AAAAexampleUNIQUE001"
+                }
+              ],
+              "ioc": {
+                "weight": 0,
+                "score": 0
+              }
+            },
+            "id": {
+              "user": "svc-scanner",
+              "ip": "198.51.100.10",
+              "details": [
+                {
+                  "detail": "example.alert_rule_one",
+                  "kind": "user",
+                  "lookup": {
+                    "kind": "user",
+                    "value": "svc-scanner"
+                  },
+                  "target": "svc-scanner",
+                  "time": "2026-01-01T12:00:00.000000Z",
+                  "title": "Example rule one title",
+                  "weight": 1000
+                },
+                {
+                  "detail": "example.alert_rule_one",
+                  "kind": "ip",
+                  "lookup": {
+                    "kind": "ip",
+                    "value": "198.51.100.10"
+                  },
+                  "target": "198.51.100.10",
+                  "time": "2026-01-01T12:00:00.000000Z",
+                  "title": "Example rule one title",
+                  "weight": 1000
+                }
+              ]
+            },
+            "as": {
+              "score": 0
+            },
+            "received": {
+              "time": "2026-01-01T12:20:00.100000Z",
+              "node": "node01",
+              "source": "node01",
+              "size": 3000
+            },
+            "finished": {
+              "time": "2026-01-01T12:20:00.100000Z",
+              "node": "node01",
+              "size": 3400
+            },
+            "envmnt": "env01",
+            "tenant": "t0001",
+            "vendor": "examplevendor",
+            "bundle": "examplebundle",
+            "detail": "example.alert_rule_one"
+          },
+          "@timestamp": "2026-01-01T12:00:00.000000Z"
+        },
+        "fields": {
+          "meta.alert.latest": [
+            "2026-01-01T12:00:00.000Z"
+          ],
+          "meta.finished.time": [
+            "2026-01-01T12:20:00.100Z"
+          ],
+          "meta.alert.times.initiated": [
+            "2026-01-01T12:19:58.000Z"
+          ],
+          "@timestamp": [
+            "2026-01-01T12:00:00.000Z"
+          ],
+          "meta.alert.earliest": [
+            "2026-01-01T12:00:00.000Z"
+          ]
+        },
+        "highlight": {
+          "meta.alert.detail.title": [
+            "@kibana-highlighted-field@Example rule one title@/kibana-highlighted-field@"
+          ],
+          "meta.id.details.title": [
+            "@kibana-highlighted-field@Example rule one title@/kibana-highlighted-field@",
+            "@kibana-highlighted-field@Example rule one title@/kibana-highlighted-field@"
+          ]
+        },
+        "sort": [
+          1767268800000
+        ]
+      },
+      {
+        "_index": "0001-alerts-000001",
+        "_type": "_doc",
+        "_id": "example.alert_rule_one:::RID:::1b2c3d4e5f60718293a4b5c6d7e8f9012345678a:::RID:::1767139200",
+        "_version": 1,
+        "_score": null,
+        "_source": {
+          "meta": {
+            "alert": {
+              "detail": {
+                "title": "Example rule one title",
+                "score": 7
+              },
+              "kind": [
+                "alertable",
+                "user",
+                "ip"
+              ],
+              "target": [
+                "svc-scanner",
+                "203.0.113.20"
+              ],
+              "tags": [
+                "tag_alpha",
+                "tag_bravo"
+              ],
+              "facts": {
+                "account": [
+                  "444455556666"
+                ],
+                "region": [
+                  "region-b"
+                ],
+                "event_id": [
+                  "00000000-0000-4000-8000-000000000002",
+                  "00000000-0000-4000-8000-000000000003",
+                  "00000000-0000-4000-8000-000000000004"
+                ],
+                "identity_type": [
+                  "AssumedRole"
+                ],
+                "principal": [
+                  "arn:aws:sts::444455556666:assumed-role/ExampleScannerRole/svc-scanner"
+                ],
+                "issuer": [
+                  "arn:aws:iam::444455556666:role/ExampleScannerRole"
+                ],
+                "mfa": [
+                  "false"
+                ],
+                "client": [
+                  "SDK"
+                ],
+                "resource": [
+                  "web-02",
+                  "db-01",
+                  "app-03"
+                ],
+                "agent": [
+                  "example-sdk/1.9.0 (go1.0.0; linux; amd64) EXAMPLE_PARTNER_ID..."
+                ],
+                "status": [
+                  "OperationFailureException"
+                ],
+                "reason": [
+                  "Example error message: resource is not in a running state."
+                ],
+                "user": [
+                  "svc-scanner"
+                ],
+                "src_ip": [
+                  "203.0.113.20",
+                  "198.51.100.10"
+                ],
+                "action": [
+                  "GetExampleDetails"
+                ],
+                "action_type": [
+                  "ApiCall"
+                ]
+              },
+              "count": 3,
+              "earliest": "2025-12-31T08:00:00.000000Z",
+              "latest": "2025-12-31T08:00:03.000000Z",
+              "timespan": 3,
+              "times": {
+                "assembled": "2026-01-01T06:00:00.000000Z",
+                "finished": {
+                  "earliest": "2025-12-31T08:02:00.000000Z",
+                  "latest": "2025-12-31T08:06:00.000000Z",
+                  "timespan": 240.0
+                },
+                "initiated": "2026-01-01T05:59:57.000000Z",
+                "received": {
+                  "earliest": "2025-12-31T08:02:00.000000Z",
+                  "latest": "2025-12-31T08:06:00.000000Z",
+                  "timespan": 240.0
+                },
+                "timestamp": {
+                  "earliest": "2025-12-31T08:00:00.000000Z",
+                  "latest": "2025-12-31T08:00:03.000000Z",
+                  "timespan": 3
+                }
+              },
+              "deltas": {
+                "finished": {
+                  "earliest": 78480.0,
+                  "latest": 78240.0
+                },
+                "initiated": 3.0,
+                "received": {
+                  "earliest": 78480.0,
+                  "latest": 78240.0
+                },
+                "timestamp": {
+                  "earliest": 79200.0,
+                  "latest": 79197.0
+                }
+              },
+              "cites": [
+                {
+                  "backend": "elastic",
+                  "index": "0001-events-000009",
+                  "time": "2025-12-31T08:00:00.000000Z",
+                  "unique": "AAAAexampleUNIQUE002"
+                },
+                {
+                  "backend": "elastic",
+                  "index": "0001-events-000009",
+                  "time": "2025-12-31T08:00:01.000000Z",
+                  "unique": "AAAAexampleUNIQUE003"
+                },
+                {
+                  "backend": "elastic",
+                  "index": "0001-events-000009",
+                  "time": "2025-12-31T08:00:03.000000Z",
+                  "unique": "AAAAexampleUNIQUE004"
+                }
+              ],
+              "ioc": {
+                "weight": 0,
+                "score": 0
+              }
+            },
+            "id": {
+              "user": "svc-scanner",
+              "ip": "203.0.113.20",
+              "details": [
+                {
+                  "detail": "example.alert_rule_one",
+                  "kind": "user",
+                  "lookup": {
+                    "kind": "user",
+                    "value": "svc-scanner"
+                  },
+                  "target": "svc-scanner",
+                  "time": "2025-12-31T08:00:00.000000Z",
+                  "title": "Example rule one title",
+                  "weight": 1000
+                },
+                {
+                  "detail": "example.alert_rule_one",
+                  "kind": "ip",
+                  "lookup": {
+                    "kind": "ip",
+                    "value": "203.0.113.20"
+                  },
+                  "target": "203.0.113.20",
+                  "time": "2025-12-31T08:00:00.000000Z",
+                  "title": "Example rule one title",
+                  "weight": 1000
+                }
+              ]
+            },
+            "as": {
+              "score": 0
+            },
+            "received": {
+              "time": "2026-01-01T06:00:00.200000Z",
+              "node": "node02",
+              "source": "node02",
+              "size": 4800
+            },
+            "finished": {
+              "time": "2026-01-01T06:00:00.200000Z",
+              "node": "node02",
+              "size": 5200
+            },
+            "envmnt": "env01",
+            "tenant": "t0001",
+            "vendor": "examplevendor",
+            "bundle": "examplebundle",
+            "detail": "example.alert_rule_one"
+          },
+          "@timestamp": "2025-12-31T08:00:00.000000Z"
+        },
+        "fields": {
+          "meta.alert.latest": [
+            "2025-12-31T08:00:03.000Z"
+          ],
+          "meta.finished.time": [
+            "2026-01-01T06:00:00.200Z"
+          ],
+          "meta.alert.cites.time": [
+            "2025-12-31T08:00:00.000Z",
+            "2025-12-31T08:00:01.000Z",
+            "2025-12-31T08:00:03.000Z"
+          ],
+          "@timestamp": [
+            "2025-12-31T08:00:00.000Z"
+          ],
+          "meta.alert.earliest": [
+            "2025-12-31T08:00:00.000Z"
+          ]
+        },
+        "highlight": {
+          "meta.alert.detail.title": [
+            "@kibana-highlighted-field@Example rule one title@/kibana-highlighted-field@"
+          ]
+        },
+        "sort": [
+          1767168000000
+        ]
+      },
+      {
+        "_index": "0001-alerts-000001",
+        "_type": "_doc",
+        "_id": "example.alert_rule_two:::RID:::2c3d4e5f60718293a4b5c6d7e8f9012345678ab1:::RID:::1767052800",
+        "_version": 1,
+        "_score": null,
+        "_source": {
+          "meta": {
+            "alert": {
+              "detail": {
+                "title": "Example rule two title",
+                "score": 5
+              },
+              "kind": [
+                "alertable",
+                "user",
+                "ip",
+                "email"
+              ],
+              "target": [
+                "jdoe",
+                "192.0.2.30",
+                "jdoe@example.com"
+              ],
+              "tags": [
+                "tag_charlie"
+              ],
+              "facts": {
+                "account": [
+                  "444455556666"
+                ],
+                "region": [
+                  "region-a"
+                ],
+                "event_id": [
+                  "00000000-0000-4000-8000-000000000005",
+                  "00000000-0000-4000-8000-000000000006"
+                ],
+                "identity_type": [
+                  "AssumedRole"
+                ],
+                "principal": [
+                  "arn:aws:sts::444455556666:assumed-role/ExampleAdminRole/jdoe@example.com"
+                ],
+                "issuer": [
+                  "arn:aws:iam::444455556666:role/ExampleAdminRole"
+                ],
+                "mfa": [
+                  "false"
+                ],
+                "client": [
+                  "Console"
+                ],
+                "resource": [
+                  "web-02",
+                  "db-01"
+                ],
+                "resource_type": [
+                  "Instance",
+                  "StaticIp"
+                ],
+                "agent": [
+                  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ExampleBrowser/1.0"
+                ],
+                "user": [
+                  "jdoe@example.com"
+                ],
+                "src_ip": [
+                  "192.0.2.30"
+                ],
+                "action": [
+                  "DeleteExampleItem"
+                ],
+                "action_type": [
+                  "ApiCall"
+                ]
+              },
+              "count": 2,
+              "earliest": "2025-12-30T09:30:00.000000Z",
+              "latest": "2025-12-30T09:31:00.000000Z",
+              "timespan": 60,
+              "times": {
+                "assembled": "2025-12-30T09:45:00.000000Z",
+                "finished": {
+                  "earliest": "2025-12-30T09:40:00.000000Z",
+                  "latest": "2025-12-30T09:40:00.000000Z",
+                  "timespan": 0
+                },
+                "initiated": "2025-12-30T09:44:58.000000Z",
+                "received": {
+                  "earliest": "2025-12-30T09:40:00.000000Z",
+                  "latest": "2025-12-30T09:40:00.000000Z",
+                  "timespan": 0
+                },
+                "timestamp": {
+                  "earliest": "2025-12-30T09:30:00.000000Z",
+                  "latest": "2025-12-30T09:31:00.000000Z",
+                  "timespan": 60
+                }
+              },
+              "deltas": {
+                "finished": {
+                  "earliest": 300.0,
+                  "latest": 300.0
+                },
+                "initiated": 2.0,
+                "received": {
+                  "earliest": 300.0,
+                  "latest": 300.0
+                },
+                "timestamp": {
+                  "earliest": 900.0,
+                  "latest": 840.0
+                }
+              },
+              "cites": [
+                {
+                  "backend": "elastic",
+                  "index": "0001-events-000008",
+                  "time": "2025-12-30T09:30:00.000000Z",
+                  "unique": "AAAAexampleUNIQUE005"
+                },
+                {
+                  "backend": "elastic",
+                  "index": "0001-events-000008",
+                  "time": "2025-12-30T09:31:00.000000Z",
+                  "unique": "AAAAexampleUNIQUE006"
+                }
+              ],
+              "ioc": {
+                "weight": 0,
+                "score": 0
+              }
+            },
+            "id": {
+              "user": "jdoe",
+              "ip": "192.0.2.30",
+              "email": "jdoe@example.com",
+              "details": [
+                {
+                  "detail": "example.identity_activity",
+                  "kind": "user",
+                  "lookup": {
+                    "kind": "email",
+                    "value": "jdoe@example.com"
+                  },
+                  "target": "jdoe",
+                  "time": "2025-12-30T09:29:00.000000Z",
+                  "title": "Example identity activity",
+                  "weight": 530
+                },
+                {
+                  "detail": "example.alert_rule_two",
+                  "kind": "ip",
+                  "lookup": {
+                    "kind": "ip",
+                    "value": "192.0.2.30"
+                  },
+                  "target": "192.0.2.30",
+                  "time": "2025-12-30T09:30:00.000000Z",
+                  "title": "Example rule two title",
+                  "weight": 1000
+                }
+              ]
+            },
+            "as": {
+              "score": 0,
+              "manager": [
+                "mgr-example"
+              ]
+            },
+            "received": {
+              "time": "2025-12-30T09:45:00.300000Z",
+              "node": "node03",
+              "source": "node03",
+              "size": 9400
+            },
+            "finished": {
+              "time": "2025-12-30T09:45:00.300000Z",
+              "node": "node03",
+              "size": 9800
+            },
+            "envmnt": "env01",
+            "tenant": "t0001",
+            "vendor": "examplevendor",
+            "bundle": "examplebundle",
+            "detail": "example.alert_rule_two"
+          },
+          "@timestamp": "2025-12-30T09:30:00.000000Z"
+        },
+        "fields": {
+          "meta.alert.latest": [
+            "2025-12-30T09:31:00.000Z"
+          ],
+          "meta.finished.time": [
+            "2025-12-30T09:45:00.300Z"
+          ],
+          "meta.alert.cites.time": [
+            "2025-12-30T09:30:00.000Z",
+            "2025-12-30T09:31:00.000Z"
+          ],
+          "@timestamp": [
+            "2025-12-30T09:30:00.000Z"
+          ]
+        },
+        "highlight": {
+          "meta.alert.detail.title": [
+            "@kibana-highlighted-field@Example rule two title@/kibana-highlighted-field@"
+          ]
+        },
+        "sort": [
+          1767087000000
+        ]
+      }
+    ]
+  },
+  "aggregations": {
+    "2": {
+      "buckets": [
+        {
+          "key_as_string": "2025-12-30T00:00:00.000-06:00",
+          "key": 1767074400000,
+          "doc_count": 1
+        },
+        {
+          "key_as_string": "2025-12-31T00:00:00.000-06:00",
+          "key": 1767160800000,
+          "doc_count": 1
+        },
+        {
+          "key_as_string": "2026-01-01T00:00:00.000-06:00",
+          "key": 1767247200000,
+          "doc_count": 1
+        }
+      ]
+    }
+  }
+}

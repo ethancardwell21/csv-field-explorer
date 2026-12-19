@@ -1,0 +1,198 @@
+# CSV Field Explorer
+
+A single offline HTML page with two separate tabs:
+
+- **CSV**: triage CSV exports (SIEM, Kibana, Elastic), or paste JSON instead (see [Pasting JSON](#pasting-json)). Load a CSV, see every field (including subfields inside JSON columns), click a field to see all of its values, and dedup them with counts.
+- **Pipeline**: paste a detection pipeline's YAML config and see, for every output field, which source field(s) it is built from. See [Pipeline tab](#pipeline-tab) below.
+
+The two tabs do not share data. Switching tabs keeps what each one has loaded. The page reopens on the tab you used last.
+
+## How to run (Windows)
+
+1. Copy the `csv-field-explorer` folder anywhere, for example to your Desktop.
+2. Double-click `explorer.html`. It opens in Edge or Chrome. If another app opens it, right-click the file, choose **Open with**, then pick Edge.
+3. Click **Open CSV…** or drag a CSV file onto the window. For JSON, click **Paste JSON…** or just press Ctrl+V on the page.
+
+No install, no admin rights, no Python. All code is inside the one HTML file, including a vendored copy of the js-yaml parser (MIT license, notice kept in the file).
+
+### Offline and data handling
+
+- No network calls, CDN scripts, telemetry or uploads. A Content-Security-Policy in the page blocks every outbound request, even if code tried.
+- **One exception, always your click:** the reputation lookup buttons open AbuseIPDB (public IPs) or VirusTotal (public domains) in a new browser tab. That sends the one IP or domain you clicked to that site, nothing else. Private IPs (10.x, 172.16-31.x, 192.168.x, 127.x, link-local, CGNAT, documentation ranges) and internal domains (`.local`, `.corp`, `.internal`, `.lan` and similar) never get a lookup button. Check your team's policy on submitting indicators to third-party sites.
+- The file is read into memory in that browser tab only. Close the tab and it is gone. No values from the file are saved; the only thing kept is your list of hidden-field rules (field names or patterns you typed or picked).
+- The page saves only a few preferences in browser storage: hidden-field rules, the last tab used, dark mode, defang on/off, the last query format, the last time-window size, the left pane width and (through the browser's file dialog) the last folder used.
+- Values from the CSV are always rendered as plain text, never as HTML, so hostile strings in log data cannot run in the page.
+
+## Features
+
+**Loading**
+- File picker (Ctrl+O) and drag and drop. The header shows file name, rows, columns, fields and JSON columns.
+- RFC 4180 parser: quoted fields with line breaks, doubled quotes (`""`), commas inside quotes.
+- UTF-8 with or without BOM. Also UTF-16 (with BOM) and a Windows-1252 fallback. Comma, tab and semicolon delimiters are detected from the header line.
+- Parse warnings: a badge shows the count; click it to see the row, column and text of each problem. Bad cells never stop the load.
+
+**Pasting JSON**
+<a id="pasting-json"></a>
+- Three ways in: **Paste JSON…** (a box to paste into, with error reporting), **Ctrl+V** anywhere on the CSV tab when no text box has focus (loads straight from the clipboard, the fastest way for large responses), or open/drop a `.json`, `.ndjson` or `.jsonl` file. Ctrl+V with CSV text on the clipboard loads it as a CSV.
+- Understood shapes:
+  - Kibana / Elasticsearch search responses (`hits.hits`, also inside Kibana Inspect's `rawResponse` and multi-search `responses[]`). Each hit is a row: `_index`, `_id`, then the `_source` fields (or `fields` when there is no `_source`). Response metadata (`took`, `_shards`), `highlight`, `sort` and `aggregations` are left out. If the response says more hits exist than it returned, the header says so (e.g. "3 of 120 total hits returned").
+  - A JSON array of objects, NDJSON (one object per line), Splunk JSON exports (`{"result": {...}}` per line, unwrapped), records inside a wrapper such as `{"data": [...]}` or `{"results": [...]}`, or a single object (one row).
+- Each record becomes a row. Nested objects become dotted fields (`meta.alert.facts.src_ip`). Arrays stay one field whose elements are separate values, exactly like a JSON array in a CSV cell, and arrays of objects also get subfields (`meta.alert.cites.unique`, `meta.id.details.lookup.kind`). JSON text inside a string value is flattened too. A key that only some records have counts the others as empty, and is listed next to its siblings.
+- Numbers keep their original text: `600.0` stays `600.0` and long IDs keep every digit (Edge/Chrome 114 or later).
+- Everything else works as for a CSV: time field (`@timestamp` is picked automatically), dedup with first/last seen, filters, time windows, pivot, IOCs and lookups, copy as query, regex builder, Show row and exports. **Export these rows** writes one column per field, with arrays written as JSON.
+- Bad JSON shows the line and column, a few lines of context and **Go to line**; your pasted text is kept.
+
+**Field list (left)**
+- Every column, plus subfields pulled out of JSON columns (e.g. `alert.facts.role`), indented under their column.
+- Each field shows **Filled** (rows with a value) and **Distinct** (number of distinct values).
+- Filter box to search field names. Arrow keys move between fields. Drag the divider to resize the pane.
+- **Hide fields**: hover a field and click the eye icon, right-click it, or press H on it, then pick "This field" or "Everything under" one of its parent names. For the Kibana sample, "Everything under meta.alert" hides all 54 meta.alert fields. **Hide…** (next to the filter box) manages the rules: type a prefix (`meta.alert`) or a wildcard over the whole name (`*.time`), see how many fields each rule hides, and unhide one rule or all. A prefix matches whole name parts only (`meta.alert` does not hide `meta.alerts`).
+  - A bar above the list shows how many fields are hidden, with **Show them** (lists them dimmed; click a dimmed field's eye to unhide it) and **Manage…**.
+  - Hidden fields leave the field list and the pivot pickers only. Their values still count in filters, searches, IOCs, Show row and exports, and a filter on a hidden field keeps working.
+  - Rules are remembered in this browser and apply to every file you open.
+
+**Value view (right)**
+- **All values / Dedup / Pivot**:
+  - All values: every value in row order, with Row and Time columns.
+  - Dedup: distinct values with **Count** (occurrences), **Rows** (rows containing it), **First seen** and **Last seen**, sorted by count.
+  - Pivot: pick up to 5 more fields ("with …", then **+ field**; × removes one) to see each combination of values that occur in the same row, with Rows, First seen and Last seen. Rows where a pivot field is empty show "(empty)". If a cell holds several values (a JSON array), each one makes its own combination. Example: `src_ip` with `role` and `user.name` shows which IPs used which roles as which users. Search matches any column; each column header sorts.
+- Click a column header to sort (Count, Rows, First/Last seen, Row, Time, or Value A to Z / Z to A). Missing times always sort last.
+- Search box: case-insensitive substring match. Tick **Regex** to use a regular expression. Ctrl+F jumps to the search box.
+- Summary line: `N values shown / M distinct / K rows where the field is empty`.
+- Click a value to see it in full in the bottom panel (JSON is pretty-printed). **Show row** displays every column of that row.
+- Handles very long lists: only visible rows are drawn, so 100k+ values scroll smoothly.
+
+**Time**
+- The time column is detected automatically (`@timestamp`, `_time`, `timestamp` and similar names, or any column that is mostly timestamps). Change it with **Time field** in the header, or pick "(none)".
+- Understood formats: ISO 8601 with or without zone (`2026-01-01T05:00:00Z`, `+02:00`, `+0200`), Kibana (`Jan 1, 2026 @ 05:00:00.000`), US (`1/1/2026 5:00:00 PM`), and epoch seconds or milliseconds in time-named columns.
+- Times are shown in UTC. Timestamps without a zone are shown as written.
+
+**Copy and export**
+- Copy one value: the copy icon on the row, double-click the row, or select it and press Ctrl+C.
+- **Defang copies** (header toggle, remembered): copied values have IPs, domains, URLs and emails defanged, e.g. `hxxp://evil[.]com`, `8[.]8[.]8[.]8`, `bob[@]x[.]org`. Applies to every value copy (rows, Copy all, ticked values, the IOC list). Exports and query copies are never defanged.
+- **Copy as query** (bottom panel for one value, or the selection bar for ticked values): Splunk SPL (`field="a"` / `field IN ("a","b")`), Kibana KQL, Elastic Lucene, or Microsoft Sentinel KQL. Hover a format to preview it; tick **Negate** for a NOT clause. Quotes and backslashes in values are escaped.
+- **Copy all visible values**: copies the current (filtered, sorted) list, one per line. The button turns green when done.
+- **Export CSV**: saves the current view (deduped or not) as CSV with a header row. **Excel-safe** (on by default) puts an apostrophe in front of values that start with `=`, `+`, `-` or `@` (plain numbers excepted), so attacker-controlled log text cannot run as a formula when the export is opened in Excel. Column headers are always written exactly. Untick it to export exact values.
+
+**Regex builder**
+- Open it with the `.*` icon on any value row, or select a value and click **Build regex…** in the bottom panel. If you highlight part of the text in the bottom panel first, the builder starts with that part selected.
+- In the builder, highlight any part of the value with the mouse to target only that part. **Use whole value** goes back to the full value.
+- **Match the selection as:** exact text (special characters escaped), digits as `\d` (letters kept), digits and letters as `\d` / `[A-Za-z]`, or "anything up to the next character" (e.g. `[^:]+`, the usual extraction pattern). Pick **Same length** (`\d{12}`) or **Any length** (`\d+`).
+- **Context before / after:** how many characters around the selection to include literally. **Anchor** ticks add `^` / `$` and include everything up to the start / end of the value. **Generalize digits in the context** turns numbers in the context into `\d`.
+- **Capture the selection as a named group** wraps it in `(?<name>...)` and also shows a starting-point Splunk `| rex field=... "..."` line.
+- Live test: confirms the regex matches the selected value (and what it captures), counts how many values in the current field match (inside any drill-down filter), and lists a few other matches.
+- **Copy regex**, **Copy rex**, or **Search values with it** (puts it in the value search box with Regex ticked).
+- Example: value `arn:aws:iam::111122223333:role/ExampleRoleA`, highlight `ExampleRoleA`, letters and digits / any length, 5 characters of context before, capture as `role` gives `role\/(?<role>[A-Za-z]+)`, which captures ExampleRoleA, ExampleRoleB and ExampleRoleC.
+- The syntax works in JavaScript, PCRE and Splunk. The builder's test is case-sensitive (like Splunk); the value search box ignores case. If a value contains backslashes, check the rex line in Splunk, since SPL quoting can need them doubled.
+
+**Drill-down filters**
+- Funnel icon on a value (or Enter on a selected value): keep only rows that contain it.
+- Circle-slash icon (or **Exclude this** in the bottom panel): remove rows that contain it. Rows where that field is empty are kept.
+- **Tick several values** (checkbox column, Space on a selected value, or the header checkbox for every visible value). A bar appears with **Filter to these** (rows with any of them), **Exclude these**, **Copy**, **Copy as query** and **Clear selection**.
+- In Pivot, the funnel filters to the whole combination (every non-empty value in the row).
+- **Time window** (**± Time…** in the bottom panel, or press **T** on a selected value): keep only rows within a range before and after the selected row's time. Pick before and after, before only, or after only, type an amount in seconds, minutes, hours or days (or click a preset: 1 min to 1 day), and the popover shows how many rows fall in the window before you apply it. In Dedup and Pivot the window is around the value's first to last seen. It shows as a **Time** chip and combines with the other filters; a new window replaces the old one. Rows without a readable time are left out while it is on.
+- Field counts and value lists reflect only the matching rows. Filters combine with AND. Remove one with its ×, or click **Clear filter**.
+- **Export these rows** (in the filter bar) saves every column of the matching rows as CSV with the original header, so you can hand a subset off or attach it to a case. The original file is never changed.
+
+**IOCs and reputation lookups**
+- Fields whose values are mostly IPs, domains, URLs, emails, hashes or ARNs get a green tag in the field list.
+- **IOCs** (header) scans every cell, including text and JSON, and lists each IP, domain, URL, email, MD5/SHA1/SHA256 hash and AWS ARN with the number of rows it is in and the columns where it was seen. It respects drill-down filters. Filter by kind (public IPs, private IPs, domains...), search, copy the shown list, or export it. The magnifier icon jumps to the field and searches for that IOC.
+- The bottom panel lists the IOCs found in the selected value.
+- **Lookups:** public IPs get an **AbuseIPDB** button and public domains (including the host of a URL) a **VirusTotal** button: the green arrow icon on a value row, the button on an IOC chip in the bottom panel, or the icon in the IOC list. Each opens a new tab at `abuseipdb.com/check/<ip>` or `virustotal.com/gui/domain/<domain>`. Lookups only search those sites; nothing is submitted for scanning.
+- Domain detection uses a list of real top-level domains, so field-like text such as `alert.facts`, `host.name` or `readme.md` is not treated as a domain. The trade-off: `.id`, `.name`, `.md`, `.py`, `.sh` and a few other TLDs that clash with file extensions or field names are skipped.
+
+**Other**
+- Dark mode toggle (remembered).
+- **Self-test** button runs the acceptance tests in the page.
+
+## Pipeline tab
+
+For a config entry like
+
+```yaml
+acme.alert.account:
+  - '{{ result.rget("SRC.accountRef") }}'
+```
+
+the table shows `acme.alert.account` → `SRC.accountRef`, without you reading the template syntax.
+
+**Using it**
+- Click **Pipeline** at the top. Paste the YAML into the text box, or click **Load file…** (`.yaml`, `.yml`, `.txt`; Ctrl+O), or drop a file on the window. Click **Parse** or press Ctrl+Enter. **Clear** empties the box and the results. **Hide editor** gives the table more room.
+- **Parse errors** show the line and column, a few lines of context and a **Go to line** button. Your text is never cleared on an error, and the last good result stays on screen.
+- **Main table:** Stage | Output field | Source field(s) | How | Template. Click ▸ in the Template column to see the full template, every `pipeline_code` snippet it uses (the whole chain) and any `pipeline_meta` values it uses. **Expand all** opens every row.
+- **Source fields (left):** every source field referenced anywhere, with how many rows use it. Sort by name or by uses. **Every use** lists each reference as source → output · stage · how. Click a field to show only the rows that use it (click again, or the × on the chip, to clear). Fact refs are listed in their own group.
+- **Search** matches output and source field names (Ctrl+F). **Stage settings** shows or hides other stage keys (`plugin:`, `pattern:`, `target:`, `template:`...), which are shown as raw values with no field extraction.
+- Every field name has a copy icon. **Copy all visible** copies the listed source fields (left) or the visible rows as tab-separated text that pastes into Excel (right). Buttons turn green after copying. **Export CSV** saves the visible rows (Excel-safe by default).
+- Unresolved references are counted in the summary line; click the count to see only those rows.
+
+**What it reads**
+
+| In the config | Shown as |
+|---|---|
+| `result.rget("X")` | `X`, direct |
+| `result.rget(["X", "Y"])` | `X` then `Y`, fallback 1/2 and 2/2 |
+| `result.rget("Prefix." ~ var)` | `Prefix.{key1\|key2}` when `var` comes from a `pipeline_meta` map or list (directly, through a `{% for %}` loop or through a `pipeline_code` snippet), otherwise `Prefix.<dynamic>`; dynamic, shown in orange |
+| `result.rget("X") \| json_query("[].sub")` | `X[].sub`, direct + json_query (also when the filter is on the next line or after other filters) |
+| `result.fget("Z")` | `Z` as a **fact ref** (purple): a field built earlier, not counted as a source field |
+| `pipeline_code("name")` | The snippet's fields, with How = `via code: name`; nested snippets show the chain, e.g. `via code: target > name_param`. Cycles are reported, not followed. |
+| `pipeline_meta("name")` | "uses meta: name" |
+| A list of templates under one output | Alternatives tried in order, marked alt 1, alt 2... |
+| `search:` strings | Field names directly before a `:` outside quoted text (also after `NOT`, `-` and `(`, and `_exists_:field`). `{{ pipeline_code(...) }}` inside a search is expanded too. |
+| `group_fields:`, `time_field:` | The names as written |
+| `lookups:` (map or list) | One row per lookup, labeled with its name and kind, from its `value:` template |
+
+- Templates can span lines; arguments and filters can sit on later lines. Single and double quotes both work. Jinja comments `{# ... #}` are ignored.
+- Duplicate source fields within one output are shown once.
+- Anything that cannot be worked out shows as `unresolved: <raw snippet>` (for example `result.rget(somevar)` with no known value, or a `pipeline_code` name that is not defined). Parsing never stops because of one bad template.
+- Unknown top-level keys are ignored.
+
+## How JSON columns are handled
+
+A column becomes a JSON column when at least one of its cells parses as a JSON object or array.
+
+| Cell content | What you get |
+|---|---|
+| Object `{"role": ["a"], "src_ip": ["1.1.1.1","2.2.2.2"]}` | Field `alert.facts` keeps the original text. Subfields `alert.facts.role` and `alert.facts.src_ip`. Each array element is its own value (two IPs = two values, never `ip1\|ip2`). |
+| Nested objects `{"user": {"name": "bob"}}` | Flattened recursively: `alert.facts.user.name`. |
+| Array of objects `{"users": [{"name": "a"}, {"name": "b"}]}` | `alert.facts.users` lists each object as compact JSON; `alert.facts.users.name` lists a, b. |
+| Bracketed list `["alertable","user"]` | The column field (`alert.tags`) lists each element. The original text is in `alert.tags (raw)`. |
+| Array of JSON strings `["{\"user\":\"bob\"}"]` | Elements are shown as readable text, and valid inner JSON is parsed into subfields (`col.user`). |
+| Looks like JSON but broken (`{ "role": [`) | Raw text kept as the value in the column field, counted as a parse warning. |
+| Plain text in a JSON column | Kept as a value in the column field. |
+
+Other rules:
+- Column names with dots (`alert.facts`) are plain names, not paths.
+- If a JSON subfield would have the same name as a real column, it gets a ` [json]` suffix so the two are never merged.
+- Numbers are text. `3,463` stays `3,463`.
+- Empty cells, empty arrays and JSON `null` are not values; they count as empty rows.
+- Count in Dedup mode counts occurrences. If one row has the same value twice in an array, it counts twice. The Rows column counts each row once.
+
+## Testing
+
+**In the page:** click **Self-test**. It runs 155 checks (118 for the CSV tab including 27 for pasted JSON and 6 for hidden fields, and 37 for the Pipeline tab): the acceptance sample (row count, role/IP/tag/title/size counts, dedup on and off), the malformed-JSON row, a plain CSV, UTF-8 BOM with CRLF line endings, nested and stringified JSON, column name collisions, drill-down, export quoting, Excel-safe output and filtered-row export, the regex builder, time parsing, first/last seen and time windows, include/exclude/multi-value filters, pivot with up to 5 extra fields, IOC detection (public vs private, no false hits on field names), lookup URLs, defanging, the four query formats, and tab delimiters. The Pipeline checks run the acceptance config from the spec (every output, source and How value), plus parse errors with line numbers, duplicate keys, snippet cycles, missing snippets, unresolved variables, constants, quoting, comments, search parsing and dynamic keys. The JSON checks use the Kibana sample (`sample_kibana.json`): hit detection, flattening, arrays and arrays of objects, number text, field order, first/last seen, filters, pivot, row export and IOC tags, plus NDJSON, Splunk, wrapped, `rawResponse` and fields-only shapes, mixed shapes and error line numbers. Buttons in the results load the built-in sample CSV, sample JSON or sample pipeline config.
+
+**Sample files** (open them with the tool to check by eye):
+- `sample.csv`: the acceptance sample (6 rows).
+- `sample_malformed.csv`: the same plus a 7th row with broken JSON (expect 1 parse warning).
+- `sample_plain.csv`: a normal CSV with no JSON.
+- `sample_kibana.json`: a Kibana / Elasticsearch search response with 3 hits (paste it, or open it with Open CSV…).
+
+**Command line (optional, needs Node.js):** runs the same checks (CSV checks against the sample files on disk).
+
+```powershell
+node tests\run-tests.js
+```
+
+**Performance:** a generated 20 MB export (59,174 rows, pretty-printed JSON in every row) loads in about 0.2 to 0.3 seconds; dedup (with first/last seen) and search on any field take under 30 ms, a 25 MB pretty-printed Elasticsearch response (3,577 hits) pastes in about 0.4 s; a two-field pivot about 0.1 s (a six-field pivot about 0.8 s), a time window about 1 ms, and a full IOC scan about 0.5 s.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `explorer.html` | The tool (both tabs, with js-yaml 4.1.0 inlined). |
+| `sample.csv`, `sample_malformed.csv`, `sample_plain.csv`, `sample_kibana.json` | Test data. |
+| `tests/run-tests.js` | Optional Node test runner. |
+
+## License
+
+MIT, see [LICENSE](LICENSE). The page includes an unmodified copy of [js-yaml](https://github.com/nodeca/js-yaml) 4.1.0 (MIT); its license notice is kept in `explorer.html`.

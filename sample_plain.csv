@@ -1,0 +1,5 @@
+host,user,action
+web01,alice,login
+web02,bob,login
+web01,alice,logout
+web03,,login
