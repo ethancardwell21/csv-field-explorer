@@ -57,9 +57,11 @@ header.top>.spacer{flex:1 1 0}
 .offline{font-size:12px;color:var(--ok);white-space:nowrap}
 
 /* filter bar */
-.filterbar{display:flex;align-items:center;gap:6px 8px;padding:5px 14px;background:var(--panel2);border-bottom:1px solid var(--border);flex:none;flex-wrap:wrap}
+.filterbar{display:flex;align-items:flex-start;gap:6px 8px;padding:5px 14px;background:var(--panel2);border-bottom:1px solid var(--border);flex:none;flex-wrap:nowrap}
+.filterbar>*{flex:none}
 .filterbar .lbl{font-weight:600}
-#chips{display:contents}
+.filterbar>#chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;flex:1 1 auto;min-width:0}
+.filterbar>#filterCount{align-self:center}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:2px 3px 2px 10px;max-width:520px}
 .chip.ex{border-color:var(--err);background:var(--err-bg)}
 .chip .k{color:var(--muted);white-space:nowrap}
@@ -161,6 +163,8 @@ body.colresize,body.colresize *{cursor:col-resize!important;user-select:none!imp
 .ftitle .nm{font-family:var(--mono);font-weight:650;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ftitle .kind{font-size:12px;color:var(--muted)}
 .vtoolbar input[type=search]{width:170px}
+.vtoolbar>.toggle,.vtoolbar>.btn,.vtoolbar>.chk,.vtoolbar>input,.vtoolbar>.pivwrap,.vtoolbar>.rarewrap,.vtoolbar>.hsel{flex:none}
+#btnSearchFilter.reserve{visibility:hidden}
 .toggle{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden}
 .toggle button{border:0;background:var(--panel);padding:5px 11px;cursor:pointer}
 .toggle button+button{border-left:1px solid var(--border)}
@@ -205,7 +209,8 @@ body.colresize,body.colresize *{cursor:col-resize!important;user-select:none!imp
 
 /* detail */
 .detail{flex:none;border-top:1px solid var(--border);background:var(--panel2);display:flex;flex-direction:column;height:240px}
-.detail.collapsed{height:auto!important}
+.detail.collapsed,.detail.idle{height:auto!important}
+.detail.idle .dbody,.detail.idle .diocs,.detail.idle .dexplain,.detail.idle .ddecbar,.detail.idle .dhead>.btn,.detail.idle .dhead>label{display:none!important}
 .hsplit{flex:none;height:5px;cursor:row-resize;background:var(--border);opacity:.6}
 .hsplit:hover,.hsplit.drag{background:var(--accent);opacity:1}
 body.rowresize,body.rowresize *{cursor:row-resize!important;user-select:none!important}
@@ -549,15 +554,15 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
     </div>
     <div id="viewer" class="viewer" hidden>
       <div class="vtoolbar">
-        <div class="ftitle"><div id="fieldName" class="nm"></div><div id="fieldKind" class="kind"></div></div>
         <div class="toggle">
           <button id="btnAll" class="on" title="Every value in row order">All values</button><button id="btnDedup" title="Distinct values with counts">Dedup</button><button id="btnPivot" title="Pair this field's values with the values of up to 5 other fields in the same row">Pivot</button><button id="btnGrid" title="Rows as a table, with the columns you choose">Grid</button>
         </div>
+        <div class="ftitle"><div id="fieldName" class="nm"></div><div id="fieldKind" class="kind"></div></div>
         <span id="pivotWrap" class="pivwrap" hidden></span>
         <span id="gridWrap" class="pivwrap" hidden></span>
         <input id="valSearch" type="search" placeholder="Search values…" autocomplete="off" spellcheck="false">
         <label class="chk" title="Treat the search text as a regular expression (case-insensitive)"><input type="checkbox" id="regex">Regex</label>
-        <button id="btnSearchFilter" class="btn small" hidden title="Filter to matches: turn this search into a filter, so every view and count follows it">Filter</button>
+        <button id="btnSearchFilter" class="btn small reserve" title="Filter to matches: turn this search into a filter, so every view and count follows it">Filter</button>
         <span id="rareWrap" class="rarewrap" hidden title="Show only values (or combinations) found in at most this many rows: the long tail, where unusual activity tends to hide"><label class="chk"><input type="checkbox" id="rareOn">Rare only</label><span>≤</span><input type="number" id="rareN" min="1" value="2" aria-label="At most this many rows"></span>
         <label id="subnetWrap" class="hsel" hidden title="Group IP values into subnets, to spot activity from one range. Filtering on a group filters on all of its IPs.">Group IPs <select id="subnetSel"><option value="0">off</option><option value="24">/24 (IPv6 /64)</option><option value="16">/16 (IPv6 /48)</option><option value="8">/8 (IPv6 /32)</option></select></label>
         <button id="btnExportMenu" class="btn" title="Copy or export the values or rows shown" aria-haspopup="menu">Export ▾</button>
@@ -4353,16 +4358,9 @@ THE SOFTWARE.
     var wrap = $('gridWrap'), m = S.model; wrap.textContent = '';
     S.gridCols = S.gridCols.filter(function (n, i, a) { return m.byName.has(n) && a.indexOf(n) === i; }).slice(0, MAX_GRID);
     if (!S.gridCols.length) S.gridCols = defaultGridCols();
-    wrap.appendChild(document.createTextNode('columns'));
-    S.gridCols.forEach(function (name, j) {
-      var box = el('span', 'pf'), b = el('button', 'pfb', name); b.type = 'button'; b.dataset.gpick = j;
-      b.title = name + '\nColumn ' + (j + 1) + '. Click to choose columns (filterable, several at once)';
-      box.appendChild(b);
-      if (S.gridCols.length > 1) { var rm = el('button', 'rm', '×'); rm.type = 'button'; rm.dataset.grm = j; rm.title = 'Remove this column'; box.appendChild(rm); }
-      wrap.appendChild(box);
-    });
-    var add = el('button', 'btn small', '+ columns'); add.type = 'button'; add.id = 'gridAdd';
-    add.title = 'Choose the grid columns: filter the list, tick up to ' + MAX_GRID + ', apply';
+    var add = el('button', 'btn small', 'Columns (' + S.gridCols.length + ') ▾'); add.type = 'button'; add.id = 'gridAdd';
+    add.setAttribute('aria-haspopup', 'dialog');
+    add.title = 'Columns, in order:\n' + S.gridCols.map(function (n, j) { return (j + 1) + '. ' + n; }).join('\n') + '\n\nClick to add, remove or reorder (filterable, up to ' + MAX_GRID + ')';
     wrap.appendChild(add);
     var gv = el('button', 'btn small gvbtn'); gv.type = 'button'; gv.id = 'gridViews';
     var av = activeGridView();
@@ -4840,7 +4838,7 @@ THE SOFTWARE.
 
   function renderSummary() {
     var s = $('summary'); s.textContent = '';
-    $('btnSearchFilter').hidden = !S.search || !S.field || S.mode === 'pivot';
+    $('btnSearchFilter').classList.toggle('reserve', !S.search || !S.field || S.mode === 'pivot');
     if (!S.field) return;
     var st = fieldStats(S.field), empty = totalRows() - st.filled;
     function b(t) { s.appendChild(el('b', '', t)); }
@@ -5025,6 +5023,17 @@ THE SOFTWARE.
       it.bs.forEach(function (x, j) { if (x !== null && S.pivotFields[j]) fs.push({ field: S.pivotFields[j], values: [x], exclude: false }); });
       fs.forEach(function (x) { S.filters.push(x); }); applyFilters();
     } else addFilter(S.field.name, [it.v], exclude);
+  }
+  // the value panel changed height: keep the selected row in view and redraw the rows that now fit
+  var resizeQueued = false;
+  function detailResized() {
+    if (resizeQueued) return; resizeQueued = true;
+    requestAnimationFrame(function () {
+      resizeQueued = false; if (!S.field) return;
+      var body = $('vbody'), y = S.sel * ROW_H;
+      if (S.sel >= 0 && y + ROW_H > body.scrollTop + body.clientHeight) body.scrollTop = y + ROW_H - body.clientHeight;
+      renderRows();
+    });
   }
   function select(i, scroll) {
     if (i < 0 || i >= S.view.length) return;
@@ -5282,8 +5291,11 @@ THE SOFTWARE.
     exEl.textContent = ''; exEl.hidden = true; bar.textContent = ''; bar.hidden = true;
     var wrapCls = $('dWrap').checked ? '' : ' nowrap';
     $('dIocs').textContent = ''; $('dIocs').hidden = true;
+    var det = $('detail'), wasIdle = det.classList.contains('idle');
+    det.classList.toggle('idle', !has); $('dSplit').hidden = !has || S.detailCollapsed;
+    if (wasIdle !== !has) detailResized();
     if (!has) {
-      $('dTitle').textContent = 'No value selected'; $('dMeta').textContent = '';
+      $('dTitle').textContent = 'No value selected'; $('dMeta').textContent = S.mode === 'grid' ? 'Click a row to see its fields here.' : 'Click a value to see it in full here.';
       body.className = 'dbody muted'; body.textContent = 'Click a value to see it in full here. Double-click a value to copy it.';
       $('dPrettyWrap').hidden = true; return;
     }
@@ -6457,7 +6469,7 @@ THE SOFTWARE.
       ['Saved grid views', 'In Grid, Saved views ▾ saves the columns as a named view (for example Azure sign-ins). The view remembers the field names of the file. When you open a file with the same fields, the best-fitting view fills the grid by itself, and can open the grid straight away. A * on the button means the columns changed; Save changes updates the view. Manage views… renames, deletes or switches views.'],
       ['Rare only', 'In Dedup and Pivot: show only values or combinations found in at most N rows. The long tail is where unusual activity hides.'],
       ['Pivot', 'Combinations of this field with up to 5 more fields in the same row. + fields opens a picker: filter the list, tick several fields, Apply.'],
-      ['Grid', 'Rows as a table with up to 30 columns you choose (+ columns). Row, Time and the first column stay in place while you scroll sideways. Click a header to sort.'],
+      ['Grid', 'Rows as a table with up to 30 columns you choose (Columns ▾). Row, Time and the first column stay in place while you scroll sideways. Click a header to sort.'],
       ['Search values', 'Plain text or a regex (tick Regex). In Grid it searches every column.'],
       ['Sort', 'Click a column header; click again to reverse.'],
       ['Column widths', 'Drag the right edge of a column header to resize it. Double-click the edge to reset. Widths are remembered per view (grid and pivot columns by field name). The table scrolls sideways when the columns are wider than the window.']
@@ -6481,7 +6493,7 @@ THE SOFTWARE.
       ['Decode', 'Base64, PowerShell -EncodedCommand, gzip/deflate, URL, hex, HTML entities, backslash escapes and reverse. Likely decoders are listed first. Highlight text first to decode only that part; decode the result again to chain steps. IOCs in the result are listed with lookup links.'],
       ['Build regex…', 'A regex for the whole value or for a highlighted part, with options for how strict it is. As a search writes it for Elastic Lucene, ES|QL RLIKE, EQL, Splunk or Sentinel. The Elastic forms are translated: Elastic regex always matches the whole value, so ^ and $ are dropped and an open end gets .*; \\d becomes [0-9]; @ # & < > ~ are escaped; Ignore case writes letters as [aA]. Notes list every change.'],
       ['Copy as query', 'A search clause for the value(s) in Kibana KQL, Elastic Lucene, ES|QL, EQL, Splunk SPL or Microsoft Sentinel KQL, optionally negated.'],
-      ['Panel height', 'Drag the bar above the value panel to make it taller or shorter. Double-click the bar to reset. Hide folds the panel away.'],
+      ['Panel height', 'The panel stays a one-line strip until you pick a value, then opens at its saved height. Drag the bar above it to make it taller or shorter; double-click the bar to reset. Hide folds the panel away.'],
       ['Highlight…', 'Color every row that has this value.'],
       ['Show row', 'Every column of the selected row.']
     ]],
