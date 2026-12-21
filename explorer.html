@@ -320,6 +320,7 @@ body.rowresize,body.rowresize *{cursor:row-resize!important;user-select:none!imp
 .qmenu .qt{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:2px 6px 4px}
 .qmenu button.qf{text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;cursor:pointer}
 .qmenu button.qf:hover,.qmenu button.qf:focus-visible{background:var(--hover);outline:none}
+.qmenu button.qf:disabled{opacity:.45;cursor:default;background:none}
 .qmenu pre{margin:4px 0 0;padding:6px 8px;background:var(--panel2);border-radius:6px;font-family:var(--mono);font-size:12px;white-space:pre-wrap;word-break:break-all;max-height:120px;overflow:auto}
 .qmenu label{padding:4px 8px}
 .qmenu.moremenu,.qmenu.exmenu{width:auto;min-width:220px}
@@ -339,6 +340,69 @@ body.rowresize,body.rowresize *{cursor:row-resize!important;user-select:none!imp
 .fb .fbcount{font-weight:600}
 .fb .fbcount:empty{display:none}
 .fa{display:flex;flex-direction:column;gap:8px}
+.tunemenu{width:340px}
+.tunemenu .qf .c{display:block;margin:1px 0 0}
+.tnotes{margin:0;padding-left:18px;color:var(--muted);font-size:12.5px}
+.tnotes li{margin:2px 0}
+.tnotes.warns{color:var(--warn)}
+.tnotes.facts{color:var(--text);font-size:13px;padding-left:16px}
+.xb .warn,.pb .warn{color:var(--warn)}
+.xb .row>.muted:first-child,.pb .out>.muted:first-child{flex:none}
+.xb input.xbname{flex:1;min-width:0;font-weight:600}
+.xb .xbskip{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:6px 10px}
+.xbrows{display:flex;flex-direction:column;gap:4px}
+.xbrow{display:grid;grid-template-columns:minmax(150px,1.1fr) 150px minmax(180px,2fr) 28px;gap:8px;align-items:start}
+.xbrow input,.xbrow select,.xbrow textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:4px 7px;min-width:0;width:100%;box-sizing:border-box}
+.xb .xbrow input.mono,.xb .xbrow textarea.mono{font-family:var(--mono);font-size:12.5px}
+.xbrow textarea{resize:vertical;min-height:56px;background:var(--panel)}
+.xbrow .xbval{display:block;min-width:0}
+.xbrow .xbnone{padding:5px 0;font-size:12.5px}
+.xbrow .rm{border:0;background:none;color:var(--muted);font-size:17px;line-height:1;padding:4px 0;cursor:pointer;border-radius:6px}
+.xbrow .rm:hover{color:var(--err);background:var(--panel2)}
+.xband{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);padding-left:2px}
+.xbimpact{display:flex;flex-direction:column;gap:6px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:8px 12px}
+.xbnum b{font-variant-numeric:tabular-nums}
+.xbbar,.nfbar{display:block;height:6px;border-radius:3px;background:var(--border);overflow:hidden}
+.xbbar>span,.nfbar>span{display:block;height:100%;background:var(--accent)}
+.xbroles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 16px;margin-top:2px}
+.xbrole .lbl{margin-bottom:2px}
+.xbtop{display:flex;gap:8px;justify-content:space-between;font-size:12.5px}
+.xbtop .v{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.xbtop .n{color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.xbcase{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.xbcv{font-size:12.5px;max-height:120px;overflow:auto}
+.xbtabs{align-self:flex-start}
+.xbout{display:flex;flex-direction:column;gap:8px}
+.xbout input[type=text]{width:260px}
+.xbpre{margin:0;font-family:var(--mono);font-size:12.5px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:8px 10px;max-height:240px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.xbform td.mono div+div{margin-top:2px}
+.nf td.share{width:140px;white-space:nowrap}
+.nf td.share .nfbar{display:inline-block;width:84px;vertical-align:middle;margin-right:8px}
+.nf td.share .nfpct{font-variant-numeric:tabular-nums}
+.nf .linkbtn{border:0;background:none;padding:0;color:var(--accent);cursor:pointer;text-align:left;font-size:12.5px;word-break:break-all}
+.nf .linkbtn:hover{text-decoration:underline}
+.pb .toggle{align-self:flex-start}
+.pbc{display:flex;flex-direction:column;gap:4px}
+.pbcand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--border);background:var(--panel);border-radius:6px;padding:6px 10px;cursor:pointer;color:inherit;font:inherit}
+.pbcand:hover{border-color:var(--accent)}
+.pbcand.on{border-color:var(--accent);background:var(--accent-weak)}
+.pbcand .p{font-size:12.5px;word-break:break-all}
+.pbcand .muted{font-size:12px}
+.pb .out input.bad{border-color:var(--err)}
+.pb .out input[type=text]{font-family:var(--mono);font-size:12.5px}
+.pbcheck{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.pbcheck table td.num{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.whscroll{overflow-x:auto}
+.whgrid{border-collapse:separate;border-spacing:2px;font-size:11.5px;font-variant-numeric:tabular-nums}
+.whgrid th{font-weight:600;color:var(--muted);padding:2px 3px}
+.whgrid th.h{min-width:26px;text-align:center}
+.whgrid th.d{text-align:left;padding-right:8px}
+.whgrid td.c{height:24px;min-width:26px;text-align:center;border-radius:3px;background:color-mix(in srgb,var(--accent) var(--a,0%),transparent);color:var(--text)}
+.whgrid td.c.hi{color:#fff}
+.whgrid td.c.z{background:var(--panel2)}
+.whgrid td.num{text-align:right;padding:0 4px 0 8px;color:var(--muted);vertical-align:middle}
+.whgrid tr.tot td.num{text-align:center;padding:0 2px;font-size:10.5px}
+.whgrid tr.tot td:last-child{text-align:right;padding:0 4px 0 8px;font-size:11.5px}
 .fa-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .fa-top input[type=search]{flex:1;min-width:260px;font-family:var(--mono)}
 .fa-tbl{width:100%;border-collapse:collapse}
@@ -529,6 +593,7 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
   <button id="btnUndo" class="btn small icon" title="Undo the last filter change (Ctrl+Z)" aria-label="Undo filter change" disabled>↶</button>
   <button id="btnRedo" class="btn small icon" title="Redo the filter change (Ctrl+Y)" aria-label="Redo filter change" disabled>↷</button>
   <button id="btnFindAll" class="btn small" title="Find which fields hold a value, across every field (Ctrl+Shift+F)">Find in all fields…</button>
+  <button id="btnTune" class="btn small" aria-haspopup="menu" title="Tuning: build a Kibana exception, find noisy values, see when alerts happen, build a pattern from ticked values">Tune ▾</button>
   <button id="btnFilterQuery" class="btn small" title="Copy every active filter as one query: Kibana KQL, Elastic Lucene, ES|QL, EQL, Splunk SPL or Sentinel KQL">Copy as query ▾</button>
   <button id="btnExportRows" class="btn small" title="Save every column of the matching rows as CSV">Export rows</button>
   <button id="btnClearFilter" class="btn small" title="Remove every filter (Ctrl+Z brings them back)">Clear all</button>
@@ -574,6 +639,8 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
         <button id="selExclude" class="btn small" title="Remove rows that contain any of the ticked values">Exclude these</button>
         <button id="selCopy" class="btn small">Copy</button>
         <button id="selQuery" class="btn small">Copy as query ▾</button>
+        <button id="selException" class="btn small" title="Build a Kibana exception for the ticked values">Exception…</button>
+        <button id="selPattern" class="btn small" title="Build a wildcard or regex that matches the ticked values">Pattern…</button>
         <button id="selClear" class="btn small">Clear selection</button>
       </div>
       <div id="thead" class="thead"></div>
@@ -688,6 +755,13 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
   <button id="mmHl" class="qf" type="button">Highlight rules…</button>
   <button id="mmHide" class="qf" type="button">Hidden fields…</button>
   <button id="btnSelfTest" class="qf" type="button" title="Run the built-in acceptance tests">Run self-test</button>
+</div>
+<div id="tuneMenu" class="qmenu tunemenu" hidden role="menu" aria-label="Tuning">
+  <button id="tmException" class="qf" type="button">Build exception from these filters…<span class="c">entries, import file, API body, "and not" clause, with impact</span></button>
+  <button id="tmBlank" class="qf" type="button">Build exception from scratch…</button>
+  <button id="tmNoise" class="qf" type="button">Noise finder…<span class="c">values that cover most of the rows in view</span></button>
+  <button id="tmWhen" class="qf" type="button">When it happens…<span class="c">weekday by hour, peak hours, usual gap</span></button>
+  <button id="tmPattern" class="qf" type="button">Pattern from ticked values…<span class="c">wildcard or regex, with what else it catches</span></button>
 </div>
 <div id="exMenu" class="qmenu exmenu" hidden role="menu" aria-label="Export">
   <button id="btnCopyAll" class="qf" type="button">Copy all visible values</button>
@@ -2307,6 +2381,7 @@ THE SOFTWARE.
       var re; try { re = new RegExp(flt.value, flt.cs ? '' : 'i'); } catch (e) { return null; }
       return function (v) { return re.test(v); };
     }
+    if (op === 'wild') { if (!flt.value) return null; var wr = wildRe(flt.value, !!flt.cs); return function (v) { return wr.test(v); }; }
     if (op === 'range') return rangeTest(flt.min, flt.max);
     if (op === 'cidr') return cidrTest(flt.values);
     return null;
@@ -2405,15 +2480,15 @@ THE SOFTWARE.
         if (src[j] === '-' && j + 1 < n && src[j + 1] !== ']') {
           var hi;
           if (src[j + 1] === '\\') { var e2 = escChar(j + 2); hi = e2.ch; j = e2.j; } else { hi = src[j + 1]; j += 2; }
-          var r = clit(atom, true) + '-' + clit(hi, true);
-          if (o.caseFold && /[A-Za-z]/.test(atom) && /[A-Za-z]/.test(hi) && (atom === atom.toLowerCase()) === (hi === hi.toLowerCase())) r += clit(fold(atom), true) + '-' + clit(fold(hi), true);
-          parts.push(r); continue;
+          parts.push(clit(atom, true) + '-' + clit(hi, true));
+          if (o.caseFold && /[A-Za-z]/.test(atom) && /[A-Za-z]/.test(hi) && (atom === atom.toLowerCase()) === (hi === hi.toLowerCase())) parts.push(clit(fold(atom), true) + '-' + clit(fold(hi), true));
+          continue;
         }
         parts.push(clit(atom));
       }
       if (j >= n) throw new Error('A [ is not closed.');
       i = j + 1;
-      return '[' + (neg ? '^' : '') + parts.join('') + ']';
+      return '[' + (neg ? '^' : '') + parts.filter(function (p, k) { return parts.indexOf(p) === k; }).join('') + ']';
     }
     // Top-level alternatives: in JavaScript ^ and $ bind to one alternative, so each is translated on its own.
     function splitAlt(s) {
@@ -2515,7 +2590,7 @@ THE SOFTWARE.
   }
   function opLabel(flt) {
     var op = filterOp(flt);
-    return { is: 'is', exists: 'exists', contains: 'contains', starts: 'starts with', regex: 'matches regex', range: 'range', cidr: 'in CIDR' }[op] || op;
+    return { is: 'is', exists: 'exists', contains: 'contains', starts: 'starts with', regex: 'matches regex', wild: 'matches', range: 'range', cidr: 'in CIDR' }[op] || op;
   }
   function whereName(flt) { return flt.field === '*' ? 'any field' : flt.field; }
 
@@ -2539,6 +2614,12 @@ THE SOFTWARE.
         e = any ? w : kf + ': ' + w;
         if (!flt.cs) warn.push('KQL wildcards are case-sensitive on keyword fields; this filter ignores case, so Kibana may find fewer rows.');
       }
+      else if (op === 'wild') {
+        var kw = String(flt.value).replace(/([\\():<>"{}\s])/g, '\\$1');
+        if (/\?/.test(kw)) { kw = kw.replace(/\?/g, '*'); warn.push('KQL has no single-character wildcard: ? became * in the pattern on ' + whereName(flt) + '.'); }
+        e = any ? kw : kf + ': ' + kw;
+        if (!flt.cs) warn.push('KQL wildcards are case-sensitive on keyword fields; this filter ignores case, so Kibana may find fewer rows.');
+      }
       else if (op === 'regex') { warn.push('KQL has no regular expressions: the regex on ' + whereName(flt) + ' was left out. Use the Lucene or ES|QL output for it.'); return null; }
       else if (op === 'range') { var kr = rangeVals(flt, qstr), kp = []; if (kr.lo) kp.push(kf + ' >= ' + kr.lo); if (kr.hi) kp.push(kf + ' <= ' + kr.hi); e = kp.length > 1 ? '(' + kp.join(' and ') + ')' : kp[0]; }
       else if (op === 'cidr') { e = kf + ': ' + (vals.length === 1 ? qstr(vals[0]) : '(' + vals.map(qstr).join(' or ') + ')'); warn.push('CIDR matching in KQL works on ip-type fields only.'); }
@@ -2550,6 +2631,10 @@ THE SOFTWARE.
       else if (op === 'exists') e = '_exists_:' + lf;
       else if (op === 'contains' || op === 'starts') {
         e = pre + (op === 'contains' ? '*' : '') + luceneEsc(flt.value) + '*';
+        if (!flt.cs) warn.push('Lucene wildcards are case-sensitive on keyword fields; this filter ignores case, so Kibana may find fewer rows.');
+      }
+      else if (op === 'wild') {
+        e = pre + String(flt.value).replace(/([+\-=&|><!(){}[\]^"~:\\\/\s])/g, '\\$1');
         if (!flt.cs) warn.push('Lucene wildcards are case-sensitive on keyword fields; this filter ignores case, so Kibana may find fewer rows.');
       }
       else if (op === 'regex') e = pre + '/' + rx.pattern.replace(/\//g, '\\/') + '/';
@@ -2567,6 +2652,7 @@ THE SOFTWARE.
         var pat = (op === 'contains' ? '*' : '') + String(flt.value).replace(/([\\*?])/g, '\\$1') + '*';
         e = flt.cs ? qf + ' LIKE ' + tq(pat) : 'TO_LOWER(' + qf + ') LIKE ' + tq(pat.toLowerCase());
       }
+      else if (op === 'wild') { var wp = String(flt.value).replace(/\\/g, '\\\\'); e = flt.cs ? qf + ' LIKE ' + tq(wp) : 'TO_LOWER(' + qf + ') LIKE ' + tq(wp.toLowerCase()); }
       else if (op === 'regex') { e = qf + ' RLIKE ' + tq(rx.pattern); }
       else if (op === 'range') {
         var er = rangeVals(flt, function (x) { return 'TO_IP(' + qstr(x) + ')'; }), ep = [];
@@ -2589,6 +2675,7 @@ THE SOFTWARE.
         if (/[*?]/.test(flt.value)) warn.push('The text for ' + f + ' contains * or ?, which EQL reads as wildcards.');
         e = ef + (flt.cs ? ' like ' : ' like~ ') + qstr((op === 'contains' ? '*' : '') + flt.value + '*');
       }
+      else if (op === 'wild') e = ef + (flt.cs ? ' like ' : ' like~ ') + qstr(flt.value);
       else if (op === 'regex') e = ef + (flt.cs ? ' regex ' : ' regex~ ') + tq(rx.pattern);
       else if (op === 'range') {
         var qr = rangeVals(flt, qstr);
@@ -2607,6 +2694,11 @@ THE SOFTWARE.
         e = any ? sv : sf + '=' + sv;
         if (flt.cs) warn.push('Splunk field searches ignore case; use | where like(...) or | regex for a case-sensitive match on ' + whereName(flt) + '.');
       }
+      else if (op === 'wild') {
+        e = any ? qstr(flt.value) : sf + '=' + qstr(flt.value);
+        if (/\?/.test(flt.value)) warn.push('Splunk has no single-character wildcard: ? in the pattern on ' + whereName(flt) + ' matches a literal ?.');
+        if (flt.cs) warn.push('Splunk field searches ignore case; use | where like(...) or | regex for a case-sensitive match on ' + whereName(flt) + '.');
+      }
       else if (op === 'regex') { pipe = '| regex ' + (any ? '_raw' : sf) + (ex ? '!=' : '=') + '"' + ((flt.cs ? '' : '(?i)') + re).replace(/"/g, '\\"') + '"'; return { pipe: pipe }; }
       else if (op === 'range') { var pr = rangeVals(flt, qstr), pp = []; if (pr.kind === 'ip') { warn.push('Splunk cannot compare IP ranges in search: the range on ' + f + ' was left out. Use a CIDR filter instead.'); return null; } if (pr.lo) pp.push(sf + '>=' + pr.lo); if (pr.hi) pp.push(sf + '<=' + pr.hi); e = pp.length > 1 ? '(' + pp.join(' ') + ')' : pp[0]; }
       else if (op === 'cidr') e = vals.length === 1 ? sf + '=' + qstr(vals[0]) : '(' + vals.map(function (x) { return sf + '=' + qstr(x); }).join(' OR ') + ')';
@@ -2623,6 +2715,7 @@ THE SOFTWARE.
       else if (op === 'contains') e = nf + ' ' + (ex ? '!' : '') + (flt.cs ? 'contains_cs ' : 'contains ') + qstr(flt.value);
       else if (op === 'starts') e = nf + ' ' + (ex ? '!' : '') + (flt.cs ? 'startswith_cs ' : 'startswith ') + qstr(flt.value);
       else if (op === 'regex') { e = nf + ' matches regex ' + verbatim((flt.cs ? '' : '(?i)') + re); if (ex) e = 'not(' + e + ')'; }
+      else if (op === 'wild') { e = nf + ' matches regex ' + verbatim((flt.cs ? '' : '(?i)') + wildRe(flt.value, true).source); if (ex) e = 'not(' + e + ')'; }
       else if (op === 'range') {
         var nr = rangeVals(flt, qstr), np = [];
         if (nr.kind === 'ip') { warn.push('Sentinel cannot compare IP ranges with >=: the range on ' + f + ' was left out. Use a CIDR filter instead.'); return null; }
@@ -2668,6 +2761,305 @@ THE SOFTWARE.
     else if (flavor === 'sentinel') text = pipes.join('\n');
     else throw new Error('unknown query flavor ' + flavor);
     return { text: text, warnings: warn };
+  }
+
+
+  // ------------------------------------------------------------------ tuning: wildcards, exceptions, noise, patterns, time buckets
+  // Kibana / Elastic wildcard (* any run, ? one character) as an anchored RegExp.
+  function wildRe(p, cs) {
+    var s = String(p).split('').map(function (ch) { return ch === '*' ? '[\\s\\S]*' : ch === '?' ? '[\\s\\S]' : ch.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'); }).join('');
+    return new RegExp('^' + s + '$', cs ? '' : 'i');
+  }
+  function uniqStr(a) { var seen = new Set(); return a.filter(function (x) { x = String(x); if (seen.has(x)) return false; seen.add(x); return true; }); }
+
+  // ---- exception entries, as Kibana stores them: match, match_any, wildcard, exists; operator included / excluded
+  function exceptionEntries(conds) {
+    var entries = [], warn = [];
+    (conds || []).forEach(function (c) {
+      if (!c || c.off) return;
+      if (c.time) { warn.push('Exceptions cannot hold a time window: the time filter was left out.'); return; }
+      var f = c.field, op = filterOp(c), operator = c.exclude ? 'excluded' : 'included';
+      if (!f || f === '*') { warn.push('An exception entry needs one field: the any-field filter was left out.'); return; }
+      if (op === 'is' || op === 'cidr') {
+        var vals = uniqStr((c.values || [c.value]).filter(function (v) { return v !== '' && v != null; }));
+        if (!vals.length) return;
+        entries.push(vals.length === 1 ? { field: f, operator: operator, type: 'match', value: String(vals[0]) } : { field: f, operator: operator, type: 'match_any', value: vals.map(String) });
+        if (op === 'cidr') warn.push('CIDR ranges on ' + f + ' work in an exception only when the field is an ip type in the index mapping.');
+      } else if (op === 'exists') entries.push({ field: f, operator: operator, type: 'exists' });
+      else if (op === 'wild' || op === 'contains' || op === 'starts') {
+        var v = String(c.value == null ? '' : c.value); if (!v) return;
+        if (op !== 'wild' && /[*?]/.test(v)) warn.push('The text for ' + f + ' contains * or ?, which Kibana reads as wildcards.');
+        entries.push({ field: f, operator: operator, type: 'wildcard', value: op === 'contains' ? '*' + v + '*' : op === 'starts' ? v + '*' : v });
+        if (op !== 'wild' && !c.cs) warn.push('The ' + f + ' filter ignores case, but Kibana wildcards are case-sensitive on keyword fields.');
+      } else if (op === 'regex') warn.push('Kibana exceptions have no regex: the regex on ' + f + ' was left out. Use "matches" (a wildcard) or put the regex in the rule query.');
+      else if (op === 'range') warn.push('Kibana exceptions have no range operator: the range on ' + f + ' was left out.');
+    });
+    var seen = {};
+    return { entries: entries, warnings: warn.filter(function (w) { if (seen[w]) return false; seen[w] = 1; return true; }) };
+  }
+  var EX_OPS = { match: ['is', 'is not'], match_any: ['is one of', 'is not one of'], wildcard: ['matches', 'does not match'], exists: ['exists', 'does not exist'] };
+  // Readable rows, as you would fill the Kibana "Add rule exception" form.
+  function exceptionRows(entries) {
+    return entries.map(function (e) {
+      return { field: e.field, op: EX_OPS[e.type][e.operator === 'excluded' ? 1 : 0], values: e.type === 'exists' ? [] : e.type === 'match_any' ? e.value.slice() : [e.value] };
+    });
+  }
+  function exceptionText(entries) {
+    return exceptionRows(entries).map(function (r) { return r.field + ' ' + r.op + (r.values.length ? ' ' + r.values.join(', ') : ''); }).join('\nAND ');
+  }
+  function slugId(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'exception'; }
+  // One exception item: the body for POST /api/exception_lists/items.
+  function exceptionItem(entries, o) {
+    o = o || {};
+    var name = o.name || 'Exception';
+    var item = { item_id: o.itemId || slugId(name), list_id: o.listId || slugId(o.listName || name), name: name, description: o.description || name, type: 'simple', namespace_type: o.namespace || 'single', entries: entries, os_types: [], tags: o.tags || [] };
+    if (o.comment) item.comments = [{ comment: o.comment }];
+    return item;
+  }
+  // A shared exception list holding that item, as the NDJSON that Rules > Shared exception lists > Import accepts.
+  function exceptionNdjson(entries, o) {
+    o = o || {};
+    var item = exceptionItem(entries, o);
+    var list = { list_id: item.list_id, name: o.listName || item.name, description: o.listDescription || 'Exceptions built in Field Explorer', type: 'detection', namespace_type: item.namespace_type, os_types: [], tags: [] };
+    return JSON.stringify(list) + '\n' + JSON.stringify(item) + '\n';
+  }
+  // "and not (...)" to append to a rule query, so the matching events are left out.
+  function exclusionClause(conds, flavor, o) {
+    o = o || {};
+    var warn = [], parts = [];
+    (conds || []).forEach(function (c) {
+      if (!c || c.off) return;
+      var r = c.time ? timeClause(flavor, c.time, o.timeField || '@timestamp', warn) : filterClause(flavor, c, warn, o);
+      if (!r) return;
+      if (r.pipe) {
+        var m = /^\| where ([\s\S]*)$/.exec(r.pipe);
+        if (flavor === 'sentinel' && m) parts.push(m[1]);
+        else warn.push('This part cannot go inside a NOT, so it was left out: ' + r.pipe);
+      } else if (r.expr) parts.push(r.expr);
+    });
+    var seen = {}; warn = warn.filter(function (w) { if (seen[w]) return false; seen[w] = 1; return true; });
+    if (!parts.length) return { text: '', warnings: warn };
+    var text;
+    if (flavor === 'kql') text = 'and not ' + paren(parts.map(paren).join(' and '));
+    else if (flavor === 'lucene') text = 'AND NOT ' + paren(parts.map(paren).join(' AND '));
+    else if (flavor === 'esql') text = '| WHERE NOT COALESCE(' + parts.map(paren).join(' AND ') + ', false)';
+    else if (flavor === 'eql') text = 'and not ' + paren(parts.map(paren).join(' and '));
+    else if (flavor === 'splunk') text = 'NOT (' + parts.join(' ') + ')';
+    else if (flavor === 'sentinel') text = '| where not(' + parts.map(paren).join(' and ') + ')';
+    else throw new Error('unknown query flavor ' + flavor);
+    return { text: text, warnings: warn };
+  }
+  // Values in the data that differ from the given ones only by case (Kibana exceptions are case-sensitive).
+  function caseVariants(model, field, values) {
+    var f = model.byName.get(field); if (!f) return [];
+    var want = new Set(values.map(String)), lower = new Map();
+    stats(f).counts.forEach(function (c, v) { var k = v.toLowerCase(); if (!lower.has(k)) lower.set(k, []); lower.get(k).push([v, c]); });
+    var out = [], seen = new Set();
+    values.forEach(function (v) {
+      (lower.get(String(v).toLowerCase()) || []).forEach(function (x) { if (!want.has(x[0]) && !seen.has(x[0])) { seen.add(x[0]); out.push({ of: String(v), value: x[0], count: x[1] }); } });
+    });
+    return out;
+  }
+  // Values a wildcard would match if it ignored case, but does not match as written.
+  function wildCaseGap(model, field, pattern) {
+    var f = model.byName.get(field); if (!f || !pattern) return [];
+    var cs = wildRe(pattern, true), ci = wildRe(pattern, false), out = [];
+    stats(f).counts.forEach(function (c, v) { if (ci.test(v) && !cs.test(v)) out.push({ value: v, count: c }); });
+    return out.sort(function (a, b) { return b.count - a.count; });
+  }
+  var ROLE_FIELDS = {
+    rule: { names: ['kibana.alert.rule.name', 'signal.rule.name', 'rule.name', 'alert.title', 'alert.name', 'meta.alert.detail.title', 'RuleName', 'AlertName', 'AlertDisplayName', 'title'], re: /(^|\.)rule\.name$/i },
+    host: { names: ['host.name', 'host.hostname', 'agent.name', 'observer.name', 'ComputerName', 'Computer', 'DeviceName', 'hostname', 'host'], re: /(^|\.)host\.(name|hostname)$/i },
+    user: { names: ['user.name', 'user.email', 'UserPrincipalName', 'userPrincipalName', 'TargetUserName', 'SubjectUserName', 'UserName', 'actor.alternateId', 'user'], re: /(^|\.)user\.name$/i }
+  };
+  // The field that names the rule, host or user in this file, if any.
+  function roleField(model, role) {
+    var spec = ROLE_FIELDS[role], byLower = new Map();
+    model.fields.forEach(function (f) { if (f.kind !== 'raw' && !byLower.has(f.name.toLowerCase())) byLower.set(f.name.toLowerCase(), f); });
+    for (var i = 0; i < spec.names.length; i++) { var f = byLower.get(spec.names[i].toLowerCase()); if (f && f.rows.length) return f; }
+    for (var j = 0; j < model.fields.length; j++) { var g = model.fields[j]; if (g.kind !== 'raw' && spec.re.test(g.name) && g.rows.length) return g; }
+    return null;
+  }
+  // Fields whose values an attacker picks freely (a renamed binary, a command line), and fields that pin an exception down.
+  var RISKY_FIELD = /^(process\.(name|command_line|args|title)|process\.parent\.(name|command_line|args)|file\.name|user_agent\.original|url\.(full|original|path|query)|dns\.question\.name|commandline|parentcommandline|processname|filename|targetfilename|originalfilename|process|cmdline)$/i;
+  var STRONG_FIELD = /(\.hash\.|\.code_signature\.|^(process|process\.parent)\.executable$|^file\.path$|^host\.(name|id|hostname)$|^agent\.id$|(^|\.)(sha256|sha1|md5|hashes|signer|signature|computername|devicename)$)/i;
+  // What an exception would suppress in this file. o: { mask } (rows in view).
+  function exceptionImpact(model, conds, o) {
+    o = o || {};
+    var live = (conds || []).filter(function (c) { return c && !c.off && !c.time && c.field && c.field !== '*' && filterValid(c); });
+    var n = model.rowCount, res = { count: 0, total: n, share: 0, roles: {}, warnings: [], hit: null };
+    if (!live.length) return res;
+    var hit = buildMask(model, live), cnt = maskCount(hit);
+    res.hit = hit; res.count = cnt; res.share = n ? cnt / n : 0;
+    ['rule', 'host', 'user'].forEach(function (role) {
+      var f = roleField(model, role); if (!f) return;
+      var st = stats(f, hit), top = [];
+      st.counts.forEach(function (c, v) { top.push([v, c]); });
+      top.sort(function (a, b) { return b[1] - a[1]; });
+      res.roles[role] = { field: f.name, distinct: st.distinct, of: stats(f).distinct, top: top.slice(0, 5) };
+    });
+    if (o.mask) { var inv = 0, vn = 0; for (var i = 0; i < n; i++) if (o.mask[i]) { vn++; if (hit[i]) inv++; } res.view = { count: inv, total: vn }; }
+    var w = res.warnings;
+    if (!cnt) w.push('It matches no rows in this file. Check the field names, the values and their case.');
+    else if (res.share >= 0.5 && n >= 10) w.push('It suppresses ' + Math.round(res.share * 100) + '% of all rows in this file. Make sure that much is noise.');
+    if (res.roles.host && res.roles.host.distinct > 10) w.push('It spans ' + res.roles.host.distinct + ' hosts. Consider limiting it to the hosts that cause the noise.');
+    if (res.roles.user && res.roles.user.distinct > 10) w.push('It spans ' + res.roles.user.distinct + ' users.');
+    var inc = live.filter(function (c) { return !c.exclude && filterOp(c) !== 'exists'; }).map(function (c) { return c.field; });
+    if (inc.length && inc.every(function (x) { return RISKY_FIELD.test(x); }) && !live.some(function (c) { return STRONG_FIELD.test(c.field); }))
+      w.push('It keys only on values an attacker can choose (' + uniqStr(inc).join(', ') + '). Add the executable path, a hash or the code signature, or limit it to specific hosts.');
+    if (live.every(function (c) { return c.exclude; })) w.push('Every condition is a "not": the exception suppresses everything that does not match them.');
+    return res;
+  }
+
+  // ---- noise finder: per field, how concentrated the rows are on one value
+  function noiseRank(model, mask) {
+    var N = mask ? maskCount(mask) : model.rowCount, hostF = roleField(model, 'host'), out = [], hostOf = null, i;
+    if (!N) return { total: 0, hostField: hostF ? hostF.name : null, items: [] };
+    if (hostF) { hostOf = new Array(model.rowCount); for (i = 0; i < hostF.rows.length; i++) if (hostOf[hostF.rows[i]] === undefined) hostOf[hostF.rows[i]] = hostF.vals[i]; }
+    anyFields(model).forEach(function (f) {
+      if (f.name === model.timeCol || (f.kind === 'column' && f.json === 'object')) return;
+      var rowsBy = new Map(), last = new Map(), filled = 0, lastRow = -1;
+      for (var k = 0; k < f.rows.length; k++) {
+        var r = f.rows[k]; if (mask && !mask[r]) continue;
+        if (r !== lastRow) { filled++; lastRow = r; }
+        var v = f.vals[k]; if (last.get(v) === r) continue; last.set(v, r);
+        rowsBy.set(v, (rowsBy.get(v) || 0) + 1);
+      }
+      if (!filled) return;
+      var top = null, tc = 0;
+      rowsBy.forEach(function (c, v) { if (c > tc) { tc = c; top = v; } });
+      if (N >= 20 && rowsBy.size >= 0.9 * filled) return; // an ID: every row different
+      var item = { field: f.name, top: top, rows: tc, share: tc / N, distinct: rowsBy.size, filled: filled, constant: rowsBy.size === 1 && filled === N };
+      if (hostOf && f !== hostF) {
+        var hs = new Set();
+        for (k = 0; k < f.rows.length; k++) { var rr = f.rows[k]; if ((mask && !mask[rr]) || f.vals[k] !== top) continue; if (hostOf[rr] !== undefined) hs.add(hostOf[rr]); }
+        item.hosts = hs.size;
+      }
+      out.push(item);
+    });
+    out.sort(function (a, b) { return b.share - a.share || a.distinct - b.distinct || (a.field < b.field ? -1 : 1); });
+    return { total: N, hostField: hostF ? hostF.name : null, items: out };
+  }
+
+  // ---- patterns from example values
+  var SEP_RE = /([\\\/.\-_ :=@,;|]+)/;
+  function commonPrefix(a) { var p = a[0] || ''; a.forEach(function (s) { while (p && s.lastIndexOf(p, 0) !== 0) p = p.slice(0, -1); }); return p; }
+  function commonSuffix(a) { var p = a[0] || ''; a.forEach(function (s) { while (p && s.slice(s.length - p.length) !== p) p = p.slice(1); }); return p; }
+  function collapseStars(p) { var q; do { q = p; p = p.replace(/\*[\\\/.\-_ :=@,;|]*\*/g, '*'); } while (p !== q); return p; }
+  // Wildcard candidates (Kibana "matches", KQL, EQL like), most specific first.
+  function wildcardCandidates(values) {
+    values = uniqStr((values || []).filter(function (v) { return v !== '' && v != null; }).map(String));
+    var out = [];
+    function add(p, why) { p = collapseStars(p); if (p && p !== '*' && !out.some(function (x) { return x.pattern === p; })) out.push({ pattern: p, why: why }); }
+    if (!values.length) return out;
+    var T = values.map(function (v) { return v.split(SEP_RE); });
+    if (values.length === 1) {
+      var t0 = T[0], users = -1;
+      var gen = t0.map(function (t, i) {
+        if (i % 2) return t;
+        if (users !== -1 && i === users + 2) return '*';
+        if (/^users$/i.test(t)) users = i;
+        return /^\d+$/.test(t) || /^[0-9a-f]{8,}$/i.test(t) || /^(?=.*\d)[0-9a-z]{12,}$/i.test(t) ? '*' : t;
+      }).join('');
+      if (gen !== values[0]) add(gen, 'Numbers, IDs and the user folder replaced with *');
+      var v = values[0], cut = Math.max(v.lastIndexOf('\\'), v.lastIndexOf('/'));
+      if (cut > 0 && cut < v.length - 1) { add(v.slice(0, cut + 1) + '*', 'Anything in this folder'); add('*' + v.slice(cut), 'This file name in any folder'); }
+      return out;
+    }
+    var same = T.every(function (t) { return t.length === T[0].length && t.every(function (x, i) { return i % 2 === 0 || x === T[0][i]; }); });
+    if (same) add(T[0].map(function (x, i) { return i % 2 || T.every(function (t) { return t[i] === x; }) ? x : '*'; }).join(''), 'Parts that differ replaced with *');
+    var pre = commonPrefix(values), suf = commonSuffix(values), minLen = Math.min.apply(null, values.map(function (v) { return v.length; }));
+    if (pre.length + suf.length > minLen) suf = suf.slice(pre.length + suf.length - minLen);
+    if (pre.length >= 3 || suf.length >= 3) add(pre + '*' + suf, 'Same start and end, anything between');
+    if (pre.length >= 3) add(pre + '*', 'Same start');
+    if (suf.length >= 3) add('*' + suf, 'Same end');
+    return out;
+  }
+  function reEsc(s) { return String(s).replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'); }
+  // Regex candidates (JavaScript syntax; Elastic and other flavors are translated on output), most specific first.
+  function regexCandidates(values) {
+    values = uniqStr((values || []).filter(function (v) { return v !== '' && v != null; }).map(String));
+    var out = [];
+    function add(p, why) { if (p && !out.some(function (x) { return x.pattern === p; })) out.push({ pattern: p, why: why }); }
+    if (!values.length) return out;
+    function runs(v) { var o = [], re = /\d+|[A-Za-z]+|[\s\S]/g, m; while ((m = re.exec(v))) o.push(m[0]); return o; }
+    function cls(t) { return /^\d/.test(t) ? 'd' : /^[A-Za-z]/.test(t) ? 'a' : 'o' + t; }
+    var R = values.map(runs), sig = R.map(function (r) { return r.map(cls).join('\u0001'); });
+    if (sig.every(function (s) { return s === sig[0]; })) {
+      var shape = function (loose) {
+        return R[0].map(function (t, i) {
+          var col = R.map(function (r) { return r[i]; });
+          if (col.every(function (x) { return x === t; })) return reEsc(t);
+          var lens = col.map(function (x) { return x.length; }), lo = Math.min.apply(null, lens), hi = Math.max.apply(null, lens);
+          var q = loose ? '+' : lo === hi ? (lo === 1 ? '' : '{' + lo + '}') : '{' + lo + ',' + hi + '}';
+          return (cls(t) === 'd' ? '\\d' : '[A-Za-z]') + q;
+        }).join('');
+      };
+      if (values.length > 1) { add('^' + shape(false) + '$', 'Same shape: fixed parts kept, letter and digit runs generalized'); add('^' + shape(true) + '$', 'Same shape, runs of any length'); }
+    }
+    if (values.length === 1) {
+      var g = R[0].map(function (t) { return cls(t) === 'd' ? '\\d+' : reEsc(t); }).join('');
+      if (g !== reEsc(values[0])) add('^' + g + '$', 'Numbers generalized');
+      add('^' + reEsc(values[0]) + '$', 'Exactly this value');
+      return out;
+    }
+    var pre = commonPrefix(values), suf = commonSuffix(values), minLen = Math.min.apply(null, values.map(function (v) { return v.length; }));
+    if (pre.length + suf.length > minLen) suf = suf.slice(pre.length + suf.length - minLen);
+    if (values.length <= 12) add('^' + reEsc(pre) + '(?:' + uniqStr(values.map(function (v) { return reEsc(v.slice(pre.length, v.length - suf.length)); })).join('|') + ')' + reEsc(suf) + '$', 'Exactly these values');
+    if (pre || suf) add('^' + reEsc(pre) + '.*' + reEsc(suf) + '$', 'Same start and end, anything between');
+    return out;
+  }
+  // How a pattern does on one field: rows matched, which examples it catches, and what else it catches.
+  function patternCheck(model, field, test, examples, mask) {
+    var f = model.byName.get(field); if (!f) return null;
+    var ex = new Set((examples || []).map(String)), caught = 0, others = [], rows = 0;
+    stats(f, mask).counts.forEach(function (c, v) { if (!test(v)) return; rows += c; if (ex.has(v)) caught++; else others.push([v, c]); });
+    others.sort(function (a, b) { return b[1] - a[1]; });
+    return { count: rows, caught: caught, missed: (examples || []).filter(function (v) { return !test(String(v)); }), others: others.slice(0, 50), otherCount: others.length };
+  }
+
+  // ---- when rows happen: weekday x hour (in the chosen time zone), peak hours and the usual gap
+  function tzParts(t) {
+    if (TZ.mode === 'local') { var d = new Date(t); return [d.getDay(), d.getHours()]; }
+    var u = new Date(t + (TZ.mode === 'fixed' ? TZ.off * 60000 : 0)); return [u.getUTCDay(), u.getUTCHours()];
+  }
+  function gapKey(g) { return g < 60 ? Math.round(g) : g < 600 ? Math.round(g / 10) * 10 : g < 7200 ? Math.round(g / 60) * 60 : Math.round(g / 600) * 600; }
+  function timeBuckets(model, mask) {
+    var rt = model.rowTime; if (!rt) return null;
+    var grid = [], i, n = model.rowCount, times = [], rows = 0;
+    for (i = 0; i < 7; i++) grid.push([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    for (i = 0; i < n; i++) {
+      if (mask && !mask[i]) continue; rows++;
+      var t = rt[i]; if (t !== t) continue;
+      var p = tzParts(t); grid[(p[0] + 6) % 7][p[1]]++; times.push(t); // Monday first
+    }
+    var hours = [], days = [], h, d;
+    for (h = 0; h < 24; h++) { var s = 0; for (d = 0; d < 7; d++) s += grid[d][h]; hours.push(s); }
+    for (d = 0; d < 7; d++) days.push(grid[d].reduce(function (a, b) { return a + b; }, 0));
+    times.sort(function (a, b) { return a - b; });
+    var gm = new Map(), gn = 0, gap = null;
+    for (i = 1; i < times.length; i++) { var g = (times[i] - times[i - 1]) / 1000; if (g <= 0) continue; var k = gapKey(g); gm.set(k, (gm.get(k) || 0) + 1); gn++; }
+    gm.forEach(function (c, k) { if (!gap || c > gap.count) gap = { seconds: k, count: c }; });
+    if (gap) gap.share = gap.count / gn;
+    return { grid: grid, hours: hours, days: days, total: times.length, missing: rows - times.length, gap: gap, gaps: gn, peak: peakHours(hours, times.length) };
+  }
+  // The shortest run of hours (up to 4, wrapping past midnight) that holds at least half the rows.
+  function peakHours(hours, total) {
+    if (!total) return null;
+    var last = null;
+    for (var len = 1; len <= 4; len++) {
+      var best = null;
+      for (var s = 0; s < 24; s++) { var c = 0; for (var j = 0; j < len; j++) c += hours[(s + j) % 24]; if (!best || c > best.count) best = { start: s, len: len, count: c }; }
+      best.share = best.count / total; last = best;
+      if (best.share >= 0.5) return best;
+    }
+    return last;
+  }
+  function durLabel(sec) {
+    if (sec < 60) return sec + ' s';
+    if (sec < 3600) { var m = Math.round(sec / 60); return m + ' min'; }
+    if (sec < 86400) { var h = Math.floor(sec / 3600), mm = Math.round((sec % 3600) / 60); return h + ' h' + (mm ? ' ' + mm + ' min' : ''); }
+    var dd = Math.round(sec / 86400 * 10) / 10; return dd + ' day' + (dd === 1 ? '' : 's');
   }
 
   // ------------------------------------------------------------------ pasted JSON
@@ -3762,11 +4154,52 @@ THE SOFTWARE.
       T('Elastic regex: named group, lazy quantifier and \\b are simplified with notes', er('^(?<id>a+?)\\b$') === '(a+)' && toElasticRegex('^(?<id>a+?)\\b$').notes.length === 3, er('^(?<id>a+?)\\b$'));
       T('Elastic regex: lookaround and back-references are refused', !!toElasticRegex('(?=a)b').error && !!toElasticRegex('(a)\\1').error);
       T('Elastic regex: each top-level alternative keeps its own anchors', er('^a|b$') === 'a.*|.*b' && er('^(GET|POST)$') === '(GET|POST)');
-      T('Elastic regex: ignore case writes letter classes', er('^Ab1$', { caseFold: true }) === '[aA][bB]1' && er('^[a-c]$', { caseFold: true }) === '[a-cA-C]', er('^[a-c]$', { caseFold: true }));
+      T('Elastic regex: ignore case writes letter classes, without repeating ranges', er('^Ab1$', { caseFold: true }) === '[aA][bB]1' && er('^[a-c]$', { caseFold: true }) === '[a-cA-C]' && er('^[A-Za-z]$', { caseFold: true }) === '[A-Za-z]', er('^[A-Za-z]$', { caseFold: true }));
       T('Field kind: HTTP status before Windows status, Entra result codes', fieldKindOf('http.response.status_code') === 'http' && fieldKindOf('winlog.event_data.Status') === 'status' && fieldKindOf('properties.status.errorCode') === 'aad' && fieldKindOf('ResultType') === 'aad');
       T('Explain: Entra AADSTS codes', /Invalid username or password/.test(explain('ResultType', '50126').join()) && /Conditional Access/.test(explain('message', 'AADSTS53003').join()) && /Not Found/.test(explain('http.response.status_code', '404').join()), explain('http.response.status_code', '404').join());
     });
 
+    safe('Tuning', function () {
+      var m = analyze('@timestamp,host.name,user.name,process.name,process.executable,process.command_line\n' +
+        '2026-01-05T02:00:00Z,web1,svc-backup,SCCM.exe,C:\\Windows\\CCM\\SCCM.exe,a\n' +
+        '2026-01-05T02:15:00Z,web1,svc-backup,sccm.exe,C:\\Windows\\CCM\\sccm.exe,b\n' +
+        '2026-01-05T02:30:00Z,web2,svc-backup,SCCM.exe,C:\\Windows\\CCM\\SCCM.exe,c\n' +
+        '2026-01-05T02:45:00Z,web2,alice,powershell.exe,C:\\Windows\\System32\\powershell.exe,d\n' +
+        '2026-01-06T14:00:00Z,db1,bob,cmd.exe,C:\\Windows\\System32\\cmd.exe,e\n');
+      var w = filterTest({ field: 'process.executable', op: 'wild', value: 'C:\\Windows\\CCM\\*.exe', cs: true });
+      T('Wildcard filter: * and ? anchored, case-sensitive when asked', w('C:\\Windows\\CCM\\SCCM.exe') && !w('C:\\Windows\\ccm\\SCCM.exe') && filterTest({ field: 'x', op: 'wild', value: 'a?c' })('ABC') && !filterTest({ field: 'x', op: 'wild', value: 'a?c' })('abbc'));
+      var conds = [{ field: 'process.name', values: ['SCCM.exe'] }, { field: 'user.name', values: ['svc-backup', 'system'] }, { field: 'process.executable', op: 'wild', value: 'C:\\Windows\\CCM\\*', cs: true }, { field: 'host.name', op: 'exists' }, { field: 'user.name', values: ['alice'], exclude: true }];
+      var ex = exceptionEntries(conds);
+      T('Exception entries: match, match_any, wildcard, exists, excluded', eq(ex.entries.map(function (e) { return [e.type, e.operator]; }), [['match', 'included'], ['match_any', 'included'], ['wildcard', 'included'], ['exists', 'included'], ['match', 'excluded']]) && ex.entries[1].value.length === 2, JSON.stringify(ex.entries));
+      var ex2 = exceptionEntries([{ field: 'x', op: 'regex', value: 'a' }, { field: 'y', op: 'range', min: '1', max: '2' }, { field: '*', op: 'contains', value: 'z' }, { field: 'cmd', op: 'contains', value: 'enc' }]);
+      T('Exception entries: regex, range and any-field are refused with a reason; contains becomes *text*', ex2.entries.length === 1 && ex2.entries[0].value === '*enc*' && ex2.warnings.length >= 4, ex2.warnings.join(' | '));
+      T('Exception text reads like the Kibana form', exceptionText(ex.entries.slice(0, 2)) === 'process.name is SCCM.exe\nAND user.name is one of svc-backup, system', exceptionText(ex.entries.slice(0, 2)));
+      var nd = exceptionNdjson(ex.entries, { name: 'SCCM noise', itemId: 'i1' }).trim().split('\n').map(JSON.parse);
+      T('Exception NDJSON: a detection list line and an item line that point at each other', nd.length === 2 && nd[0].type === 'detection' && nd[0].list_id === 'sccm-noise' && nd[1].list_id === 'sccm-noise' && nd[1].item_id === 'i1' && nd[1].type === 'simple' && nd[1].entries.length === 5);
+      var k = exclusionClause(conds.slice(0, 2), 'kql'), e = exclusionClause(conds.slice(0, 2), 'esql'), q = exclusionClause(conds.slice(0, 2), 'eql');
+      T('Exclusion clause: KQL and EQL "and not (...)", ES|QL keeps rows where a field is null', k.text === 'and not (process.name: "SCCM.exe" and user.name: ("svc-backup" or "system"))' && e.text === '| WHERE NOT COALESCE(process.name == "SCCM.exe" AND user.name IN ("svc-backup", "system"), false)' && q.text === 'and not (process.name == "SCCM.exe" and user.name in ("svc-backup", "system"))', [k.text, e.text, q.text].join(' | '));
+      var cv = caseVariants(m, 'process.name', ['SCCM.exe']), gap = wildCaseGap(m, 'process.executable', 'C:\\Windows\\CCM\\SCCM.exe');
+      T('Case variants: sccm.exe found for SCCM.exe; the wildcard misses the lower-case path', cv.length === 1 && cv[0].value === 'sccm.exe' && cv[0].count === 1 && gap.length === 1 && gap[0].value === 'C:\\Windows\\CCM\\sccm.exe', JSON.stringify(cv));
+      var imp = exceptionImpact(m, [{ field: 'process.name', values: ['SCCM.exe', 'sccm.exe'] }]);
+      T('Impact: 3 of 5 rows, 2 hosts, 1 user; warns that process.name alone is attacker-controlled', imp.count === 3 && imp.roles.host.distinct === 2 && imp.roles.user.distinct === 1 && imp.warnings.some(function (x) { return /attacker/.test(x); }) && imp.warnings.some(function (x) { return /60%/.test(x); }) === false && imp.share === 0.6, JSON.stringify(imp.warnings));
+      var imp2 = exceptionImpact(m, [{ field: 'process.name', values: ['SCCM.exe'] }, { field: 'process.executable', op: 'wild', value: 'C:\\Windows\\CCM\\*', cs: true }]);
+      T('Impact: the executable path removes the attacker-choice warning', imp2.count === 2 && !imp2.warnings.some(function (x) { return /attacker/.test(x); }), JSON.stringify(imp2.warnings));
+      var nr = noiseRank(m, null), top = nr.items[0];
+      T('Noise finder: user.name svc-backup covers 60% on 2 hosts; the time column is skipped', nr.hostField === 'host.name' && !nr.items.some(function (x) { return x.field === '@timestamp'; }) && nr.items.some(function (x) { return x.field === 'user.name' && x.top === 'svc-backup' && x.rows === 3 && x.hosts === 2; }), JSON.stringify(top));
+      var wc = wildcardCandidates(['C:\\Users\\bob\\AppData\\Local\\Agent\\4.2.1\\agent.exe', 'C:\\Users\\amy\\AppData\\Local\\Agent\\4.3.0\\agent.exe']).map(function (x) { return x.pattern; });
+      T('Wildcard from examples: differing parts become *', wc[0] === 'C:\\Users\\*\\AppData\\Local\\Agent\\4.*\\agent.exe', wc.join(' | '));
+      var w1 = wildcardCandidates(['C:\\Users\\bob\\AppData\\Local\\Temp\\setup_1234.exe']).map(function (x) { return x.pattern; });
+      T('Wildcard from one value: user folder and numbers, folder, file name', w1[0] === 'C:\\Users\\*\\AppData\\Local\\Temp\\setup_*.exe' && w1.indexOf('*\\setup_1234.exe') !== -1, w1.join(' | '));
+      var rc = regexCandidates(['srv-web01', 'srv-web02', 'srv-db10']).map(function (x) { return x.pattern; });
+      T('Regex from examples: same shape gives ^srv-[A-Za-z]{2,3}\\d{2}$; alternation of the exact values', rc[0] === '^srv-[A-Za-z]{2,3}\\d{2}$' && rc.indexOf('^srv-(?:web01|web02|db10)$') !== -1, rc.join(' | '));
+      var pc = patternCheck(m, 'process.name', /^sccm\.exe$/i.test.bind(/^sccm\.exe$/i), ['SCCM.exe']);
+      T('Pattern check: counts rows, caught examples and other values', pc.count === 3 && pc.caught === 1 && pc.otherCount === 1 && pc.others[0][0] === 'sccm.exe', JSON.stringify(pc));
+      setTimeZone('utc');
+      var tb = timeBuckets(m, null);
+      T('Time buckets: Monday 02:00 holds 4 rows, gap of 15 min, peak 02:00 for 1 hour', tb.grid[0][2] === 4 && tb.grid[1][14] === 1 && tb.gap.seconds === 900 && tb.peak.start === 2 && tb.peak.len === 1 && Math.abs(tb.peak.share - 0.8) < 1e-9, JSON.stringify(tb.peak) + ' ' + JSON.stringify(tb.gap));
+      var wq = filtersToQuery([{ field: 'p', op: 'wild', value: 'C:\\x\\*.exe', cs: true }], 'kql').text, wl = filtersToQuery([{ field: 'p', op: 'wild', value: 'a b*', cs: true }], 'lucene').text, we = filtersToQuery([{ field: 'p', op: 'wild', value: 'C:\\x\\*', cs: true }], 'esql').text;
+      T('Wildcard as KQL, Lucene and ES|QL', wq === 'p: C\\:\\\\x\\\\*.exe' && wl === 'p:a\\ b*' && we === '| WHERE p LIKE """C:\\\\x\\\\*"""', [wq, wl, we].join(' | '));
+    });
     safe('Delimiters', function () {
       var m = analyze('a\tb\n1\t"x\ty"\n');
       T('Tab-delimited file detected', m.delimiter === '\t' && stats(field(m, 'b')).counts.has('x\ty'), JSON.stringify(m.columns));
@@ -3786,6 +4219,9 @@ THE SOFTWARE.
     rowHighlights: rowHighlights, valueHighlight: valueHighlight, hlTest: hlTest, HL_COLORS: HL_COLORS,
     extractIocs: extractIocs, extractAll: extractAll, classify: classify, lookupUrl: lookupUrl, lookupFor: lookupFor,
     defang: defang, IOC_LABEL: IOC_LABEL, toQuery: toQuery, QUERY_FLAVORS: QUERY_FLAVORS, filtersToQuery: filtersToQuery, toElasticRegex: toElasticRegex,
+    wildRe: wildRe, exceptionEntries: exceptionEntries, exceptionRows: exceptionRows, exceptionText: exceptionText, exceptionItem: exceptionItem, exceptionNdjson: exceptionNdjson,
+    exclusionClause: exclusionClause, caseVariants: caseVariants, wildCaseGap: wildCaseGap, roleField: roleField, exceptionImpact: exceptionImpact, noiseRank: noiseRank,
+    wildcardCandidates: wildcardCandidates, regexCandidates: regexCandidates, patternCheck: patternCheck, timeBuckets: timeBuckets, peakHours: peakHours, durLabel: durLabel,
     filterOp: filterOp, filterTest: filterTest, filterValid: filterValid, opLabel: opLabel, parseCidr: parseCidr, rangeKind: rangeKind, numOf: numOf, ip4Num: ip4Num, searchAllFields: searchAllFields,
     buildRegex: buildRegex, groupName: groupName, selfTest: selfTest,
     samples: { sample: SAMPLE, malformed: MALFORMED, plain: PLAIN, kibana: KIBANA }
@@ -5847,6 +6283,7 @@ THE SOFTWARE.
     ['exists', 'exists', 'exists', false], ['notexists', 'does not exist', 'exists', true],
     ['contains', 'contains', 'contains', false], ['notcontains', 'does not contain', 'contains', true],
     ['starts', 'starts with', 'starts', false], ['notstarts', 'does not start with', 'starts', true],
+    ['wild', 'matches wildcard', 'wild', false], ['notwild', 'does not match wildcard', 'wild', true],
     ['regex', 'matches regex', 'regex', false], ['notregex', 'does not match regex', 'regex', true],
     ['range', 'is between', 'range', false], ['notrange', 'is not between', 'range', true],
     ['cidr', 'is in CIDR range', 'cidr', false], ['notcidr', 'is not in CIDR range', 'cidr', true]
@@ -5858,6 +6295,7 @@ THE SOFTWARE.
     notexists: 'Rows where this field is empty or missing.',
     contains: 'Text anywhere in the value. Ignores case unless Match case is ticked.',
     starts: 'Text at the start of the value. Ignores case unless Match case is ticked.',
+    wild: 'The whole value, with * for any run of characters and ? for one character, as in Kibana exceptions. Ignores case unless Match case is ticked.',
     regex: 'JavaScript regex, found anywhere in the value (anchor with ^ and $). Ignores case unless Match case is ticked.',
     range: 'Numbers (1,000 is fine) or IPv4 addresses. Both ends count. Leave one end blank for no limit.',
     cidr: 'One range per line, IPv4 or IPv6, for example 10.0.0.0/8 or 2001:db8::/32. A bare IP means that one address.'
@@ -5883,7 +6321,7 @@ THE SOFTWARE.
     else if (op === 'range') { k = fl + (ex ? ' not in range' : ' in range'); v = f.min && f.max ? f.min + ' to ' + f.max : f.min ? '≥ ' + f.min : '≤ ' + f.max; }
     else if (op === 'cidr') { k = fl + (ex ? ' not in' : ' in'); v = f.values.join(', '); }
     else {
-      k = fl + ' ' + (ex ? { contains: 'does not contain', starts: 'does not start with', regex: 'does not match' }[op] : { contains: 'contains', starts: 'starts with', regex: 'matches' }[op]);
+      k = fl + ' ' + (ex ? { contains: 'does not contain', starts: 'does not start with', regex: 'does not match', wild: 'does not match' }[op] : { contains: 'contains', starts: 'starts with', regex: 'matches', wild: 'matches' }[op]);
       v = op === 'regex' ? '/' + f.value + '/' + (f.cs ? '' : 'i') : f.value + (f.cs ? ' (match case)' : '');
     }
     return { k: k, v: oneLine(v), title: title || k + ' ' + v };
@@ -5935,7 +6373,7 @@ THE SOFTWARE.
     // prefill
     var k0 = opSel.value, op0 = fopOf(k0)[2];
     if (op0 === 'is') { var v0 = f0.values || [f0.value || '']; if (k0 === 'oneof' || k0 === 'notoneof') vta.value = v0.join('\n'); else vin.value = v0[0] || ''; }
-    else if (op0 === 'contains' || op0 === 'starts' || op0 === 'regex') vin.value = f0.value || '';
+    else if (op0 === 'contains' || op0 === 'starts' || op0 === 'regex' || op0 === 'wild') vin.value = f0.value || '';
     else if (op0 === 'range') { rmin.value = f0.min || ''; rmax.value = f0.max || ''; }
     else if (op0 === 'cidr') vta.value = (f0.values || []).join('\n');
     csIn.checked = !!f0.cs;
@@ -5950,14 +6388,14 @@ THE SOFTWARE.
       if (key !== lastKey) { // carry the typed value over to the new editor
         var was = fopOf(lastKey)[2], cur = (lastKey === 'oneof' || lastKey === 'notoneof' || was === 'cidr') ? lineList(vta.value) : was === 'range' ? [rmin.value] : [vin.value];
         if (key === 'oneof' || key === 'notoneof' || op === 'cidr') { if (!vta.value.trim() || was !== 'is' && was !== 'cidr') vta.value = cur.filter(Boolean).join('\n'); }
-        else if (op === 'is' || op === 'contains' || op === 'starts' || op === 'regex') { if (cur[0]) vin.value = cur[0]; }
+        else if (op === 'is' || op === 'contains' || op === 'starts' || op === 'regex' || op === 'wild') { if (cur[0]) vin.value = cur[0]; }
         lastKey = key;
       }
-      vSingle.hidden = !(key === 'is' || key === 'isnot' || op === 'contains' || op === 'starts' || op === 'regex');
+      vSingle.hidden = !(key === 'is' || key === 'isnot' || op === 'contains' || op === 'starts' || op === 'regex' || op === 'wild');
       vMulti.hidden = !(key === 'oneof' || key === 'notoneof' || op === 'cidr');
       vRange.hidden = op !== 'range'; vNone.hidden = op !== 'exists';
-      optRow.hidden = !(op === 'contains' || op === 'starts' || op === 'regex');
-      vin.placeholder = op === 'regex' ? 'regex, for example ^svc-[a-z]+$' : op === 'is' ? 'value' : 'text';
+      optRow.hidden = !(op === 'contains' || op === 'starts' || op === 'regex' || op === 'wild');
+      vin.placeholder = op === 'regex' ? 'regex, for example ^svc-[a-z]+$' : op === 'wild' ? 'for example C:\\Program Files\\*\\agent.exe' : op === 'is' ? 'value' : 'text';
       vta.placeholder = op === 'cidr' ? '10.0.0.0/8\n192.168.0.0/16' : 'one value per line';
       hint.textContent = FOP_HINT[key] || FOP_HINT[op] || '';
       if (fin.value.trim() === '*') hint.textContent += ' Any field searches every field except the original text of JSON columns.';
@@ -5966,15 +6404,15 @@ THE SOFTWARE.
       var key = opSel.value, o = fopOf(key), op = o[2], fld = fin.value.trim(), f = { field: fld };
       if (!fld) return { error: 'Pick a field.' };
       if (fld !== '*' && !S.model.byName.has(fld)) return { error: 'There is no field called "' + fld + '" in this file.' };
-      if (fld === '*' && op !== 'contains' && op !== 'starts' && op !== 'regex') return { error: 'Any field (*) works with contains, starts with and matches regex.' };
+      if (fld === '*' && op !== 'contains' && op !== 'starts' && op !== 'regex' && op !== 'wild') return { error: 'Any field (*) works with contains, starts with, matches wildcard and matches regex.' };
       if (op === 'is') {
         var vs = key === 'is' || key === 'isnot' ? [vin.value] : lineList(vta.value);
         if (!vs.length || vs[0] === '') return { error: 'Enter a value.' };
         f.values = vs;
       } else if (op === 'exists') f.op = 'exists';
-      else if (op === 'contains' || op === 'starts' || op === 'regex') {
+      else if (op === 'contains' || op === 'starts' || op === 'regex' || op === 'wild') {
         f.op = op; f.value = vin.value;
-        if (!f.value) return { error: op === 'regex' ? 'Enter a regex.' : 'Enter the text to look for.' };
+        if (!f.value) return { error: op === 'regex' ? 'Enter a regex.' : op === 'wild' ? 'Enter a pattern.' : 'Enter the text to look for.' };
         if (op === 'regex') { try { new RegExp(f.value); } catch (e) { return { error: 'Invalid regex: ' + e.message }; } }
         if (csIn.checked) f.cs = true;
       } else if (op === 'range') {
@@ -6033,6 +6471,7 @@ THE SOFTWARE.
     if (!f.time) item(f.exclude ? 'Include results' : 'Exclude results', f.exclude ? 'keep the matching rows instead' : 'drop the matching rows instead', function () { f.exclude = !f.exclude; applyFilters(); });
     item(f.off ? 'Switch on' : 'Switch off for now', f.off ? '' : 'the chip stays, greyed out', function () { if (f.off) delete f.off; else f.off = true; applyFilters(); });
     item('Copy as query…', 'this filter only', function () { showFilterQueryMenu(anchor, [f]); });
+    if (!f.time && f.field !== '*') item('Build exception…', 'from this filter only', function () { var r = condsFromFilters([f]); openExceptionBuilder(r.conds, r.skipped); });
     item('Remove', '', function () { S.filters.splice(i, 1); applyFilters(); });
     menu.hidden = false;
     var r = anchor.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
@@ -6041,6 +6480,438 @@ THE SOFTWARE.
     menu.style.top = y + 'px';
     var first = menu.querySelector('.qf'); if (first) first.focus();
   }
+  // ---------- tuning (Phase 2): exception builder, noise finder, patterns from examples, when rows happen
+  function saveText(name, text, mime, desc, ext, btn) {
+    var blob = new Blob([text], { type: mime + ';charset=utf-8' });
+    function viaAnchor() {
+      var url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      flashButton(btn, 'Saved ✓');
+    }
+    if (window.showSaveFilePicker) {
+      var acc = {}; acc[mime] = [ext];
+      window.showSaveFilePicker({ id: 'cfe', suggestedName: name, types: [{ description: desc, accept: acc }] })
+        .then(function (h) { return h.createWritable().then(function (w) { return w.write(blob).then(function () { return w.close(); }); }); })
+        .then(function () { flashButton(btn, 'Saved ✓'); })
+        .catch(function (e) { if (e && e.name === 'AbortError') return; viaAnchor(); });
+    } else viaAnchor();
+  }
+  function pct(x) { return x > 0 && x < 0.01 ? '<1%' : Math.round(x * 100) + '%'; }
+  function btnSm(label, title, fn) { var b = el('button', 'btn small', label); b.type = 'button'; if (title) b.title = title; if (fn) b.addEventListener('click', fn); return b; }
+  function noteList(items, cls) { var ul = el('ul', 'tnotes' + (cls ? ' ' + cls : '')); items.forEach(function (t) { ul.appendChild(el('li', '', t)); }); return ul; }
+  function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'exception'; }
+
+  // Exception conditions use the filter shape. Turn current filters into conditions Kibana can hold.
+  function condsFromFilters(list) {
+    var conds = [], skipped = [];
+    list.forEach(function (f) {
+      if (f.off) return;
+      var p = chipParts(f), op = C.filterOp(f);
+      if (f.time) { skipped.push('Time window (exceptions have no time)'); return; }
+      if (f.field === '*') { skipped.push(p.k + ' ' + p.v + ' (an exception entry needs one field)'); return; }
+      if (op === 'is' || op === 'exists' || op === 'wild') conds.push(JSON.parse(JSON.stringify(f)));
+      else if (op === 'contains' || op === 'starts') conds.push({ field: f.field, op: 'wild', value: (op === 'contains' ? '*' : '') + f.value + '*', cs: true, exclude: !!f.exclude });
+      else skipped.push(p.k + ' ' + p.v + ' (Kibana exceptions have no ' + (op === 'regex' ? 'regex' : op === 'range' ? 'range' : 'CIDR') + ')');
+    });
+    return { conds: conds, skipped: skipped };
+  }
+  var XOPS = [['is', 'is'], ['isnot', 'is not'], ['oneof', 'is one of'], ['notoneof', 'is not one of'], ['exists', 'exists'], ['notexists', 'does not exist'], ['wild', 'matches'], ['notwild', 'does not match']];
+  function xopKey(c) {
+    var op = C.filterOp(c), ex = !!c.exclude;
+    if (op === 'is') return (c.values || []).length > 1 ? (ex ? 'notoneof' : 'oneof') : (ex ? 'isnot' : 'is');
+    if (op === 'exists') return ex ? 'notexists' : 'exists';
+    return ex ? 'notwild' : 'wild';
+  }
+  var EXQ_FLAVORS = [['kql', 'Kibana KQL'], ['eql', 'Elastic EQL'], ['esql', 'Elastic ES|QL'], ['lucene', 'Elastic Lucene'], ['splunk', 'Splunk SPL'], ['sentinel', 'Microsoft Sentinel KQL']];
+
+  function openExceptionBuilder(conds0, skipped) {
+    if (!S.model) return;
+    var conds = (conds0 || []).map(function (c) { var x = JSON.parse(JSON.stringify(c)); if (C.filterOp(x) === 'wild' && x.cs === undefined) x.cs = true; return x; });
+    if (!conds.length) conds.push({ field: S.field ? queryField(S.field) : '', values: [''] });
+    var wrap = el('div', 'rb xb'), fdl = el('datalist'); fdl.id = 'xbFields';
+    S.model.fields.forEach(function (f) { if (f.kind !== 'raw') { var o = el('option'); o.value = f.name; fdl.appendChild(o); } });
+    wrap.appendChild(fdl);
+    var nameRow = el('div', 'row'), nameIn = el('input', 'xbname'); nameIn.type = 'text'; nameIn.spellcheck = false; nameIn.setAttribute('aria-label', 'Exception name');
+    var c0 = conds[0], v0 = C.filterOp(c0) === 'wild' ? c0.value : c0.values && c0.values[0];
+    nameIn.value = ('Exclude ' + (c0.field || 'noise') + (v0 ? ' ' + clip(v0, 40) : '')).trim();
+    nameRow.appendChild(el('span', 'muted', 'Name')); nameRow.appendChild(nameIn);
+    wrap.appendChild(nameRow);
+    if (skipped && skipped.length) { var sk = el('div', 'xbskip'); sk.appendChild(el('div', 'lbl', 'Left out from your filters')); sk.appendChild(noteList(skipped)); wrap.appendChild(sk); }
+    var rowsEl = el('div', 'xbrows'), addB = btnSm('+ Add condition', 'Add another condition (AND)');
+    wrap.appendChild(el('div', 'lbl', 'Conditions: an alert is suppressed when all of them match')); wrap.appendChild(rowsEl); wrap.appendChild(el('div', 'row')).appendChild(addB);
+    var impact = el('div', 'xbimpact'), cases = el('div', 'xbcase');
+    wrap.appendChild(el('div', 'lbl', 'What it would suppress in this file')); wrap.appendChild(impact); wrap.appendChild(cases);
+    var tabs = el('div', 'toggle xbtabs'), out = el('div', 'xbout');
+    [['form', 'Kibana form'], ['ndjson', 'Import file'], ['api', 'API body'], ['query', 'Rule query'], ['list', 'Value list']].forEach(function (t) {
+      var b = el('button', '', t[1]); b.type = 'button'; b.dataset.t = t[0]; tabs.appendChild(b);
+    });
+    var tab = load('xbtab') || 'form';
+    wrap.appendChild(el('div', 'lbl', 'Output')); wrap.appendChild(tabs); wrap.appendChild(out);
+    var foot = el('div', 'row');
+    var showB = btnSm('Show the rows it suppresses', 'Replace your filters with these conditions (Ctrl+Z brings yours back)');
+    foot.appendChild(showB); foot.appendChild(btnSm('Close', '', closeModal));
+    wrap.appendChild(foot);
+
+    function valueBox(c, key, i) {
+      if (key === 'exists' || key === 'notexists') return el('span', 'muted xbnone', 'No value needed');
+      if (key === 'oneof' || key === 'notoneof') {
+        var ta = el('textarea', 'mono'); ta.rows = 3; ta.spellcheck = false; ta.placeholder = 'one value per line'; ta.value = (c.values || []).join('\n');
+        ta.setAttribute('aria-label', 'Values of condition ' + (i + 1));
+        ta.addEventListener('input', function () { c.values = lineList(ta.value); if (!c.values.length) c.values = ['']; refresh(); });
+        return ta;
+      }
+      var inp = el('input', 'mono'); inp.type = 'text'; inp.spellcheck = false; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Value of condition ' + (i + 1));
+      if (key === 'wild' || key === 'notwild') { inp.value = c.value || ''; inp.placeholder = 'C:\\Program Files\\*\\agent.exe'; inp.addEventListener('input', function () { c.value = inp.value; refresh(); }); return inp; }
+      inp.value = (c.values || [''])[0]; inp.placeholder = 'value';
+      var dl = el('datalist'); dl.id = 'xbv' + i; inp.setAttribute('list', dl.id);
+      topValues(c.field, 200).forEach(function (v) { if (v.length <= 200) { var o = el('option'); o.value = v; dl.appendChild(o); } });
+      inp.addEventListener('input', function () { c.values = [inp.value]; refresh(); });
+      var sp = el('span', 'xbval'); sp.appendChild(inp); sp.appendChild(dl); return sp;
+    }
+    function drawRows() {
+      rowsEl.textContent = '';
+      conds.forEach(function (c, i) {
+        var r = el('div', 'xbrow'), fin = el('input', 'mono'); fin.type = 'text'; fin.spellcheck = false; fin.setAttribute('list', 'xbFields'); fin.value = c.field || ''; fin.placeholder = 'field';
+        fin.setAttribute('aria-label', 'Field of condition ' + (i + 1));
+        fin.addEventListener('change', function () { c.field = fin.value.trim(); drawRows(); refresh(); });
+        var sel = el('select'); sel.setAttribute('aria-label', 'Operator of condition ' + (i + 1));
+        XOPS.forEach(function (o) { var op = el('option', '', o[1]); op.value = o[0]; sel.appendChild(op); });
+        var key = xopKey(c); sel.value = key;
+        sel.addEventListener('change', function () {
+          var k = sel.value, ex = k === 'isnot' || /^not/.test(k), was = C.filterOp(c), first = was === 'wild' ? c.value : (c.values || [''])[0];
+          var n = { field: c.field, exclude: ex };
+          if (k === 'exists' || k === 'notexists') n.op = 'exists';
+          else if (k === 'wild' || k === 'notwild') { n.op = 'wild'; n.value = first || ''; n.cs = true; }
+          else if (k === 'oneof' || k === 'notoneof') { n.values = was === 'is' ? (c.values || ['']).slice() : [first || '']; if (n.values.length < 2) n.values.push(''); }
+          else n.values = [first || ''];
+          conds[i] = n; drawRows(); refresh();
+        });
+        var rm = el('button', 'rm', '×'); rm.type = 'button'; rm.title = 'Remove this condition'; rm.setAttribute('aria-label', 'Remove condition ' + (i + 1));
+        rm.addEventListener('click', function () { conds.splice(i, 1); if (!conds.length) conds.push({ field: '', values: [''] }); drawRows(); refresh(); });
+        if (i) rowsEl.appendChild(el('div', 'xband', 'AND'));
+        r.appendChild(fin); r.appendChild(sel); r.appendChild(valueBox(c, key, i)); r.appendChild(rm);
+        rowsEl.appendChild(r);
+      });
+    }
+    function usable() {
+      return conds.filter(function (c) {
+        if (!c.field || !S.model.byName.has(c.field)) return false;
+        var op = C.filterOp(c);
+        if (op === 'is') return (c.values || []).some(function (v) { return v !== ''; });
+        return op === 'exists' || (op === 'wild' && !!c.value);
+      }).map(function (c) { var x = JSON.parse(JSON.stringify(c)); if (x.values) x.values = x.values.filter(function (v) { return v !== ''; }); return x; });
+    }
+    function drawImpact(live) {
+      impact.textContent = '';
+      var bad = conds.filter(function (c) { return c.field && !S.model.byName.has(c.field); });
+      if (bad.length) impact.appendChild(el('div', 'warn', 'No field called ' + bad.map(function (c) { return '"' + c.field + '"'; }).join(', ') + ' in this file.'));
+      if (!live.length) { impact.appendChild(el('div', 'muted', 'Fill in a condition to see what the exception would suppress.')); return; }
+      var r = C.exceptionImpact(S.model, live, { mask: S.mask });
+      var h = el('div', 'xbnum');
+      h.appendChild(el('b', '', 'Suppresses ' + plural(r.count, 'row') + ' of ' + fmt(r.total) + ' (' + pct(r.share) + ')'));
+      h.appendChild(document.createTextNode(' · keeps ' + fmt(r.total - r.count)));
+      if (r.view) h.appendChild(document.createTextNode(' · ' + fmt(r.view.count) + ' of the ' + fmt(r.view.total) + ' filtered rows'));
+      impact.appendChild(h);
+      var bar = el('div', 'xbbar'), fill = el('span'); fill.style.width = Math.min(100, r.share * 100).toFixed(1) + '%'; bar.appendChild(fill); impact.appendChild(bar);
+      var roles = el('div', 'xbroles');
+      [['rule', 'Rules'], ['host', 'Hosts'], ['user', 'Users']].forEach(function (x) {
+        var d = r.roles[x[0]]; if (!d || !r.count) return;
+        var c = el('div', 'xbrole'); c.appendChild(el('div', 'lbl', x[1] + ': ' + fmt(d.distinct) + ' of ' + fmt(d.of)));
+        c.title = 'From the field ' + d.field;
+        d.top.forEach(function (t) { var line = el('div', 'xbtop'); line.appendChild(el('span', 'v', clip(t[0], 48))); line.appendChild(el('span', 'n', fmt(t[1]))); line.title = t[0]; c.appendChild(line); });
+        if (d.distinct > d.top.length) c.appendChild(el('div', 'muted', '+ ' + fmt(d.distinct - d.top.length) + ' more'));
+        roles.appendChild(c);
+      });
+      if (roles.childNodes.length) impact.appendChild(roles);
+      if (r.warnings.length) impact.appendChild(noteList(r.warnings, 'warns'));
+    }
+    function drawCases(live) {
+      cases.textContent = '';
+      var found = [];
+      live.forEach(function (c) {
+        if (c.exclude) return;
+        var op = C.filterOp(c);
+        if (op === 'is') C.caseVariants(S.model, c.field, c.values).forEach(function (v) { found.push({ c: c, v: v }); });
+        else if (op === 'wild' && c.cs !== false) C.wildCaseGap(S.model, c.field, c.value).slice(0, 8).forEach(function (v) { found.push({ c: c, v: v, wild: true }); });
+      });
+      if (!found.length) { cases.appendChild(el('div', 'muted', 'Kibana exceptions are case-sensitive on keyword fields. This file has no other case variants of these values.')); return; }
+      cases.appendChild(el('div', 'warn', 'Kibana exceptions are case-sensitive on keyword fields, and this file also has these, which the exception would not catch:'));
+      var list = el('div', 'xbcv');
+      found.forEach(function (x) { list.appendChild(el('div', 'mono', x.c.field + ' = ' + clip(x.v.value, 80) + '  (' + plural(x.v.count, 'time') + ')')); });
+      cases.appendChild(list);
+      var isOnes = found.filter(function (x) { return !x.wild; }), r2 = el('div', 'row');
+      if (isOnes.length) {
+        r2.appendChild(btnSm('Add ' + (isOnes.length === 1 ? 'it' : 'all ' + isOnes.length), 'Add them to the "is" / "is one of" conditions', function () {
+          isOnes.forEach(function (x) {
+            var target = conds.filter(function (c) { return c.field === x.c.field && C.filterOp(c) === 'is' && !c.exclude; })[0];
+            if (target && target.values.indexOf(x.v.value) === -1) target.values = target.values.filter(Boolean).concat([x.v.value]);
+          });
+          drawRows(); refresh();
+        }));
+      }
+      r2.appendChild(el('span', 'muted', 'Or use a .caseless version of the field if your mapping has one.'));
+      cases.appendChild(r2);
+    }
+    var outText = '', outName = '', outMime = '', outExt = '';
+    function listIdRow() {
+      var lid = el('input', 'mono'); lid.type = 'text'; lid.value = load('xblist') || 'field-explorer-exceptions'; lid.setAttribute('aria-label', 'Exception list ID');
+      lid.title = 'list_id of the shared exception list';
+      var lr = el('div', 'row'); lr.appendChild(el('span', 'muted', 'List ID')); lr.appendChild(lid); out.appendChild(lr);
+      lid.addEventListener('change', function () { store('xblist', slug(lid.value)); refresh(); });
+      return slug(lid.value);
+    }
+    var stamp = Date.now().toString(36);
+    function drawOut(live) {
+      out.textContent = '';
+      Array.prototype.forEach.call(tabs.children, function (b) { b.classList.toggle('on', b.dataset.t === tab); });
+      var ex = C.exceptionEntries(live), notes = ex.warnings.slice(), bar = el('div', 'row'), showPre = true;
+      var hitN = live.length ? C.maskCount(C.buildMask(S.model, live)) : 0;
+      var opts = { name: nameIn.value.trim() || 'Exception', itemId: slug(nameIn.value) + '-' + stamp, comment: 'Built in Field Explorer from ' + (S.fileName || 'a file') + ': matched ' + hitN + ' of ' + S.model.rowCount + ' rows.' };
+      outText = ''; outName = ''; outMime = ''; outExt = '';
+      if (tab === 'form') {
+        if (ex.entries.length) {
+          var tbl = el('table', 'fa-tbl xbform'), hr = el('tr');
+          ['Field', 'Operator', 'Value'].forEach(function (h) { hr.appendChild(el('th', '', h)); }); tbl.appendChild(hr);
+          C.exceptionRows(ex.entries).forEach(function (r, i) {
+            var tr = el('tr'); tr.appendChild(el('td', 'mono', (i ? 'AND ' : '') + r.field)); tr.appendChild(el('td', '', r.op));
+            var vtd = el('td', 'mono'); r.values.forEach(function (v) { vtd.appendChild(el('div', '', v)); }); tr.appendChild(vtd); tbl.appendChild(tr);
+          });
+          out.appendChild(tbl); showPre = false;
+        }
+        outText = C.exceptionText(ex.entries);
+        notes.unshift('In Kibana: open the rule, Rule exceptions > Add rule exception, and add one condition per line above.');
+      } else if (tab === 'ndjson') {
+        var lid = listIdRow();
+        if (ex.entries.length) { outText = C.exceptionNdjson(ex.entries, Object.assign({ listId: lid, listName: lid }, opts)); outName = slug(opts.name) + '.ndjson'; outMime = 'application/x-ndjson'; outExt = '.ndjson'; }
+        notes.unshift('Import it in Kibana under Rules > Shared exception lists > Import exception list, then link the list to the rule. Or POST it to /api/exception_lists/_import.');
+      } else if (tab === 'api') {
+        var lid2 = listIdRow();
+        if (ex.entries.length) outText = JSON.stringify(C.exceptionItem(ex.entries, Object.assign({ listId: lid2 }, opts)), null, 2);
+        notes.unshift('POST /api/exception_lists/items (with the header kbn-xsrf: true) adds this item to an existing shared list. For the rule\'s own exceptions, POST {"items": [...]} to /api/detection_engine/rules/<rule id>/exceptions.');
+      } else if (tab === 'query') {
+        var fs = el('select'); fs.setAttribute('aria-label', 'Query language');
+        EXQ_FLAVORS.forEach(function (x) { var o = el('option', '', x[1]); o.value = x[0]; fs.appendChild(o); });
+        fs.value = load('xbflavor') || 'kql';
+        fs.addEventListener('change', function () { store('xbflavor', fs.value); refresh(); });
+        var fr = el('div', 'row'); fr.appendChild(el('span', 'muted', 'Language')); fr.appendChild(fs); out.appendChild(fr);
+        var q = C.exclusionClause(live, fs.value, fqOpts());
+        outText = q.text; notes = q.warnings.slice();
+        notes.unshift(fs.value === 'esql' ? 'Add this line at the end of the rule\'s ES|QL query. COALESCE keeps rows where a field is missing.' : fs.value === 'splunk' ? 'Add this to the search, before the first pipe.' : fs.value === 'sentinel' ? 'Add this line to the rule query.' : 'Append this to the rule query. It drops the matching events before the rule fires; no exception list needed.');
+      } else if (tab === 'list') {
+        var multi = live.filter(function (c) { return C.filterOp(c) === 'is' && !c.exclude && c.values.length > 1; })[0] || live.filter(function (c) { return C.filterOp(c) === 'is'; })[0];
+        if (multi) {
+          outText = multi.values.join('\n') + '\n'; outName = slug(multi.field) + '_values.txt'; outMime = 'text/plain'; outExt = '.txt';
+          notes = ['The values of ' + multi.field + ', one per line. Upload the file in Kibana under Rules > Manage value lists, then use the operator "is in list" in the exception. Handy when the list is long or changes often.'];
+        } else notes = ['A value list needs an "is" or "is one of" condition.'];
+      }
+      if (showPre) { var pre = el('pre', 'xbpre'); pre.textContent = outText || (live.length ? '(nothing to show)' : '(fill in a condition)'); out.appendChild(pre); }
+      var cb = btnSm('Copy', '', function () { if (!outText) return; copyText(outText).then(function (ok) { flashButton(cb, ok ? 'Copied ✓' : 'Copy failed'); }); });
+      cb.disabled = !outText; bar.appendChild(cb);
+      if (outName) bar.appendChild(btnSm('Download', 'Save as ' + outName, function () { saveText(outName, outText, outMime, outExt === '.txt' ? 'Text file' : 'NDJSON file', outExt, this); }));
+      out.appendChild(bar);
+      if (notes.length) out.appendChild(noteList(notes));
+    }
+    var tmr;
+    function refreshNow() { var live = usable(); drawImpact(live); drawCases(live); drawOut(live); showB.disabled = !live.length; }
+    function refresh() { clearTimeout(tmr); tmr = setTimeout(refreshNow, 120); }
+    addB.addEventListener('click', function () { conds.push({ field: '', values: [''] }); drawRows(); refresh(); var rows = rowsEl.querySelectorAll('.xbrow'); var last = rows[rows.length - 1]; if (last) last.querySelector('input').focus(); });
+    tabs.addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; tab = b.dataset.t; store('xbtab', tab); refresh(); });
+    nameIn.addEventListener('input', refresh);
+    showB.addEventListener('click', function () { var live = usable(); if (!live.length) return; S.filters = live; S.checked = new Set(); closeModal(); applyFilters(); toast('Showing the rows this exception suppresses. Ctrl+Z brings your filters back.'); });
+    drawRows(); refreshNow();
+    openModal('Build exception', wrap);
+  }
+
+  // Noise finder: per field, the value that covers most of the rows in view.
+  function openNoiseFinder() {
+    if (!S.model) return;
+    var r = C.noiseRank(S.model, S.mask), wrap = el('div', 'fa nf');
+    wrap.appendChild(el('div', 'muted', 'Fields ranked by how many of the ' + plural(r.total, (S.mask ? 'filtered ' : '') + 'row') + ' their most common value covers. A high share on few hosts is an exclusion candidate. Filter to one rule first for the clearest picture.' + (r.hostField ? '' : ' No host field was found, so there is no Hosts column.')));
+    var constant = r.items.filter(function (x) { return x.constant; }), ranked = r.items.filter(function (x) { return !x.constant; });
+    if (!ranked.length) wrap.appendChild(el('div', 'muted', 'No field varies across these rows.'));
+    else {
+      var tbl = el('table', 'fa-tbl'), hr = el('tr'), heads = ['Field', 'Most common value', 'Share', 'Rows', 'Distinct'];
+      if (r.hostField) heads.push('Hosts'); heads.push('');
+      heads.forEach(function (h, i) { hr.appendChild(el('th', i >= 3 && i <= 5 && h ? 'num' : '', h)); });
+      if (r.hostField) hr.children[5].title = 'Hosts (' + r.hostField + ') where the most common value appears';
+      tbl.appendChild(hr);
+      ranked.slice(0, 60).forEach(function (x) {
+        var tr = el('tr'), fb = el('button', 'linkbtn mono', x.field); fb.type = 'button'; fb.title = 'Open ' + x.field + ' in Dedup';
+        fb.addEventListener('click', function () { var f = S.model.byName.get(x.field); closeModal(); if (f) { selectField(f); setMode('dedup'); } });
+        var td0 = el('td'); td0.appendChild(fb); tr.appendChild(td0);
+        var tv = el('td', 'v', clip(x.top, 70)); tv.title = x.top; tr.appendChild(tv);
+        var ts = el('td', 'share'), bar = el('span', 'nfbar'), fill = el('span'); fill.style.width = (x.share * 100).toFixed(1) + '%'; bar.appendChild(fill); ts.appendChild(bar); ts.appendChild(el('span', 'nfpct', pct(x.share))); tr.appendChild(ts);
+        tr.appendChild(el('td', 'num', fmt(x.rows)));
+        tr.appendChild(el('td', 'num', fmt(x.distinct)));
+        if (r.hostField) tr.appendChild(el('td', 'num', x.hosts === undefined ? '' : fmt(x.hosts)));
+        var acts = el('td', 'acts');
+        acts.appendChild(btnSm('Filter', 'Keep rows where ' + x.field + ' is this value', function () { if (pushFilter({ field: x.field, values: [x.top], exclude: false })) closeModal(); }));
+        acts.appendChild(btnSm('Exclude', 'Drop rows where ' + x.field + ' is this value', function () { if (pushFilter({ field: x.field, values: [x.top], exclude: true })) closeModal(); }));
+        acts.appendChild(btnSm('Exception…', 'Build an exception for this value', function () { openExceptionBuilder([{ field: x.field, values: [x.top] }]); }));
+        tr.appendChild(acts);
+        tbl.appendChild(tr);
+      });
+      wrap.appendChild(tbl);
+    }
+    if (constant.length) wrap.appendChild(el('div', 'muted', 'Same value in every row: ' + constant.map(function (x) { return x.field + ' = ' + clip(x.top, 40); }).join(' · ')));
+    openModal('Noise finder', wrap);
+  }
+
+  // Patterns (wildcard or regex) from example values, with what else each one catches.
+  var PW_FLAVORS = [['kibana', 'Kibana exception (matches)'], ['kql', 'Kibana KQL'], ['eql', 'Elastic EQL'], ['esql', 'Elastic ES|QL'], ['lucene', 'Elastic Lucene'], ['splunk', 'Splunk SPL']];
+  var PR_FLAVORS = [['js', 'Regex (JavaScript / PCRE)'], ['lucene', 'Elastic Lucene'], ['esql', 'Elastic ES|QL'], ['eql', 'Elastic EQL'], ['splunk', 'Splunk SPL'], ['sentinel', 'Microsoft Sentinel KQL']];
+  function patternTest(kind, p, cs) {
+    if (!p) return null;
+    if (kind === 'wild') return C.filterTest({ op: 'wild', value: p, cs: cs });
+    try { var re = new RegExp(p, cs ? '' : 'i'); return function (v) { return re.test(v); }; } catch (e) { return null; }
+  }
+  function openPatternBuilder(field, values) {
+    if (!S.model || !field || !values.length) return;
+    values = values.slice(0, 50);
+    var kind = load('pbkind') || 'wild', wrap = el('div', 'rb pb');
+    var head = el('div', 'muted'); head.appendChild(document.createTextNode('Field ')); head.appendChild(el('b', 'mono', field)); head.appendChild(document.createTextNode(' · ' + plural(values.length, 'example') + ': '));
+    head.appendChild(el('span', 'mono', values.slice(0, 6).map(function (v) { return clip(v, 50); }).join('  ·  ') + (values.length > 6 ? '  ·  …' : '')));
+    wrap.appendChild(head);
+    var kt = el('div', 'toggle'); [['wild', 'Wildcard'], ['regex', 'Regex']].forEach(function (k) { var b = el('button', '', k[1]); b.type = 'button'; b.dataset.k = k[0]; kt.appendChild(b); });
+    wrap.appendChild(kt);
+    var cands = el('div', 'pbc'), edit = el('div', 'out'), pin = el('input'); pin.type = 'text'; pin.spellcheck = false; pin.setAttribute('aria-label', 'Pattern');
+    var csL = el('label', 'chk'), csIn = el('input'); csIn.type = 'checkbox'; csL.appendChild(csIn); csL.appendChild(document.createTextNode('Match case'));
+    edit.appendChild(pin); edit.appendChild(csL);
+    var check = el('div', 'test pbcheck'), outRow = el('div', 'out'), fsel = el('select'), oin = el('input'); oin.type = 'text'; oin.readOnly = true; fsel.setAttribute('aria-label', 'Output language'); oin.setAttribute('aria-label', 'Pattern as a search');
+    var copyB = btnSm('Copy'); outRow.appendChild(fsel); outRow.appendChild(oin); outRow.appendChild(copyB);
+    var notes = el('ul', 'rbnotelist'), foot = el('div', 'row');
+    var addF = btnSm('Add as filter', 'Filter the rows to values this pattern matches'), exB = btnSm('Use in exception…', 'Open the exception builder with this pattern');
+    foot.appendChild(addF); foot.appendChild(exB); foot.appendChild(btnSm('Close', '', closeModal));
+    wrap.appendChild(el('div', 'lbl', 'Candidates: click one to use it, then edit it below')); wrap.appendChild(cands);
+    wrap.appendChild(el('div', 'lbl', 'Pattern')); wrap.appendChild(edit); wrap.appendChild(check);
+    wrap.appendChild(el('div', 'lbl', 'As a search')); wrap.appendChild(outRow); wrap.appendChild(notes); wrap.appendChild(foot);
+    function filt() { return { field: field, op: kind === 'wild' ? 'wild' : 'regex', value: pin.value, cs: csIn.checked || undefined, exclude: false }; }
+    function drawCands() {
+      Array.prototype.forEach.call(kt.children, function (b) { b.classList.toggle('on', b.dataset.k === kind); });
+      cands.textContent = '';
+      var list = kind === 'wild' ? C.wildcardCandidates(values) : C.regexCandidates(values);
+      if (!list.length) cands.appendChild(el('div', 'muted', 'No candidate: the examples share nothing. Write a pattern below.'));
+      list.forEach(function (c, i) {
+        var tf = patternTest(kind, c.pattern, csIn.checked), pc = tf ? C.patternCheck(S.model, field, tf, values) : null;
+        var b = el('button', 'pbcand'); b.type = 'button';
+        b.appendChild(el('span', 'mono p', c.pattern));
+        b.appendChild(el('span', 'muted', c.why + (pc ? ' · ' + plural(pc.count, 'row') + ' · catches ' + pc.caught + ' of ' + values.length + (pc.otherCount ? ' · ' + plural(pc.otherCount, 'other value') : ' · nothing else') : '')));
+        b.addEventListener('click', function () { pin.value = c.pattern; Array.prototype.forEach.call(cands.children, function (x) { x.classList.remove('on'); }); b.classList.add('on'); update(); });
+        cands.appendChild(b);
+        if (i === 0 && !pin.value) { pin.value = c.pattern; b.classList.add('on'); }
+        else if (pin.value === c.pattern) b.classList.add('on');
+      });
+    }
+    function fillFlavors() {
+      fsel.textContent = '';
+      (kind === 'wild' ? PW_FLAVORS : PR_FLAVORS).forEach(function (x) { var o = el('option', '', x[1]); o.value = x[0]; fsel.appendChild(o); });
+      var want = load(kind === 'wild' ? 'pbwflavor' : 'pbrflavor'); if (want && fsel.querySelector('option[value="' + want + '"]')) fsel.value = want;
+    }
+    function update() {
+      check.textContent = ''; notes.textContent = '';
+      var tf = patternTest(kind, pin.value, csIn.checked);
+      pin.classList.toggle('bad', !!pin.value && !tf);
+      addF.disabled = !tf; exB.disabled = !tf || kind !== 'wild';
+      exB.title = kind === 'wild' ? 'Open the exception builder with this pattern' : 'Kibana exceptions have no regex: switch to Wildcard';
+      if (!tf) { check.appendChild(el('div', 'muted', pin.value ? 'Not a valid regex.' : 'Pick a candidate or type a pattern.')); oin.value = ''; return; }
+      var pc = C.patternCheck(S.model, field, tf, values);
+      var line = el('div'); line.appendChild(el('b', '', 'Matches ' + plural(pc.count, 'row') + ' in ' + field)); line.appendChild(document.createTextNode(' · catches ' + pc.caught + ' of ' + values.length + ' examples')); check.appendChild(line);
+      if (pc.missed.length) check.appendChild(el('div', 'warn', 'Misses: ' + pc.missed.slice(0, 5).map(function (v) { return clip(v, 60); }).join(' · ')));
+      if (pc.otherCount) {
+        check.appendChild(el('div', 'lbl', 'Also matches ' + plural(pc.otherCount, 'other value') + '. Check that none of them should keep alerting'));
+        var t = el('table'); pc.others.slice(0, 8).forEach(function (o) { var tr = el('tr'); tr.appendChild(el('td', '', clip(o[0], 90))); tr.appendChild(el('td', 'num', fmt(o[1]))); t.appendChild(tr); });
+        check.appendChild(t);
+        if (pc.otherCount > 8) check.appendChild(el('div', 'muted', '+ ' + fmt(pc.otherCount - 8) + ' more'));
+      } else check.appendChild(el('div', 'muted', 'Nothing else in this field matches.'));
+      var fl = fsel.value, text = '', warn = [];
+      if (kind === 'wild') {
+        if (fl === 'kibana') {
+          text = field + ' matches ' + pin.value;
+          warn.push('In the exception form pick the operator "matches". * is any run of characters, ? is one character.');
+          if (!csIn.checked) warn.push('Kibana wildcards are case-sensitive on keyword fields: write the case as it appears in the data.');
+        } else { var q = C.filtersToQuery([filt()], fl, fqOpts()); text = q.text; warn = q.warnings; }
+      } else if (fl === 'js') text = pin.value;
+      else {
+        var q2 = C.filtersToQuery([filt()], fl, fqOpts()); text = q2.text; warn = q2.warnings.slice();
+        if (fl === 'lucene' || fl === 'esql' || fl === 'eql') { var tr2 = C.toElasticRegex(pin.value, { caseFold: !csIn.checked && fl !== 'eql' }); if (tr2.notes) warn = warn.concat(tr2.notes); }
+      }
+      oin.value = text;
+      warn.forEach(function (w) { notes.appendChild(el('li', '', w)); });
+    }
+    kt.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b || b.dataset.k === kind) return; kind = b.dataset.k; store('pbkind', kind); csIn.checked = kind === 'wild'; pin.value = ''; fillFlavors(); drawCands(); update(); });
+    pin.addEventListener('input', function () { Array.prototype.forEach.call(cands.children, function (x) { x.classList.remove('on'); }); update(); });
+    csIn.addEventListener('change', function () { drawCands(); update(); });
+    fsel.addEventListener('change', function () { store(kind === 'wild' ? 'pbwflavor' : 'pbrflavor', fsel.value); update(); });
+    copyB.addEventListener('click', function () { if (oin.value) copyText(oin.value).then(function (ok) { flashButton(copyB, ok ? 'Copied ✓' : 'Copy failed'); }); });
+    addF.addEventListener('click', function () { if (patternTest(kind, pin.value, csIn.checked) && pushFilter(filt())) { closeModal(); toast('Filter added'); } });
+    exB.addEventListener('click', function () { if (kind === 'wild' && patternTest(kind, pin.value, true)) openExceptionBuilder([{ field: field, op: 'wild', value: pin.value, cs: true }]); });
+    csIn.checked = kind === 'wild';
+    fillFlavors(); drawCands(); update();
+    openModal('Pattern from examples', wrap);
+  }
+
+  // When rows happen: weekday x hour, the busiest hours and the usual gap (scheduled jobs show up here).
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  function hh(h) { return (h < 10 ? '0' : '') + h + ':00'; }
+  function openWhen() {
+    if (!S.model) return;
+    if (!hasTime()) { toast('This file has no time field. Pick one under Time in the header.', true); return; }
+    var b = C.timeBuckets(S.model, S.mask), wrap = el('div', 'fa wh'), tz = C.tzLabel();
+    if (!b.total) { wrap.appendChild(el('div', 'muted', 'None of these rows has a readable time.')); openModal('When it happens', wrap); return; }
+    var facts = [];
+    facts.push(plural(b.total, 'row') + (S.mask ? ' (filtered)' : '') + ' with a time, shown in ' + tz + (b.missing ? '; ' + fmt(b.missing) + ' without one' : '') + '.');
+    if (b.peak) facts.push(pct(b.peak.share) + ' of them fall between ' + hh(b.peak.start) + ' and ' + hh((b.peak.start + b.peak.len) % 24) + (b.peak.share >= 0.5 && b.peak.len <= 2 && b.total >= 10 ? ': a narrow window, typical of a scheduled job.' : '.'));
+    var we = b.days[5] + b.days[6];
+    if (b.total >= 10 && we === 0) facts.push('None on Saturday or Sunday.');
+    else if (b.total >= 10 && we / b.total >= 0.9) facts.push('Almost all on the weekend.');
+    if (b.gap && b.gaps >= 4) facts.push('Most common gap between rows: ' + C.durLabel(b.gap.seconds) + ' (' + pct(b.gap.share) + ' of gaps)' + (b.gap.share >= 0.4 && b.gaps >= 5 ? ': it looks like it runs on a timer.' : '.'));
+    wrap.appendChild(noteList(facts, 'facts'));
+    var max = 0; b.grid.forEach(function (r) { r.forEach(function (c) { if (c > max) max = c; }); });
+    var tbl = el('table', 'whgrid'), hr = el('tr'); hr.appendChild(el('th', '', ''));
+    for (var h = 0; h < 24; h++) hr.appendChild(el('th', 'h', (h < 10 ? '0' : '') + h));
+    hr.appendChild(el('th', 'num', 'Total')); tbl.appendChild(hr);
+    b.grid.forEach(function (row, d) {
+      var tr = el('tr'); tr.appendChild(el('th', 'd', DAYS[d]));
+      row.forEach(function (c, h2) {
+        var td = el('td', c ? 'c' : 'c z', c ? (c > 9999 ? Math.round(c / 1000) + 'k' : String(c)) : '');
+        if (c) td.style.setProperty('--a', (14 + 76 * c / max).toFixed(0) + '%');
+        if (c / max > 0.55) td.classList.add('hi');
+        td.title = DAYS[d] + ' ' + hh(h2) + ' to ' + hh(h2).replace(':00', ':59') + ' ' + tz + ': ' + plural(c, 'row');
+        tr.appendChild(td);
+      });
+      tr.appendChild(el('td', 'num', fmt(b.days[d]))); tbl.appendChild(tr);
+    });
+    var tr2 = el('tr', 'tot'); tr2.appendChild(el('th', 'd', 'All'));
+    b.hours.forEach(function (c) { tr2.appendChild(el('td', 'num', c ? fmt(c) : '')); });
+    tr2.appendChild(el('td', 'num', fmt(b.total))); tbl.appendChild(tr2);
+    var sc = el('div', 'whscroll'); sc.appendChild(tbl); wrap.appendChild(sc);
+    wrap.appendChild(el('div', 'muted', 'Hover a cell for its count. Change Zone in the header to read it in another time zone.'));
+    openModal('When it happens', wrap);
+  }
+
+  // Tune menu in the filter bar, and the selection-bar shortcuts
+  function showTuneMenu(anchor) {
+    var m = $('tuneMenu'); if (!m.hidden) { m.hidden = true; return; }
+    var ex = $('tmException'), wh = $('tmWhen'), pt = $('tmPattern');
+    ex.disabled = !S.filters.some(function (f) { return !f.off && !f.time && f.field !== '*'; });
+    ex.title = ex.disabled ? 'Add a filter first, or start from scratch' : '';
+    wh.disabled = !hasTime(); wh.title = wh.disabled ? 'Pick a time field under Time in the header' : '';
+    pt.disabled = !S.checked.size || !S.field || S.mode === 'pivot' || S.mode === 'grid';
+    pt.title = pt.disabled ? 'Tick values in All values or Dedup first' : '';
+    placeMenu(m, anchor, true); var b = m.querySelector('.qf:not(:disabled)'); if (b) b.focus();
+  }
+  $('btnTune').addEventListener('click', function (e) { e.stopPropagation(); showTuneMenu(this); });
+  $('tuneMenu').addEventListener('click', function (e) { if (e.target.closest('.qf')) $('tuneMenu').hidden = true; e.stopPropagation(); });
+  document.addEventListener('click', function () { $('tuneMenu').hidden = true; });
+  $('tmException').addEventListener('click', function () { var r = condsFromFilters(S.filters); openExceptionBuilder(r.conds, r.skipped); });
+  $('tmBlank').addEventListener('click', function () { openExceptionBuilder([]); });
+  $('tmNoise').addEventListener('click', openNoiseFinder);
+  $('tmWhen').addEventListener('click', openWhen);
+  $('tmPattern').addEventListener('click', function () { openPatternBuilder(queryField(S.field), expandValues(Array.from(S.checked))); });
+  $('selException').addEventListener('click', function () { openExceptionBuilder([{ field: queryField(S.field), values: expandValues(Array.from(S.checked)) }]); });
+  $('selPattern').addEventListener('click', function () { openPatternBuilder(queryField(S.field), expandValues(Array.from(S.checked))); });
+
   function filterUndo(redo) {
     var from = redo ? S.fRedo : S.fUndo, to = redo ? S.fUndo : S.fRedo;
     if (!from.length) { toast(redo ? 'Nothing to redo' : 'No filter change to undo'); return; }
@@ -6359,7 +7230,7 @@ THE SOFTWARE.
   // ---------- modal
   function openModal(title, content, opts) {
     hideQueryMenu(); hideTimeMenu(); hideHideMenu(); hidePivotPicker(); hideDecodeMenu(); hideGridViewMenu(); hideFilterQueryMenu();
-    $('moreMenu').hidden = true; $('exMenu').hidden = true;
+    $('moreMenu').hidden = true; $('exMenu').hidden = true; $('tuneMenu').hidden = true;
     document.querySelector('#modal .mbox').classList.toggle('narrow', !!(opts && opts.narrow));
     $('mTitle').textContent = title;
     var b = $('mBody'); b.textContent = ''; b.appendChild(content);
@@ -6433,7 +7304,7 @@ THE SOFTWARE.
 
   // ---------- global keys
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (!$('fqMenu').hidden) { hideFilterQueryMenu(); return; } if (!$('moreMenu').hidden || !$('exMenu').hidden) { $('moreMenu').hidden = true; $('exMenu').hidden = true; return; } if (!$('gvMenu').hidden) { hideGridViewMenu(); return; } if (!$('decMenu').hidden) { hideDecodeMenu(); return; } if (!$('pvMenu').hidden) { hidePivotPicker(); return; } if (!$('hMenu').hidden) { hideHideMenu(); return; } if (!$('tMenu').hidden) { hideTimeMenu(); return; } if (!$('qMenu').hidden) { hideQueryMenu(); return; } if (!$('modal').hidden) { closeModal(); return; } }
+    if (e.key === 'Escape') { if (!$('tuneMenu').hidden) { $('tuneMenu').hidden = true; $('btnTune').focus(); return; } if (!$('fqMenu').hidden) { hideFilterQueryMenu(); return; } if (!$('moreMenu').hidden || !$('exMenu').hidden) { $('moreMenu').hidden = true; $('exMenu').hidden = true; return; } if (!$('gvMenu').hidden) { hideGridViewMenu(); return; } if (!$('decMenu').hidden) { hideDecodeMenu(); return; } if (!$('pvMenu').hidden) { hidePivotPicker(); return; } if (!$('hMenu').hidden) { hideHideMenu(); return; } if (!$('tMenu').hidden) { hideTimeMenu(); return; } if (!$('qMenu').hidden) { hideQueryMenu(); return; } if (!$('modal').hidden) { closeModal(); return; } }
     var onPipe = document.body.dataset.tab === 'pipe';
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'o') { e.preventDefault(); if (onPipe) window.CFEPipeApp.openPicker(); else openPicker(); return; }
     if ((e.ctrlKey || e.metaKey) && !onPipe && S.model && $('modal').hidden && !e.altKey) {
@@ -6476,7 +7347,7 @@ THE SOFTWARE.
     ]],
     ['Filtering', [
       ['Filter and exclude', 'Funnel icons on a row, Filter to this / Exclude this in the value panel, or tick several values (Space) and use Filter to these.'],
-      ['+ Add filter', 'Build a filter like in Kibana: a field (or * for any field), an operator and a value. Operators: is, is not, is one of, exists, does not exist, contains, starts with, matches regex, is between (numbers or IPv4 addresses) and is in CIDR range (IPv4 and IPv6), each with a negated form. Text tests ignore case unless Match case is ticked. The dialog shows how many rows match, alone and with the other filters.'],
+      ['+ Add filter', 'Build a filter like in Kibana: a field (or * for any field), an operator and a value. Operators: is, is not, is one of, exists, does not exist, contains, starts with, matches wildcard (* and ?, as in Kibana exceptions), matches regex, is between (numbers or IPv4 addresses) and is in CIDR range (IPv4 and IPv6), each with a negated form. Text tests ignore case unless Match case is ticked. The dialog shows how many rows match, alone and with the other filters.'],
       ['Filter chips', 'Every filter shows as a chip. Click a chip to edit it, invert it (include or exclude), switch it off for now (it stays greyed out) or copy it as a query. × removes one; Clear all removes them all. Counts everywhere follow the filters.'],
       ['Undo and redo', 'Ctrl+Z undoes the last filter change, Ctrl+Y (or Ctrl+Shift+Z) redoes it. The ↶ ↷ buttons do the same.'],
       ['Filter to matches', 'With text in the value search box, Filter turns the search into a filter (contains, or matches regex when Regex is ticked). In Grid it becomes an any-field filter.'],
@@ -6486,6 +7357,16 @@ THE SOFTWARE.
       ['Copy as query (filters)', 'Copy every filter that is on as one query: Kibana KQL, Elastic Lucene, ES|QL, EQL, Splunk SPL or Microsoft Sentinel KQL. Notes explain what a language cannot express (KQL has no regex; EQL takes its time range from the rule) and what was translated.'],
       ['Time window', '± Time… or T: keep rows within a range before and after the selected row, or around when a value was first and last seen.'],
       ['Export rows', 'Save the filtered rows with every original column as CSV.']
+    ]],
+    ['Tuning', [
+      ['Tune ▾', 'In the filter bar. Build an exception from your filters or from scratch, find noisy values, see when rows happen, or build a pattern from ticked values. Ticked values also get Exception… and Pattern… in the selection bar, and a filter chip has Build exception….'],
+      ['Build exception', 'Conditions like the Kibana exception form: is, is not, is one of, is not one of, exists, does not exist, matches and does not match (wildcards * and ?), joined with AND. Contains and starts with filters become wildcards; regex, range, CIDR, time and any-field filters are listed as left out, because Kibana exceptions cannot hold them.'],
+      ['Impact', 'How many rows of this file the exception suppresses (and of the filtered rows), with the rules, hosts and users it touches. Warnings flag an exception that suppresses most of the file, spans many hosts or users, matches nothing, or keys only on values an attacker picks (process name, command line, file name) without a path, hash, signer or host.'],
+      ['Case', 'Kibana exceptions are case-sensitive on keyword fields. The builder lists values in this file that differ only by case (CcmExec.exe and ccmexec.exe) and adds them with one click.'],
+      ['Exception outputs', 'Kibana form (one line per condition), Import file (.ndjson for Rules > Shared exception lists > Import), API body (for POST /api/exception_lists/items), Rule query (an "and not (...)" clause for KQL, EQL, Lucene, SPL and Sentinel, or "| WHERE NOT COALESCE(..., false)" for ES|QL), and Value list (a .txt for Manage value lists). Show the rows it suppresses swaps your filters for the conditions; Ctrl+Z brings yours back.'],
+      ['Noise finder', 'For the rows in view, each field\'s most common value and the share of rows it covers, with distinct values and the number of hosts. Filter, Exclude or Exception… from any line. ID-like fields (a new value in almost every row) and the time field are skipped. Filter to one rule first for the clearest picture.'],
+      ['When it happens', 'Rows by weekday and hour in the chosen time zone, the busiest hours, whether weekends are quiet, and the most common gap between rows. A narrow window or a steady gap points at a scheduled job.'],
+      ['Pattern from examples', 'Tick values of one field, then Pattern…. Wildcard or regex candidates, each with the rows it matches, how many examples it catches and what other values it would also catch. Edit the pattern, copy it for Kibana, KQL, EQL, ES|QL, Lucene, SPL or Sentinel, add it as a filter, or use it in an exception.']
     ]],
     ['Value panel', [
       ['Full value', 'The selected value in full. JSON shows as a colored tree you can fold, or Pretty, or Raw. Wrap toggles long lines.'],
