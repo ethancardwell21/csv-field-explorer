@@ -548,6 +548,22 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
 .ptable td{vertical-align:top;padding:4px 10px;border-bottom:1px solid var(--border)}
 .ptable tr.stage-start td{border-top:2px solid var(--border)}
 .ptable td.stage{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptable td.stage .stb{display:block;max-width:100%;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:3px}
+.ptable td.stage .stb:hover{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.ptable td.stage .stb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#pStageBtn.fon{background:var(--accent-weak);border-color:var(--accent)}
+#pStageBtn{max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.pstmenu{width:320px;max-height:60vh;overflow:auto}
+.pst{display:flex;align-items:center;gap:8px;padding:2px 6px;border-radius:6px}
+.pst:hover{background:var(--hover)}
+.pst label.chk{flex:1;min-width:0;padding:3px 0}
+.pst label.chk .mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
+.pst .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px;flex:none}
+.pst .only{border:0;background:none;color:var(--accent);cursor:pointer;font-size:12px;padding:2px 4px;border-radius:4px;flex:none}
+.pst .only:hover{text-decoration:underline}
+.pst .only:focus-visible,.pstfoot .linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pstfoot{display:flex;gap:10px;padding:6px 6px 2px;border-top:1px solid var(--border);margin-top:4px}
+.pstfoot .linkbtn{border:0;background:none;color:var(--accent);cursor:pointer;font-size:12px;padding:0}
 .ptable tr.setting td{color:var(--muted)}
 .ptable tr.setting .outf .nm{color:var(--muted)}
 .fline{display:flex;align-items:center;gap:2px;min-height:26px;min-width:0}
@@ -717,6 +733,7 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
       <div class="vtoolbar">
         <div class="ftitle"><div class="nm">Output fields</div><div class="kind">Which source fields each output is built from</div></div>
         <span id="pChip" class="chip" hidden></span>
+        <button id="pStageBtn" class="btn" aria-haspopup="dialog" aria-expanded="false" title="Show only some stages" disabled>All stages ▾</button>
         <input id="pSearch" type="search" placeholder="Search output and source fields…" autocomplete="off" spellcheck="false">
         <label class="chk" title="Show other stage keys (plugin:, pattern:, target:, template:...) as raw settings"><input type="checkbox" id="pSettings" checked>Stage settings</label>
         <button id="pExpandAll" class="btn">Expand all</button>
@@ -776,6 +793,7 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
   <button id="tmWhen" class="qf" type="button">When it happens…<span class="c">weekday by hour, peak hours, usual gap</span></button>
   <button id="tmPattern" class="qf" type="button">Pattern from ticked values…<span class="c">wildcard or regex, with what else it catches</span></button>
 </div>
+<div id="pStageMenu" class="qmenu pstmenu" hidden role="dialog" aria-label="Filter by stage"></div>
 <div id="exMenu" class="qmenu exmenu" hidden role="menu" aria-label="Export">
   <button id="btnCopyAll" class="qf" type="button">Copy all visible values</button>
   <button id="btnExport" class="qf" type="button">Export CSV</button>
@@ -1190,6 +1208,27 @@ THE SOFTWARE.
     return out;
   }
 
+  // Rows per stage, in config order: [{ stage, rows, outputs }] (outputs = rows that are not stage settings).
+  function stageRows(m) {
+    var map = new Map();
+    m.stages.forEach(function (st) { if (!map.has(st)) map.set(st, { stage: st, rows: 0, outputs: 0 }); });
+    m.rows.forEach(function (r) {
+      var e = map.get(r.stage); if (!e) { e = { stage: r.stage, rows: 0, outputs: 0 }; map.set(r.stage, e); }
+      e.rows++; if (r.type !== 'setting') e.outputs++;
+    });
+    return Array.from(map.values());
+  }
+  // Source fields and fact refs counted only over rows in the given stages (a Set of stage names).
+  function sourcesInStages(m, stages) {
+    function limit(list) {
+      return list.map(function (e) {
+        var u = e.uses.filter(function (x) { return stages.has(m.rows[x.row].stage); });
+        return u.length ? { field: e.field, kind: e.kind, dynamic: e.dynamic, count: u.length, uses: u } : null;
+      }).filter(Boolean);
+    }
+    return { sources: limit(m.sources), factRefs: limit(m.factRefs) };
+  }
+
   // ---------- where is a row in the YAML text? (for highlighting in the editor)
   // A small indentation scanner: good for block-style YAML, which is how pipeline configs are written.
   function yamlIndex(text) {
@@ -1441,6 +1480,15 @@ THE SOFTWARE.
       T('Locate: same output name in two stages goes to the right stage; quoted keys work', lb && lb.main.line === 8 && la && la.main.line === 4 && lp && lp.main.line === 6, (la && la.main.line) + ', ' + (lb && lb.main.line) + ', ' + (lp && lp.main.line));
     });
 
+    safe('Stage filter', function () {
+      var m = analyze(SAMPLE), sr = stageRows(m);
+      T('Stage rows: one entry per stage in config order, counts add up to every row', eq(sr.map(function (x) { return x.stage; }), m.stages) && sr.reduce(function (a, x) { return a + x.rows; }, 0) === m.rows.length, J(sr));
+      var one = sourcesInStages(m, new Set(['10-ingest'])), acc = one.sources.filter(function (x) { return x.field === 'SRC.accountRef'; })[0];
+      var inStage = m.rows.filter(function (r) { return r.stage === '10-ingest'; }).reduce(function (a, r) { return a + r.refs.filter(function (x) { return x.kind === 'source'; }).length; }, 0);
+      var counted = one.sources.reduce(function (a, x) { return a + x.count; }, 0);
+      T('Sources in one stage: SRC.accountRef counted once (it is also used in 30-group); every use is in that stage', acc && acc.count === 1 && one.sources.every(function (x) { return x.uses.every(function (u) { return m.rows[u.row].stage === '10-ingest'; }); }) && counted === inStage, (acc && acc.count) + ' / ' + counted + ' of ' + inStage);
+    });
+
     safe('Search and dynamic keys', function () {
       var f = searchFields('NOT host.name:"a:b" AND (event.code:4625 OR -user.name:bob*) AND _exists_:proc.args AND url:"http://x" AND msg:"x y:z"');
       T('Search fields: NOT/-/( prefixes, _exists_, quoted colons ignored', eq(f, ['host.name', 'event.code', 'user.name', 'proc.args', 'url', 'msg']), J(f));
@@ -1460,7 +1508,7 @@ THE SOFTWARE.
 
   window.CFEP = {
     parseYaml: parseYaml, analyze: analyze, extractTemplate: extractTemplate, searchFields: searchFields,
-    howText: howText, fieldText: fieldText, tableRows: tableRows, locateRow: locateRow, selfTest: selfTest, samples: { config: SAMPLE }
+    howText: howText, fieldText: fieldText, tableRows: tableRows, locateRow: locateRow, stageRows: stageRows, sourcesInStages: sourcesInStages, selfTest: selfTest, samples: { config: SAMPLE }
   };
 })(window);
 </script>
@@ -7419,7 +7467,8 @@ THE SOFTWARE.
     ]],
     ['Pipeline tab', [
       ['Pipeline config viewer', 'Paste a detection pipeline YAML (pipeline_meta, pipeline_code, pipeline) and click Parse (Ctrl+Enter). Each output field is listed with the source fields it is built from and how.'],
-      ['Source fields', 'Each source field with how many outputs use it, or every use. Click one to filter the table.'],
+      ['Filter by stage', 'The stage button above the table (All stages ▾) lists every stage with its output count. Tick the stages to show, or click only next to one. Clicking a stage name in the table shows just that stage; click it again for all. The source field list, counts, copy and export follow the selection, and it is kept when you parse again.'],
+      ['Source fields', 'Each source field with how many outputs use it, or every use. Click one to filter the table. Works together with the stage filter.'],
       ['Highlight in the editor', 'Click a table row to highlight its YAML entry (yellow) and the snippets and meta values it uses (blue).'],
       ['Copy and export', 'Copy the visible rows as tab-separated text, or export them as CSV.']
     ]],
@@ -7508,7 +7557,7 @@ THE SOFTWARE.
   function $(id) { return document.getElementById(id); }
   var el = U.el, fmt = U.fmt, plural = U.plural;
 
-  var PS = { model: null, fileName: '', search: '', srcFilter: null, srcMode: 'unique', srcSort: 'name', showSettings: true, open: new Set(), visible: [], stale: false };
+  var PS = { model: null, fileName: '', search: '', srcFilter: null, stageSel: null, srcMode: 'unique', srcSort: 'name', showSettings: true, open: new Set(), visible: [], stale: false };
 
   // ---------- tabs
   function setTab(t) {
@@ -7538,6 +7587,7 @@ THE SOFTWARE.
     m.ms = ms;
     PS.model = m; PS.stale = false; PS.open = new Set(); clearHighlight();
     if (PS.srcFilter && PS.srcFilter.kind !== 'unresolved' && !m.sources.concat(m.factRefs).some(function (x) { return x.field === PS.srcFilter.field; })) PS.srcFilter = null;
+    if (PS.stageSel) { var keep = new Set(m.stages.filter(function (st) { return PS.stageSel.has(st); })); PS.stageSel = keep.size && keep.size < m.stages.length ? keep : null; }
     renderStatus(); renderAll();
     return m;
   }
@@ -7584,7 +7634,7 @@ THE SOFTWARE.
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); parse(); }
   });
   $('pClear').addEventListener('click', function () {
-    $('pText').value = ''; PS.model = null; PS.fileName = ''; PS.srcFilter = null; PS.stale = false; clearHighlight();
+    $('pText').value = ''; PS.model = null; PS.fileName = ''; PS.srcFilter = null; PS.stageSel = null; PS.stale = false; clearHighlight();
     showErrors({}); renderStatus(); renderAll(); $('pText').focus();
   });
   $('pToggle').addEventListener('click', function () {
@@ -7624,6 +7674,7 @@ THE SOFTWARE.
   function refMatchesFilter(x) { var f = PS.srcFilter; return f && (f.kind === 'unresolved' ? x.kind === 'unresolved' : x.kind === f.kind && x.field === f.field); }
   function rowVisible(r) {
     if (!PS.showSettings && r.type === 'setting') return false;
+    if (PS.stageSel && !PS.stageSel.has(r.stage)) return false;
     if (PS.srcFilter && !r.refs.some(refMatchesFilter)) return false;
     var q = query();
     if (q) return [r.output].concat(r.refs.map(function (x) { return x.field; })).some(function (n) { return n.toLowerCase().indexOf(q) !== -1; });
@@ -7633,7 +7684,7 @@ THE SOFTWARE.
   $('pSettings').addEventListener('change', function () { PS.showSettings = this.checked; renderAll(); });
 
   // ---------- render
-  function renderAll() { renderSources(); renderTable(); }
+  function renderAll() { renderSources(); renderTable(); renderStageBtn(); }
 
   function copyBtn(value, title) {
     var b = U.iconBtn('copy', U.ICON.copy, title || 'Copy'); b.dataset.copy = value; return b;
@@ -7654,7 +7705,8 @@ THE SOFTWARE.
     var m = PS.model; if (!m) return { src: [], fact: [] };
     var q = query();
     function keep(x) { return !q || x.field.toLowerCase().indexOf(q) !== -1; }
-    var src = m.sources.filter(keep), fact = m.factRefs.filter(keep);
+    var base = PS.stageSel ? P.sourcesInStages(m, PS.stageSel) : { sources: m.sources, factRefs: m.factRefs };
+    var src = base.sources.filter(keep), fact = base.factRefs.filter(keep);
     var cmp = PS.srcSort === 'count' ? function (a, b) { return b.count - a.count || a.field.localeCompare(b.field); } : function (a, b) { return a.field.localeCompare(b.field, 'en', { sensitivity: 'base' }); };
     src.sort(cmp); fact.sort(cmp);
     return { src: src, fact: fact };
@@ -7678,9 +7730,9 @@ THE SOFTWARE.
       list.appendChild(b);
     }
     if (PS.srcMode === 'unique') {
-      list.appendChild(el('div', 'p-group', 'Source fields (' + e.src.length + ')'));
+      list.appendChild(el('div', 'p-group', 'Source fields (' + e.src.length + ')' + (PS.stageSel ? ' in ' + stageLabel() : '')));
       e.src.forEach(function (x) { item(x, '', 'source'); shown.push(x.field); });
-      if (!e.src.length) list.appendChild(el('div', 'fl-empty', query() ? 'No source fields match the search.' : 'No source fields found.'));
+      if (!e.src.length) list.appendChild(el('div', 'fl-empty', query() ? 'No source fields match the search.' : PS.stageSel ? 'No source fields in the selected stages.' : 'No source fields found.'));
       if (e.fact.length) {
         list.appendChild(el('div', 'p-group', 'Fact refs, not source fields (' + e.fact.length + ')'));
         e.fact.forEach(function (x) { item(x, '', 'factref'); });
@@ -7747,7 +7799,9 @@ THE SOFTWARE.
       tr.title = 'Click to highlight this entry in the editor';
       if (r.stage !== prevStage && prevStage !== null) tr.classList.add('stage-start');
       prevStage = r.stage;
-      tr.appendChild(el('td', 'stage', r.stage));
+      var std = el('td', 'stage'), stb = el('button', 'stb', r.stage); stb.type = 'button'; stb.dataset.stage = r.stage;
+      stb.title = PS.stageSel && PS.stageSel.size === 1 && PS.stageSel.has(r.stage) ? 'Show all stages' : 'Show only stage ' + r.stage;
+      std.appendChild(stb); tr.appendChild(std);
       var to = el('td', 'out'), ol = el('div', 'fline outf' + (query() && r.output.toLowerCase().indexOf(query()) !== -1 ? ' hit' : ''));
       ol.appendChild(el('span', 'nm', r.output)); ol.lastChild.title = r.output;
       ol.appendChild(copyBtn(r.output, 'Copy output field name'));
@@ -7778,7 +7832,7 @@ THE SOFTWARE.
       tb.appendChild(tr);
       if (open) tb.appendChild(templateRow(r));
     });
-    if (!rows.length) { var er = el('tr'), td = el('td', 'noresults', 'No rows match.'); td.colSpan = 5; er.appendChild(td); tb.appendChild(er); }
+    if (!rows.length) { var er = el('tr'), td = el('td', 'noresults', PS.stageSel && !PS.stageSel.size ? 'No stages selected. Pick some from the stage menu above.' : 'No rows match.'); td.colSpan = 5; er.appendChild(td); tb.appendChild(er); }
     renderSummary(rows);
   }
   function templateRow(r) {
@@ -7798,13 +7852,78 @@ THE SOFTWARE.
     var s = $('pSummary'), m = PS.model; s.textContent = '';
     function b(t) { s.appendChild(el('b', '', t)); }
     function tx(t) { s.appendChild(document.createTextNode(t)); }
-    b(fmt(rows.length)); tx(' of ' + fmt(m.rows.length) + ' rows shown / '); b(fmt(m.sources.length)); tx(' unique source fields / '); b(fmt(m.factRefs.length)); tx(m.factRefs.length === 1 ? ' fact ref / ' : ' fact refs / ');
+    b(fmt(rows.length)); tx(' of ' + fmt(m.rows.length) + ' rows shown' + (PS.stageSel ? ' (' + stageLabel() + ')' : '') + ' / '); b(fmt(m.sources.length)); tx(' unique source fields / '); b(fmt(m.factRefs.length)); tx(m.factRefs.length === 1 ? ' fact ref / ' : ' fact refs / ');
     if (m.unresolved) {
       var u = el('button', 'linkbtn err', plural(m.unresolved, 'unresolved reference')); u.type = 'button'; u.title = 'Show only rows with unresolved references';
       u.addEventListener('click', function () { PS.srcFilter = { kind: 'unresolved', field: '' }; renderAll(); });
       s.appendChild(u);
     } else tx('0 unresolved');
   }
+  function stageLabel() {
+    var sel = PS.stageSel, n = PS.model ? P.stageRows(PS.model).length : 0;
+    if (!sel) return 'all stages';
+    if (sel.size === 1) return 'stage ' + Array.from(sel)[0];
+    return sel.size + ' of ' + n + ' stages';
+  }
+  function renderStageBtn() {
+    var b = $('pStageBtn'), m = PS.model, sel = PS.stageSel;
+    b.disabled = !m;
+    b.textContent = !m || !sel ? 'All stages ▾' : sel.size === 1 ? 'Stage: ' + Array.from(sel)[0] + ' ▾' : sel.size + ' of ' + P.stageRows(m).length + ' stages ▾';
+    b.classList.toggle('fon', !!(m && sel));
+    b.title = m && sel ? 'Showing ' + (sel.size ? Array.from(sel).join(', ') : 'no stages') + '. Click to change.' : 'Show only some stages';
+  }
+  function setStages(sel) {
+    var all = PS.model ? P.stageRows(PS.model).length : 0;
+    PS.stageSel = sel && sel.size === all ? null : sel;
+    renderAll();
+    var cur = PS.stageSel;
+    $('pStageMenu').querySelectorAll('.pst input').forEach(function (cb) { cb.checked = !cur || cur.has(cb.dataset.stage); });
+  }
+  function onlyStage(st) {
+    if (PS.stageSel && PS.stageSel.size === 1 && PS.stageSel.has(st)) { setStages(null); U.toast('Showing all stages'); }
+    else { setStages(new Set([st])); U.toast('Showing stage ' + st + '. Click it again for all stages.'); }
+  }
+  function renderStageMenu() {
+    var menu = $('pStageMenu'), m = PS.model; menu.textContent = '';
+    if (!m) return;
+    menu.appendChild(el('div', 'qt', 'Show stages'));
+    P.stageRows(m).forEach(function (x) {
+      var row = el('div', 'pst'), lab = el('label', 'chk'), cb = el('input'); cb.type = 'checkbox'; cb.dataset.stage = x.stage;
+      cb.checked = !PS.stageSel || PS.stageSel.has(x.stage);
+      cb.addEventListener('change', function () {
+        var sel = PS.stageSel ? new Set(PS.stageSel) : new Set(P.stageRows(m).map(function (y) { return y.stage; }));
+        if (cb.checked) sel.add(x.stage); else sel.delete(x.stage);
+        setStages(sel);
+      });
+      lab.appendChild(cb); lab.appendChild(el('span', 'mono', x.stage)); lab.title = x.stage;
+      row.appendChild(lab);
+      var n = el('span', 'n', fmt(x.outputs)); n.title = plural(x.outputs, 'output row') + (x.rows > x.outputs ? ' + ' + plural(x.rows - x.outputs, 'stage setting') : '');
+      row.appendChild(n);
+      var only = el('button', 'only', 'only'); only.type = 'button'; only.title = 'Show only ' + x.stage;
+      only.addEventListener('click', function () { setStages(new Set([x.stage])); });
+      row.appendChild(only);
+      menu.appendChild(row);
+    });
+    var foot = el('div', 'pstfoot'), allB = el('button', 'linkbtn', 'Show all stages'); allB.type = 'button';
+    allB.addEventListener('click', function () { setStages(null); });
+    foot.appendChild(allB);
+    menu.appendChild(foot);
+  }
+  function hideStageMenu(focusBtn) { var m = $('pStageMenu'); if (m.hidden) return; m.hidden = true; $('pStageBtn').setAttribute('aria-expanded', 'false'); if (focusBtn) $('pStageBtn').focus(); }
+  $('pStageBtn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    var menu = $('pStageMenu'); if (!menu.hidden) { hideStageMenu(); return; }
+    renderStageMenu(); menu.hidden = false; this.setAttribute('aria-expanded', 'true');
+    var r = this.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left)) + 'px';
+    var y = r.bottom + 4; if (y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 4);
+    menu.style.top = y + 'px';
+    var first = menu.querySelector('input'); if (first) first.focus();
+  });
+  $('pStageMenu').addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function () { hideStageMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('pStageMenu').hidden) { e.stopPropagation(); hideStageMenu(true); } }, true);
+
   function renderChip() {
     var c = $('pChip'); c.textContent = '';
     if (!PS.srcFilter) { c.hidden = true; return; }
@@ -7817,6 +7936,8 @@ THE SOFTWARE.
   }
   $('pTbody').addEventListener('click', function (e) {
     if (onCopyClick(e)) return;
+    var sb = e.target.closest('[data-stage]');
+    if (sb) { onlyStage(sb.dataset.stage); return; }
     var t = e.target.closest('[data-toggle]');
     if (!t) {
       if (window.getSelection && String(window.getSelection()).length) return;
