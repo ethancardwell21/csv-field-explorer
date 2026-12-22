@@ -45,6 +45,7 @@ No install, no admin rights, no Python. All code is inside the one HTML file, in
 **Field list (left)**
 - Every column, plus subfields pulled out of JSON columns (e.g. `alert.facts.role`), indented under their column.
 - Each field shows **Filled** (rows with a value) and **Distinct** (number of distinct values).
+- Click the **Field**, **Filled** or **Distinct** header to sort the list (Filled and Distinct start with the most, Field with A to Z); click again to reverse, a third time to go back to file order. Counts follow the filters, and the sort is remembered.
 - Filter box to search field names. Arrow keys move between fields. Drag the divider to resize the pane.
 - Long names are cut from the left, so the last part (`src_ip`, `status_code`) stays visible; the parent path is dimmed. Hover for the full name.
 - Right-click a field for **Add filter on this field…**, **Rows where it has a value** and **Rows where it is empty**, plus the grid and hide options below.
@@ -136,7 +137,7 @@ No install, no admin rights, no Python. All code is inside the one HTML file, in
   - **Case**: Kibana exceptions are case-sensitive on keyword fields. Values that differ only by case (`CcmExec.exe`, `ccmexec.exe`) are listed and can be added with one click.
   - **Outputs**: Kibana form (one line per condition), **Import file** (`.ndjson`: a detection exception list plus the item, for Rules > Shared exception lists > Import, or `POST /api/exception_lists/_import`), **API body** (for `POST /api/exception_lists/items`), **Rule query** (`and not (...)` in KQL, EQL, Lucene, SPL and Sentinel; `| WHERE NOT COALESCE(..., false)` in ES|QL so rows with a missing field are kept) and **Value list** (`.txt` for Manage value lists). The list ID, tab and language are remembered; no values are stored.
   - **Show the rows it suppresses** replaces the filters with the conditions (Ctrl+Z brings yours back).
-- **Noise finder…**: for the rows in view, each field's most common value, its share of rows, distinct values and hosts, with Filter, Exclude and Exception… on every line. ID-like fields and the time field are skipped.
+- **Noise finder…**: for the rows in view, each field's most common value, its share of rows, distinct values and hosts (click a header to sort by Field, Share, Rows, Distinct or Hosts), with Filter, Exclude and Exception… on every line. ID-like fields and the time field are skipped.
 - **When it happens…**: a weekday by hour table in the chosen zone, the busiest hours, quiet weekends and the most common gap between rows. A narrow window or steady gap points at a scheduled job.
 - **Pattern from ticked values…** (also **Pattern…** in the selection bar): wildcard or regex candidates from the examples, each with the rows it matches, the examples it catches and the other values it would also catch. Edit it, copy it for the Kibana exception form, KQL, EQL, ES|QL, Lucene, SPL or Sentinel, add it as a filter, or use it in an exception.
 - **Matches wildcard** is also a filter operator: the whole value, `*` for any run of characters, `?` for one character.

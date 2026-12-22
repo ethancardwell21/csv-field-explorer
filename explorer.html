@@ -93,9 +93,15 @@ main{flex:1;display:grid;grid-template-columns:var(--left-w) 5px 1fr;min-height:
 .pane-head input{flex:1}
 
 /* field list */
-.fl-head,.fi{display:grid;grid-template-columns:minmax(0,1fr) 50px 56px 20px;gap:6px;align-items:center}
+.fl-head,.fi{display:grid;grid-template-columns:minmax(0,1fr) 54px 62px 20px;gap:6px;align-items:center}
 .fl-head{padding:4px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--border)}
 .fl-head span:not(:first-child),.fi .n{text-align:right}
+.fl-head .fls{border:0;background:none;padding:2px 0;font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;display:flex;align-items:center;gap:2px;white-space:nowrap;min-width:0;border-radius:3px}
+.fl-head .fls.num{justify-content:flex-end}
+.fl-head .fls:hover{color:var(--text)}
+.fl-head .fls.on{color:var(--accent)}
+.fl-head .fls:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fl-head .fls .ar{font-size:8px;line-height:1}
 .fieldlist{flex:1;overflow:auto;min-height:0;padding:4px 0 10px}
 .fi{width:100%;border:0;background:none;text-align:left;padding:4px 12px;cursor:pointer;border-left:3px solid transparent}
 .fi:hover{background:var(--hover)}
@@ -396,6 +402,11 @@ body.rowresize,body.rowresize *{cursor:row-resize!important;user-select:none!imp
 .nf td.share .nfpct{font-variant-numeric:tabular-nums}
 .nf .linkbtn{border:0;background:none;padding:0;color:var(--accent);cursor:pointer;text-align:left;font-size:12.5px;word-break:break-all}
 .nf .linkbtn:hover{text-decoration:underline}
+.nf th .nfs{border:0;background:none;padding:0;font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;white-space:nowrap;border-radius:3px}
+.nf th .nfs:hover{color:var(--text)}
+.nf th .nfs.on{color:var(--accent)}
+.nf th .nfs:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.nf th .nfs .ar{font-size:9px}
 .pb .toggle{align-self:flex-start}
 .pbc{display:flex;flex-direction:column;gap:4px}
 .pbcand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--border);background:var(--panel);border-radius:6px;padding:6px 10px;cursor:pointer;color:inherit;font:inherit}
@@ -634,7 +645,7 @@ table.ptable{border-collapse:collapse;width:100%;table-layout:fixed}
   <section class="left">
     <div class="pane-head"><input id="fieldSearch" type="search" placeholder="Filter fields…" autocomplete="off" spellcheck="false"><button id="btnHideMgr" class="btn small" title="Hide groups of fields from this list (for example everything under meta.alert)">Hide…</button></div>
     <div id="hideBar" class="hidebar" hidden></div>
-    <div class="fl-head"><span>Field</span><span title="Rows where the field has a value">Filled</span><span title="Distinct values">Distinct</span><span></span></div>
+    <div class="fl-head" id="flHead"><button type="button" class="fls" data-fsort="name">Field</button><button type="button" class="fls num" data-fsort="filled">Filled</button><button type="button" class="fls num" data-fsort="distinct">Distinct</button><span></span></div>
     <div id="fieldList" class="fieldlist"><div class="fl-empty">Load a CSV to see its fields.</div></div>
   </section>
   <div id="splitter" class="splitter" title="Drag to resize"></div>
@@ -4319,7 +4330,7 @@ THE SOFTWARE.
     hide: (function () { try { var h = JSON.parse(localStorage.getItem('cfe.hide') || '[]'); return Array.isArray(h) ? h.filter(function (x) { return typeof x === 'string'; }) : []; } catch (e) { return []; } })(), showHidden: false,
     model: null, fileName: '', encoding: '', field: null, mode: 'all', pivotFields: [], search: '', regex: false,
     sortKey: null, sortDir: null, filters: [], mask: null, maskN: 0, view: [], viewErr: null,
-    sel: -1, fieldSearch: '', statsCache: new Map(), detailCollapsed: false, checked: new Set(), defang: false, cols: [],
+    sel: -1, fieldSort: (function () { try { var o = JSON.parse(localStorage.getItem('cfe.fieldsort') || 'null'); return o && /^(name|filled|distinct)$/.test(o.key) && (o.dir === 1 || o.dir === -1) ? o : null; } catch (e) { return null; } })(), fieldSearch: '', statsCache: new Map(), detailCollapsed: false, checked: new Set(), defang: false, cols: [],
     fUndo: [], fRedo: [], fLast: '[]'
   };
 
@@ -4611,7 +4622,14 @@ THE SOFTWARE.
     var list = $('fieldList'); list.textContent = '';
     if (!S.model) { list.appendChild(el('div', 'fl-empty', 'Load a CSV to see its fields.')); return; }
     var q = S.fieldSearch.toLowerCase(), frag = document.createDocumentFragment(), shown = 0, hiddenN = 0, hiddenMatch = 0;
-    S.model.fields.forEach(function (f) {
+    renderFieldSortHead();
+    var fs = S.fieldSort, order = S.model.fields;
+    if (fs) {
+      order = order.slice();
+      if (fs.key === 'name') order.sort(function (a, b) { return fs.dir * a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true }) || a.id - b.id; });
+      else order.sort(function (a, b) { return fs.dir * (fieldStats(a)[fs.key] - fieldStats(b)[fs.key]) || a.id - b.id; });
+    }
+    order.forEach(function (f) {
       var hid = C.isHidden(f.name, S.hide);
       if (hid) hiddenN++;
       if (q && f.name.toLowerCase().indexOf(q) === -1) return;
@@ -4624,7 +4642,7 @@ THE SOFTWARE.
       path.appendChild(bd); nm.appendChild(path);
       var dotted = function (t) { var k = t.lastIndexOf('.'); if (k > 0 && k < t.length - 1) { bd.appendChild(el('span', 'pre', t.slice(0, k + 1))); bd.appendChild(document.createTextNode(t.slice(k + 1))); } else bd.appendChild(document.createTextNode(t)); };
       if (f.kind === 'sub') {
-        nm.style.paddingLeft = (Math.min(f.depth, 6) * 12) + 'px';
+        if (!fs) nm.style.paddingLeft = (Math.min(f.depth, 6) * 12) + 'px';
         dotted(f.name);
       } else if (f.kind === 'raw') {
         dotted(f.column);
@@ -4648,6 +4666,35 @@ THE SOFTWARE.
     list.appendChild(frag);
     renderHideBar(hiddenN);
   }
+  // Field list sort: click a header to sort; Filled and Distinct start with the most, Field with A to Z.
+  // A third click goes back to file order.
+  var FSORT_LABEL = { name: 'field name', filled: 'rows filled', distinct: 'distinct values' };
+  function renderFieldSortHead() {
+    var fs = S.fieldSort;
+    Array.prototype.forEach.call($('flHead').querySelectorAll('.fls'), function (b) {
+      var k = b.dataset.fsort, on = !!(fs && fs.key === k), first = k === 'name' ? 1 : -1;
+      b.textContent = '';
+      if (on && k !== 'name') b.appendChild(el('span', 'ar', fs.dir === -1 ? '▼' : '▲'));
+      b.appendChild(document.createTextNode(k === 'name' ? 'Field' : k === 'filled' ? 'Filled' : 'Distinct'));
+      if (on && k === 'name') b.appendChild(el('span', 'ar', fs.dir === 1 ? '▲' : '▼'));
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var what = k === 'name' ? 'Sort by field name' : k === 'filled' ? 'Rows where the field has a value' : 'Distinct values';
+      var next = !on ? (k === 'name' ? 'Click to sort A to Z' : 'Click to sort, most first') : fs.dir === first ? (k === 'name' ? 'Click for Z to A' : 'Click for fewest first') : 'Click to go back to file order';
+      b.title = what + (on ? ' (sorted ' + (k === 'name' ? (fs.dir === 1 ? 'A to Z' : 'Z to A') : (fs.dir === -1 ? 'most first' : 'fewest first')) + ')' : '') + '. ' + next;
+    });
+  }
+  $('flHead').addEventListener('click', function (e) {
+    var b = e.target.closest('.fls'); if (!b) return;
+    var k = b.dataset.fsort, first = k === 'name' ? 1 : -1, fs = S.fieldSort;
+    if (!fs || fs.key !== k) S.fieldSort = { key: k, dir: first };
+    else if (fs.dir === first) S.fieldSort = { key: k, dir: -first };
+    else S.fieldSort = null;
+    store('fieldsort', JSON.stringify(S.fieldSort));
+    renderFieldList();
+    $('fieldList').scrollTop = 0;
+    toast(S.fieldSort ? 'Fields sorted by ' + FSORT_LABEL[k] + ', ' + (k === 'name' ? (S.fieldSort.dir === 1 ? 'A to Z' : 'Z to A') : (S.fieldSort.dir === -1 ? 'most first' : 'fewest first')) : 'Fields in file order');
+  });
   // ---------- hidden fields
   function renderHideBar(n) {
     var bar = $('hideBar'); bar.textContent = '';
@@ -6861,12 +6908,48 @@ THE SOFTWARE.
     var constant = r.items.filter(function (x) { return x.constant; }), ranked = r.items.filter(function (x) { return !x.constant; });
     if (!ranked.length) wrap.appendChild(el('div', 'muted', 'No field varies across these rows.'));
     else {
-      var tbl = el('table', 'fa-tbl'), hr = el('tr'), heads = ['Field', 'Most common value', 'Share', 'Rows', 'Distinct'];
-      if (r.hostField) heads.push('Hosts'); heads.push('');
-      heads.forEach(function (h, i) { hr.appendChild(el('th', i >= 3 && i <= 5 && h ? 'num' : '', h)); });
-      if (r.hostField) hr.children[5].title = 'Hosts (' + r.hostField + ') where the most common value appears';
-      tbl.appendChild(hr);
-      ranked.slice(0, 60).forEach(function (x) {
+      // Click a header to sort (numbers start with the most, Field with A to Z); a third click goes back to the ranking by share.
+      var NF_MAX = 60, cols = [['field', 'Field', 1, ''], [null, 'Most common value', 0, ''], ['share', 'Share', -1, ''], ['rows', 'Rows', -1, 'num'], ['distinct', 'Distinct', -1, 'num']];
+      if (r.hostField) cols.push(['hosts', 'Hosts', -1, 'num']);
+      cols.push([null, '', 0, '']);
+      var tbl = el('table', 'fa-tbl'), thead = el('thead'), tbody = el('tbody'), more = el('div', 'muted');
+      tbl.appendChild(thead); tbl.appendChild(tbody);
+      var DEF = { key: 'share', dir: -1 };
+      if (!S.noiseSort || (S.noiseSort.key === 'hosts' && !r.hostField)) S.noiseSort = DEF;
+      function nv(x, k) { return k === 'hosts' ? (x.hosts === undefined ? -1 : x.hosts) : x[k]; }
+      function drawHead() {
+        thead.textContent = ''; var hr = el('tr'), ns = S.noiseSort;
+        cols.forEach(function (c) {
+          var th = el('th', c[3]);
+          if (!c[0]) { th.textContent = c[1]; hr.appendChild(th); return; }
+          var on = ns.key === c[0], b = el('button', 'nfs' + (on ? ' on' : '')); b.type = 'button'; b.dataset.k = c[0];
+          b.appendChild(document.createTextNode(c[1]));
+          if (on) b.appendChild(el('span', 'ar', c[0] === 'field' ? (ns.dir === 1 ? ' ▲' : ' ▼') : (ns.dir === -1 ? ' ▼' : ' ▲')));
+          th.setAttribute('aria-sort', on ? (ns.dir === 1 ? 'ascending' : 'descending') : 'none');
+          var what = c[0] === 'hosts' ? 'Hosts (' + r.hostField + ') where the most common value appears' : c[0] === 'share' ? 'Share of rows the most common value covers' : c[0] === 'rows' ? 'Rows with the most common value' : c[0] === 'distinct' ? 'Distinct values of the field' : 'Field name';
+          b.title = what + '. ' + (!on ? (c[0] === 'field' ? 'Click to sort A to Z' : 'Click to sort, most first') : ns.dir === c[2] && !(c[0] === DEF.key) ? (c[0] === 'field' ? 'Click for Z to A' : 'Click for fewest first') : c[0] === DEF.key && ns.dir === DEF.dir ? 'Click for lowest share first' : 'Click to go back to the ranking by share');
+          th.appendChild(b); hr.appendChild(th);
+        });
+        thead.appendChild(hr);
+      }
+      thead.addEventListener('click', function (e) {
+        var b = e.target.closest('.nfs'); if (!b) return;
+        var k = b.dataset.k, first = cols.filter(function (c) { return c[0] === k; })[0][2], ns = S.noiseSort;
+        if (ns.key !== k) S.noiseSort = { key: k, dir: first };
+        else if (ns.dir === first) S.noiseSort = { key: k, dir: -first };
+        else S.noiseSort = DEF;
+        drawHead(); drawBody();
+        var nb = thead.querySelector('.nfs[data-k="' + k + '"]'); if (nb) nb.focus();
+      });
+      function drawBody() {
+        tbody.textContent = '';
+        var ns = S.noiseSort, list = ranked.slice();
+        if (ns.key === 'field') list.sort(function (a, b) { return ns.dir * a.field.localeCompare(b.field, 'en', { sensitivity: 'base', numeric: true }); });
+        else if (!(ns.key === DEF.key && ns.dir === DEF.dir)) list.sort(function (a, b) { return ns.dir * (nv(a, ns.key) - nv(b, ns.key)) || b.share - a.share || (a.field < b.field ? -1 : 1); });
+        more.textContent = list.length > NF_MAX ? 'Showing the first ' + NF_MAX + ' of ' + fmt(list.length) + ' fields in this order. Sort by another column to see others.' : '';
+        list.slice(0, NF_MAX).forEach(drawRow);
+      }
+      function drawRow(x) {
         var tr = el('tr'), fb = el('button', 'linkbtn mono', x.field); fb.type = 'button'; fb.title = 'Open ' + x.field + ' in Dedup';
         fb.addEventListener('click', function () { var f = S.model.byName.get(x.field); closeModal(); if (f) { selectField(f); setMode('dedup'); } });
         var td0 = el('td'); td0.appendChild(fb); tr.appendChild(td0);
@@ -6880,9 +6963,10 @@ THE SOFTWARE.
         acts.appendChild(btnSm('Exclude', 'Drop rows where ' + x.field + ' is this value', function () { if (pushFilter({ field: x.field, values: [x.top], exclude: true })) closeModal(); }));
         acts.appendChild(btnSm('Exception…', 'Build an exception for this value', function () { openExceptionBuilder([{ field: x.field, values: [x.top] }]); }));
         tr.appendChild(acts);
-        tbl.appendChild(tr);
-      });
-      wrap.appendChild(tbl);
+        tbody.appendChild(tr);
+      }
+      drawHead(); drawBody();
+      wrap.appendChild(tbl); wrap.appendChild(more);
     }
     if (constant.length) wrap.appendChild(el('div', 'muted', 'Same value in every row: ' + constant.map(function (x) { return x.field + ' = ' + clip(x.top, 40); }).join(' · ')));
     openModal('Noise finder', wrap);
@@ -7461,7 +7545,7 @@ THE SOFTWARE.
       ['Parse warnings', 'Rows that did not parse cleanly (wrong column count, broken JSON). Click the pill to see them.']
     ]],
     ['Fields', [
-      ['Field list', 'Each field with how many rows have a value and how many distinct values it has. Tags show arrays and mostly-IOC fields (IP, domain, hash, CVE, path...).'],
+      ['Field list', 'Each field with how many rows have a value and how many distinct values it has. Tags show arrays and mostly-IOC fields (IP, domain, hash, CVE, path...). Click the Field, Filled or Distinct header to sort (numbers start with the most); click again to reverse, a third time for file order. Counts follow the filters, and the sort is remembered.'],
       ['Filter fields', 'Type to search field names. Arrow keys move through the list.'],
       ['Add to grid view', 'Right-click a field (or press H on it) and pick Add to grid view, or Add and open grid view. The same menu removes it again.'],
       ['Hide fields', 'Eye icon, right-click or H on a field: hide it or everything under a parent name (meta.alert). Hide… manages the rules, with prefixes or * wildcards. Hidden fields still count in filters, searches, IOCs and exports.']
@@ -7497,7 +7581,7 @@ THE SOFTWARE.
       ['Impact', 'How many rows of this file the exception suppresses (and of the filtered rows), with the rules, hosts and users it touches. Warnings flag an exception that suppresses most of the file, spans many hosts or users, matches nothing, or keys only on values an attacker picks (process name, command line, file name) without a path, hash, signer or host.'],
       ['Case', 'Kibana exceptions are case-sensitive on keyword fields. The builder lists values in this file that differ only by case (CcmExec.exe and ccmexec.exe) and adds them with one click.'],
       ['Exception outputs', 'Kibana form (one line per condition), Import file (.ndjson for Rules > Shared exception lists > Import), API body (for POST /api/exception_lists/items), Rule query (an "and not (...)" clause for KQL, EQL, Lucene, SPL and Sentinel, or "| WHERE NOT COALESCE(..., false)" for ES|QL), and Value list (a .txt for Manage value lists). Show the rows it suppresses swaps your filters for the conditions; Ctrl+Z brings yours back.'],
-      ['Noise finder', 'For the rows in view, each field\'s most common value and the share of rows it covers, with distinct values and the number of hosts. Filter, Exclude or Exception… from any line. ID-like fields (a new value in almost every row) and the time field are skipped. Filter to one rule first for the clearest picture.'],
+      ['Noise finder', 'For the rows in view, each field\'s most common value and the share of rows it covers, with distinct values and the number of hosts. Click a column header to sort by it (a third click returns to the ranking by share). Filter, Exclude or Exception… from any line. ID-like fields (a new value in almost every row) and the time field are skipped. Filter to one rule first for the clearest picture.'],
       ['When it happens', 'Rows by weekday and hour in the chosen time zone, the busiest hours, whether weekends are quiet, and the most common gap between rows. A narrow window or a steady gap points at a scheduled job.'],
       ['Pattern from examples', 'Tick values of one field, then Pattern…. Wildcard or regex candidates, each with the rows it matches, how many examples it catches and what other values it would also catch. Edit the pattern, copy it for Kibana, KQL, EQL, ES|QL, Lucene, SPL or Sentinel, add it as a filter, or use it in an exception.']
     ]],
