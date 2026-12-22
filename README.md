@@ -12,6 +12,7 @@ The two tabs do not share data. Switching tabs keeps what each one has loaded. T
 1. Copy the `csv-field-explorer` folder anywhere, for example to your Desktop.
 2. Double-click `explorer.html`. It opens in Edge or Chrome. If another app opens it, right-click the file, choose **Open with**, then pick Edge.
 3. Click **Open CSV…** or drag a CSV file onto the window. For JSON, click **Paste JSON…** or just press Ctrl+V on the page.
+   No file handy? Click **Load example data** on the start screen (or in the **⋯** menu) for 5,000 made-up SOC alerts generated in the tab. They cover 14 days, 9 detection rules and every IOC type, and include a JSON column. Some rules are noisy and ready to tune (SCCM encoded PowerShell, a vulnerability scanner's nightly failed logons, a backup service account), and a few rare true positives are hidden in the noise (a Run-key dropper and its beacon, Log4Shell probes, LSASS dumping, rclone exfiltration). Everything is fictional: `example.*` domains, documentation IP ranges (counted as non-public, so they get no lookup buttons), made-up hosts, users and hashes. The same rows come back every time.
 
 No install, no admin rights, no Python. All code is inside the one HTML file, including a vendored copy of the js-yaml parser (MIT license, notice kept in the file).
 
