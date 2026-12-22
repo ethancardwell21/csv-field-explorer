@@ -154,6 +154,8 @@ body.colresize,body.colresize *{cursor:col-resize!important;user-select:none!imp
 .sw{display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--hlc);border:2px solid transparent;padding:0;cursor:pointer;flex:none}
 .sw.on{border-color:var(--text)}
 .summary .sumhl{float:right;color:var(--accent);font-size:12px}
+.summary .sumfit{color:var(--accent);font-size:12px;margin-left:14px}
+.summary .sumfit+.sumfit{margin-left:10px}
 .summary .rarenote{color:var(--warn)}
 .rarewrap{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
 .rarewrap input[type=number]{width:62px;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:3px 6px}
@@ -5309,6 +5311,55 @@ THE SOFTWARE.
   }
   function relayout() { if (!S.field) return; S.cols = columnsFor(); applyCols(); renderHead(); renderRows(); }
 
+  // Grid: size every column to its widest value in the rows shown (and its header), capped so one long
+  // command line does not push the rest off screen. The full value stays in the value panel and tooltip.
+  var FIT_MAX = 560;
+  var measureCtx = null;
+  function textWidth(t, font) {
+    if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
+    measureCtx.font = font; return measureCtx.measureText(t).width;
+  }
+  function fitGridCols() {
+    if (S.mode !== 'grid' || !S.field) return;
+    if (!S.view.length) { toast('No rows to fit. Clear the search or filters first.', true); return; }
+    var rowSpan = document.querySelector('#vrows .vr > span.val'), th = document.querySelector('#thead .th');
+    var mono = '500 12.5px ' + getComputedStyle(document.documentElement).getPropertyValue('--mono');
+    var valFont = rowSpan ? getComputedStyle(rowSpan).font : mono;
+    var plainSpan = document.querySelector('#vrows .vr > span:not(.val)'), plainFont = plainSpan ? getComputedStyle(plainSpan).font : valFont;
+    var headFont = th ? getComputedStyle(th).font : '600 12px sans-serif';
+    var arrow = textWidth(' Z→A', headFont), items = S.view, fitted = 0, capped = 0;
+    S.cols.forEach(function (c) {
+      var key = colKey(c); if (!key) return;
+      var font = c.cls === 'val' ? valFont : plainFont, w = textWidth(c.label || '', headFont) + arrow;
+      if (c.k === 'g') {
+        // Find the longest values by length first, then measure only those (fast on 100k+ rows).
+        var max = 0, j = c.idx, i, v;
+        for (i = 0; i < items.length; i++) { v = items[i].cells[j]; if (v !== null && v.length > max) max = v.length; }
+        var floor = Math.floor(max * 0.7), seen = 0;
+        for (i = 0; i < items.length && seen < 400; i++) {
+          v = items[i].cells[j];
+          if (v !== null && v.length >= floor) { seen++; w = Math.max(w, textWidth(oneLine(v.length > 400 ? v.slice(0, 400) : v), font)); }
+        }
+      } else if (items.length) {
+        [items[0], items[items.length - 1]].forEach(function (it) { w = Math.max(w, textWidth(cellText(c, it), font)); });
+      }
+      var px = Math.ceil(w) + 24 + 4;
+      if (px > FIT_MAX) { px = FIT_MAX; capped++; }
+      S.colW[key] = Math.max(MIN_COLW, px); fitted++;
+    });
+    store('colw', JSON.stringify(S.colW));
+    relayout(); renderSummary(); $('gridFit').focus();
+    toast('Fitted ' + plural(fitted, 'column') + ' to the ' + plural(items.length, 'row') + ' shown' + (capped ? '. ' + plural(capped, 'column') + ' capped at ' + FIT_MAX + ' px; hover a cell or select a row for the full value' : ''));
+  }
+  function gridWidthsSet() {
+    return ['grid:r', 'grid:t'].concat(S.gridCols.map(function (n) { return 'grid:g:' + n; })).some(function (k) { return S.colW[k] !== undefined; });
+  }
+  function resetGridCols() {
+    S.cols.forEach(function (c) { var k = colKey(c); if (k) delete S.colW[k]; });
+    store('colw', JSON.stringify(S.colW));
+    relayout(); renderSummary(); $('gridFit').focus(); toast('Column widths reset');
+  }
+
   function renderViewer() {
     var f = S.field;
     $('fieldName').textContent = f ? f.name : 'No field';
@@ -5342,7 +5393,17 @@ THE SOFTWARE.
     var st = fieldStats(S.field), empty = totalRows() - st.filled;
     function b(t) { s.appendChild(el('b', '', t)); }
     function tx(t) { s.appendChild(document.createTextNode(t)); }
-    if (S.mode === 'grid') { b(fmt(S.view.length)); tx(' rows shown / '); b(fmt(S.gridCols.length)); tx(' column' + (S.gridCols.length === 1 ? '' : 's')); }
+    if (S.mode === 'grid') {
+      b(fmt(S.view.length)); tx(' rows shown / '); b(fmt(S.gridCols.length)); tx(' column' + (S.gridCols.length === 1 ? '' : 's'));
+      var fit = el('button', 'linkbtn sumfit', 'Fit columns to data'); fit.type = 'button'; fit.id = 'gridFit';
+      fit.title = 'Size every column to fit its data in the rows shown (up to ' + FIT_MAX + ' px each)';
+      fit.addEventListener('click', fitGridCols); s.appendChild(fit);
+      if (gridWidthsSet()) {
+        var rs = el('button', 'linkbtn sumfit', 'Reset widths'); rs.type = 'button'; rs.id = 'gridFitReset';
+        rs.title = 'Put every column back to its default width';
+        rs.addEventListener('click', resetGridCols); s.appendChild(rs);
+      }
+    }
     else {
       b(fmt(S.view.length)); tx((S.mode === 'pivot' ? ' combination' : subnetActive() ? ' group' : ' value') + (S.view.length === 1 ? '' : 's') + ' shown / ');
       b(fmt(st.distinct)); tx(' distinct / ');
@@ -5406,6 +5467,7 @@ THE SOFTWARE.
       document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up);
       h.classList.remove('on'); document.body.classList.remove('colresize');
       store('colw', JSON.stringify(S.colW));
+      if (S.mode === 'grid') renderSummary();
       S.justResized = true; setTimeout(function () { S.justResized = false; }, 0);
     }
     document.addEventListener('mousemove', mv); document.addEventListener('mouseup', up);
@@ -5413,7 +5475,7 @@ THE SOFTWARE.
   $('thead').addEventListener('dblclick', function (e) {
     var h = e.target.closest('.rz'); if (!h) return;
     var key = colKey(S.cols[+h.dataset.col]); if (!key) return;
-    delete S.colW[key]; store('colw', JSON.stringify(S.colW)); relayout();
+    delete S.colW[key]; store('colw', JSON.stringify(S.colW)); relayout(); if (S.mode === 'grid') renderSummary();
   });
   $('thead').addEventListener('click', function (e) {
     if (S.justResized || e.target.closest('.rz')) return;
@@ -7414,7 +7476,7 @@ THE SOFTWARE.
       ['Grid', 'Rows as a table with up to 30 columns you choose (Columns ▾). Row, Time and the first column stay in place while you scroll sideways. Click a header to sort.'],
       ['Search values', 'Plain text or a regex (tick Regex). In Grid it searches every column.'],
       ['Sort', 'Click a column header; click again to reverse.'],
-      ['Column widths', 'Drag the right edge of a column header to resize it. Double-click the edge to reset. Widths are remembered per view (grid and pivot columns by field name). The table scrolls sideways when the columns are wider than the window.']
+      ['Column widths', 'Drag the right edge of a column header to resize it. Double-click the edge to reset. Widths are remembered per view (grid and pivot columns by field name). The table scrolls sideways when the columns are wider than the window. In Grid, Fit columns to data (next to the column count) sizes every column to its widest value in the rows shown, up to 560 px; Reset widths puts them back.']
     ]],
     ['Filtering', [
       ['Filter and exclude', 'Funnel icons on a row, Filter to this / Exclude this in the value panel, or tick several values (Space) and use Filter to these.'],
